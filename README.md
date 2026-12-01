@@ -2,7 +2,23 @@
 
 Proyecto común de Robótica y Automatización Industrial de la UCB Tarija. La celda de INDAEN clasifica cajas metálicas por color con una mesa de tres cintas, un PLC Siemens y un robot ABB IRB 120.
 
-La guía reúne el recorrido de cada caja, el papel de la Raspberry Pi, la propuesta de VEVAS portable y el orden de las primeras pruebas. [Guía de integración del 26 de noviembre de 2026](docs/ideas/2026-11-26.md)
+**Proyecto final · 1 de diciembre de 2026.** Empezar por el plano de la mesa y el registro de E/S. La guía 1 explica qué calificará el docente. La guía 2 lleva del levantamiento a un GRAFCET y al primer ensayo con una caja.
+
+## Árbol del repositorio
+
+- **`automatizacion/`**
+  - **`enunciados/`** · [Visita técnica](automatizacion/enunciados/Laboratorio_Visita_Tecnica_INDAEN.pdf) y [proyecto final de clasificación](automatizacion/enunciados/Proyecto_Final_Clasificacion_Cajas.pdf). Son copias de los dos PDF de la carpeta de trabajo `docss/automatizacion`.
+  - **`visita_indaen/`** · Informe de avance del 26 de noviembre e inventario del HMI.
+    - **`Informe_02/`** · Revisión 03 de la visita del 27 de noviembre. Conserva las carpetas `01_Informe/`, `02_Excel/`, `03_Diagramas/` y `04_Respaldo-HMI/`.
+  - **`proyecto_final/`** · Documentación y registros del nuevo trabajo.
+    - [Guía 1 · Requisitos, rúbrica y evidencias](automatizacion/proyecto_final/guia_01_requisitos.md)
+    - [Guía 2 · Del levantamiento al primer ensayo](automatizacion/proyecto_final/guia_02_primer_ensayo.md)
+    - [Registro para verificar las 8 entradas y las 6 salidas](automatizacion/proyecto_final/registro_es.csv)
+    - [Protocolo de pruebas para simulación y mesa](automatizacion/proyecto_final/protocolo_pruebas.csv)
+- **`integracion/`** · [Contexto del ABB, diez señales PROFINET y evidencias de Robótica](integracion/contexto_robotica.md). Los enlaces a VEVAS fijan la revisión `739a72e` del otro repositorio.
+- **`docs/ideas/`** · [Propuesta inicial de Raspberry Pi y VEVAS portable](docs/ideas/2026-11-26.md).
+
+El clon común está en `git_rob_auto/Rob_aut/`. La carpeta de fuentes recibidas `docss/` y el clon independiente `git_robtica/pfi-vevas-irb120/` están fuera de esa raíz Git. Los CSV del proyecto final se abren en Excel con separador de punto y coma. Las columnas de resultados observados quedan pendientes de ejecución.
 
 ## Visita técnica de Automatización
 
