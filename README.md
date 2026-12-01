@@ -17,6 +17,7 @@ Proyecto común de Robótica y Automatización Industrial de la UCB Tarija. La c
     - [Protocolo de pruebas para simulación y mesa](automatizacion/proyecto_final/protocolo_pruebas.csv)
 - **`integracion/`** · [Contexto del ABB, diez señales PROFINET y evidencias de Robótica](integracion/contexto_robotica.md). Los enlaces a VEVAS fijan la revisión `739a72e` del otro repositorio.
 - **`robotica/`** · Repositorio de Robótica (VEVAS, ABB IRB 120) incorporado como submódulo Git, fijado en la revisión `739a72e`. Para traerlo: `git submodule update --init`.
+- **`docs/guia_maestra/`** · [Cómo ir haciendo el proyecto](docs/guia_maestra/README.md): guías de Automatización, Robótica y su unión.
 - **`docs/ideas/`** · [Integración de la mesa INDAEN y el ABB, y VEVAS portable](docs/ideas/2026-11-26.md).
 
 El clon común está en `git_rob_auto/Rob_aut/`. La carpeta de fuentes recibidas `docss/` queda fuera de esa raíz Git. Los CSV del proyecto final se abren en Excel con separador de punto y coma. Las columnas de resultados observados quedan pendientes de ejecución.
