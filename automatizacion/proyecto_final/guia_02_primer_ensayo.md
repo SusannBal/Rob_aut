@@ -1,19 +1,18 @@
-# Guía 2 · De la tabla de señales al primer ensayo
+# Empieza aquí · Automatización paso a paso
 
-**Objetivo de la primera sesión de diseño.** Seguir una sola caja desde MB hasta CW, recibir «no seguro», verla volver por CZ y llevarla al retiro manual tras una segunda lectura «blanco». El ejercicio comprueba que el PLC distingue la vuelta corta de la salida hacia MA. Se puede recorrer el GRAFCET en papel antes de tener acceso a la mesa.
+**Tu primera tarea es seguir una caja en el plano.** Trabaja en modo normal. Imagina que, frente a CW, el robot da una primera lectura «no seguro» y una segunda «blanco». Al terminar debes poder señalar dónde vuelve la caja, qué sensor vuelve a ver y dónde la retira el operador. Puedes hacer esta parte en casa, con las dos planillas y el PDF abiertos.
 
-[Guía 1 y rúbrica](guia_01_requisitos.md) · [Enunciado del proyecto, págs. 5–11](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf) · [Planilla de campo](registro_es.csv) · [Protocolo de pruebas](protocolo_pruebas.csv)
+## 1. En casa · Abre estos archivos y arma tu recorrido
 
-## 1. Preparar la mesa de trabajo
+| Qué abrir | Qué hacer hoy | Qué debe quedar |
+| --- | --- | --- |
+| [Plano de la mesa, pág. 4 del enunciado](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=4) | Marca entrada junto a MB, lectura frente a CW, reingreso por CZ entre P4 y P5, y retiro junto a MA. Traza con dos colores la vuelta por CZ y el camino hacia MA. | Un croquis que permita explicar por qué la segunda vuelta llega a P5 sin pasar por P4. |
+| [Excel de la visita](../visita_indaen/Informe_02/02_Excel/VEVAS_INDAEN.xlsx) y [registro de E/S](registro_es.csv) | Compara las hojas **Entradas** y **Salidas** con las filas ya precargadas del CSV. Señala las dudas sobre marcha y emergencia, los cilindros de ambos extremos y el giro de las tres cintas. Al abrir los CSV en Excel, usa el punto y coma como separador. | Una lista corta para llevar al laboratorio. Las columnas de medición quedan pendientes hasta la prueba física. |
+| [Protocolo de pruebas](protocolo_pruebas.csv) | Lee qué esperan los casos `P01-SIM` (llegada), `P03-SIM` (blanca) y `P04-SIM` (dudosa repetida). Recorre primero en papel la variante corta de una única recirculación. | Puedes narrar de dónde parte la caja, qué salida la mueve y qué sensor o confirmación permite cada cambio. Deja el resultado observado para la ejecución. |
 
-1. Abrir las hojas **Entradas** y **Salidas** del Excel de la visita. El informe Rev. 03 identifica ocho entradas y ubica los seis actuadores, pero deja la continuidad y los estados como pendientes. El registro de campo conserva esa distinción. [Excel de la visita](../visita_indaen/Informe_02/02_Excel/VEVAS_INDAEN.xlsx)
-2. Dibujar la mesa en la orientación de la figura 1 del enunciado. Marcar con flechas la **entrada junto a MB**, la **lectura frente a CW**, el **reingreso entre P4 y P5** y el **retiro junto a MA**. Ubicar P1–P6 en el dibujo con sus nombres de proceso. Completar la dirección física de cada uno a partir de la verificación.
-3. En la sesión autorizada con el docente, completar en el registro los bornes, la continuidad, la lectura en reposo y al actuar, y el dispositivo observado. Priorizar I0.6/I0.7 (reset o marcha frente a emergencia), CW junto al robot frente al retorno CX y los sentidos de MA/MB/MC. Verificar también el tipo y retorno de las válvulas. La pág. 10 pide cerrar las tablas antes de programar. El docente supervisa las pruebas físicas según las págs. 9–10.
-4. Acordar quién se encarga de las E/S, quién del GRAFCET y PLC, quién del HMI y quién de la interfaz ABB. En la revisión, recorrer juntos la misma caja y anotar qué señal hace avanzar cada etapa.
+### Dibuja el GRAFCET con los nombres de proceso
 
-## 2. Dibujar el GRAFCET antes de abrir TIA
-
-Usar la tabla siguiente como borrador para dibujar etapas, acciones y condiciones de transición. Los identificadores de etapa son una propuesta del equipo. El entregable será el GRAFCET completo y su correspondencia con los segmentos del programa.
+Cada fila del borrador aporta una etapa, su acción y la condición para salir. En tu dibujo separa las tres ramas después de E2 y muestra dónde se reúnen. Los identificadores de etapa son una propuesta del equipo. El PLC y el HMI usarán los mismos nombres para que sea fácil comparar el dibujo con la prueba.
 
 | Etapa propuesta | Acción | Condición para avanzar |
 | --- | --- | --- |
@@ -31,19 +30,30 @@ Usar la tabla siguiente como borrador para dibujar etapas, acciones y condicione
 
 **Decisión pendiente para el cíclico.** El PDF exige avisar al ABB, impedir el retiro y terminar en el punto de retiro si el operador desactiva el modo durante el recorrido. Para una caja negra en cíclico no especifica la transición que sustituye la espera de `RB_RetiroCompleto`. Acordar con el docente la ruta y el criterio de conteo, y registrarlos en el GRAFCET y en la prueba. Implementar una espera de retiro en ese caso dejaría la secuencia detenida.
 
-## 3. Organizar el proyecto de TIA Portal
+## 2. En el laboratorio · Completa el mapa físico con el docente
 
-| Paso en el proyecto | Qué preparar | Qué verificar |
+1. Lleva el croquis y el registro de E/S. Localiza cada sensor P1–P6, compáralo con la mesa y anota su identificación y bornera. Para I0.6 e I0.7, el levantamiento y el enunciado discrepan sobre el pulsador verde y la emergencia. Registra la función y el estado observados en cada dirección.
+2. Para cada salida, documenta su relé, el contactor o la válvula y el actuador al que llega. Comprueba a qué cinta pertenece cada motor y por dónde transfiere la caja cada cilindro. Anota el giro, el tipo de válvula y el retorno que se verificaron. Esto permite diferenciar CW, frente al robot, y CX, junto al retiro.
+3. El docente supervisa las pruebas del tablero y el robot. Para continuidad, la guía de visita prescribe tablero desenergizado. Registra los extremos comprobados y el resultado. En la prueba funcional autorizada anota estado de reposo y de actuación, fecha, responsable y evidencia. Si algo no se pudo probar, deja esa fila pendiente y señala cuál es la duda. [Guía de visita, págs. 3–8](../enunciados/Laboratorio_Visita_Tecnica_INDAEN.pdf#page=3)
+
+**Cómo sabes que terminaste.** Puedes seguir cada una de las ocho entradas y seis salidas desde el dispositivo hasta su dirección y mostrar en la fila correspondiente qué se comprobó. Para asignar direcciones físicas en el programa toma solo las identificaciones confirmadas con el docente. [Registro de campo](registro_es.csv) · [Proyecto final, pág. 10](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=10)
+
+## 3. En TIA Portal · Construye primero el recorrido hasta CW
+
+| Paso | Qué haces en TIA Portal | Cómo compruebas el avance |
 | --- | --- | --- |
-| Equipo y etiquetas | Seleccionar la CPU 1212C AC/DC/Relé de la mesa según su referencia y firmware. Trasladar las direcciones verificadas. Los módulos de ampliación quedan fuera del alcance del enunciado. | Distinguir entradas físicas, salidas físicas, periferia PROFINET y variables internas del HMI. |
-| Datos de proceso | Preparar un bloque de datos con etapa, modo, resultado guardado, contadores, alarmas y consignas de tiempo. | Un resultado sostenido por el robot se usa una sola vez por lectura. Cada recirculación se cuenta una vez al efectuar la vuelta por CZ. |
-| Programa | Elegir KOP o SCL. Separar por segmentos condiciones de inicio y parada, secuencia, temporizadores, intercambio ABB y mandos a las salidas. Comentar cada transición con el sensor o la confirmación que la habilita. | Poder pasar del número de etapa del GRAFCET al segmento correspondiente en TIA y a la etapa mostrada en el HMI. |
-| Prueba sin hardware | En una simulación aislada, representar el ABB con sus seis bits de retorno y registrar las cuatro señales emitidas por el PLC. | Ver el ciclo de solicitud, respuesta, acuse y borrado antes de pedir una segunda lectura. Reservar la evidencia del enlace físico para el apartado PROFINET. |
-| Interfaz de operador | Hacer primero un sinóptico sencillo con la disposición de la figura 1. Vincular caja y etapa, sensores, motores, válvulas, vástagos y robot. Añadir modo, última lectura, tres contadores, alarmas, reconocimiento y ajustes. | La caja queda quieta durante la lectura y aparece en el punto correcto después de CZ o CX. Indicar que la posición del vástago se **estima por tiempo**. El docente define KTP o WinCC en simulación. |
+| 1. Crear el proyecto | Agrega el S7-1200 CPU 1212C AC/DC/relé utilizando la referencia y la versión verificadas en el laboratorio. Crea una tabla de etiquetas para la mesa. | Puedes identificar P6, MB y CW por nombre y rastrear cada dirección física hasta la fila del registro. |
+| 2. Preparar los datos | Crea un bloque de datos para etapa, modo, resultado guardado, contadores, alarmas y consignas de tiempo. En la tabla de observación añade la etapa, P6, la orden de MB, el tiempo transcurrido y la solicitud al ABB. | Puedes seguir una caja desde la misma tabla. Para trabajar sin hardware, usa variables internas de simulación separadas de las E/S físicas. |
+| 3. Programar E0, E1 y E2 | En KOP o SCL, separa marcha, avance hasta P6, posicionamiento y solicitud de lectura. Comenta cada transición con su condición. Compila y ensaya este tramo en simulación local. | Al llegar a P6, MB sigue durante el retardo. Cuando vence, se detiene y se activa `PLC_CajaEnLectura`. Conserva una traza de esa transición. |
+| 4. Agregar las ramas y bloqueos | Incorpora retiro por ABB, vuelta por CZ y salida por MA/CX. Implementa el acuse, borrado del resultado, vigilancia, alarma y rearme. En simulación usa las seis señales de retorno del ABB y observa las cuatro del PLC. | Cada solicitud produce una decisión y se libera antes de la próxima lectura. Las protecciones y prioridades de la sección 1 siguen activas en todas las ramas. |
+| 5. Construir y vincular el HMI | Reproduce la disposición del plano y vincula sensores, motores, válvulas, vástagos, caja y robot. Añade modo, etapa, última lectura, contadores, alarmas, reconocimiento y ajustes. | Durante la lectura, la caja está quieta frente a CW. Tras la vuelta por CZ aparece entre P4 y P5. El estado del vástago se estima por tiempo. |
+| 6. Documentar la red en la mesa | Con el integrador y el docente, verifica la opción PROFINET del ABB y documenta nombres, IP, periferia y las señales del intercambio. Guarda la vista de red y la traza del acuse real. | La evidencia identifica el PLC como IO-Controller y el ABB como IO-Device. Anota dónde se observa solicitud, resultado, acuse y borrado. [Interfaz ABB](../../integracion/contexto_robotica.md) |
 
-**Temporizadores de la pág. 7.** `T_Lectura`, `T_CZ` y `T_Fin` son retardos de posicionamiento ajustables desde el HMI y sus valores se determinan en la mesa. Para los empujes `T_CW`, `T_CZ_empuje` y `T_CX`, el punto de partida es **1,5 s**. Para `T_Retorno`, **1 s**. La vigilancia de llegada al sensor parte de **10 s** y la espera de respuesta del robot de **15 s**. La guía trata estos tiempos como referencias de ajuste.
+**Ejemplo para el paso 3.** Puedes llamar `SensorP6` (Bool) a la detección y `TiempoHastaCW` (Time) al ajuste. Al detectar P6 en E1, pasa a una subetapa de posicionamiento y activa un temporizador TON mientras esa subetapa esté activa. Así el conteo continúa aunque la caja ya haya dejado atrás el sensor. Cuando vence el TON, el PLC sale de la subetapa, detiene MB y pasa a E2. Comprueba en la traza que la solicitud aparece después del retardo. El valor real de `TiempoHastaCW` se ajusta en la mesa. [Temporizadores y rúbrica](guia_01_requisitos.md)
 
-## 4. Ensayar una caja y guardar evidencia
+## 4. Ejecuta el primer ensayo y guarda el resultado
+
+Para el primer ensayo en simulación, elige modo normal y registra los contadores iniciales. Sigue **una sola caja** con una lectura dudosa y otra blanca. Puedes repetir el recorrido en la mesa cuando el docente autorice y supervise la prueba.
 
 | Momento del primer ensayo | Evidencia esperada |
 | --- | --- |
@@ -52,8 +62,8 @@ Usar la tabla siguiente como borrador para dibujar etapas, acciones y condicione
 | Segunda lectura, ahora blanca | Aparece una **nueva solicitud**, seguida de `RB_ResBlanco` y su acuse. En la rama blanca, P3 deja pasar la caja y P2 detiene MC. |
 | Fin normal | P1 y `T_Fin` detienen MA. El HMI muestra retiro manual, última lectura blanca y el incremento de una recirculación y una caja blanca. |
 
-Completar una fila del protocolo por escenario y entorno, con resultado observado, conformidad y evidencia. Probar después negro normal, blanco directo, cíclico, emergencia y falla de comunicación. Añadir doble resultado simultáneo (lectura no segura), ausencia de respuesta y vigilancia de cinta. El enunciado final pide el informe en PDF, el programa exportado, capturas de red y HMI, un video corto y una demostración en la mesa. [Protocolo para completar](protocolo_pruebas.csv) · [Contexto del ABB y señales PROFINET](../../integracion/contexto_robotica.md)
+**Criterio de cierre del primer ensayo.** La misma caja generó dos solicitudes de lectura separadas, una transferencia por CZ y una llegada a retiro manual. El contador de recirculaciones aumentó en uno y el de blancas también. Guarda una traza donde se vean ambas solicitudes y el comportamiento de MC y MA al llegar a P2. Si el comportamiento difiere, anota la etapa y las señales observadas.
 
-**Qué guardar en Git tras cada avance.** Los seis casos exigidos son negro, blanco, no seguro, modo cíclico, emergencia y falla de comunicación. Las filas adicionales del protocolo ayudan a localizar problemas durante el desarrollo. Al tener los primeros archivos sugerimos guardar el GRAFCET en `proyecto_final/grafcet/`, la exportación comentada del PLC y las pantallas en `proyecto_final/tia/`, y las capturas o trazas en `proyecto_final/evidencias/`. Nombrar cada evidencia con el identificador del caso y su entorno, por ejemplo `P03-SIM.png`, y escribir en la fila qué se observó al activarse P2.
+**Cómo registrar los demás casos.** El caso completo `P04-SIM` de la planilla exige **dos** lecturas dudosas seguidas y una tercera blanca. Para marcarlo conforme, realiza esa variante y verifica dos recirculaciones. Usa las filas `-SIM` para simulación y `-MESA` para las pruebas físicas autorizadas. En cada una anota lo observado, conformidad, fecha, responsable y archivo de evidencia. Un nombre como `P03-SIM.png` permite relacionar la captura de una blanca en modo normal con su fila. [Protocolo de pruebas](protocolo_pruebas.csv)
 
-**Dónde entra la Raspberry.** Conviene incorporarla después de demostrar el ciclo desde el PLC y el HMI. Puede repetir en una página de lectura la etapa, el color y los contadores. El proyecto obligatorio conserva el enlace cableado PLC–ABB y el HMI indicado por el docente.
+**Para cerrar la entrega**, comprueba los seis escenarios obligatorios: negro, blanco, lectura no segura, modo cíclico, emergencia y falla de comunicación. Reúne el GRAFCET, la exportación comentada de TIA, la vista PROFINET, las capturas HMI, los resultados y el video de la mesa. La guía de requisitos conserva la lista completa y el puntaje de cada criterio. [Guía de requisitos](guia_01_requisitos.md) · [Enunciado, pág. 11](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=11)

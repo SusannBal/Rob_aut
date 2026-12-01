@@ -33,7 +33,7 @@ Son referencias iniciales. La sección 4.8 pide ajustar los temporizadores en la
 
 El S7-1200 CPU 1212C AC/DC/relé ejecuta el programa en TIA Portal, en Ladder/KOP o SCL. Sus ocho entradas digitales y seis salidas a relé corresponden a la mesa. Los tres módulos de ampliación quedan fuera de esta aplicación. Guardar etapa, modo, resultado aceptado, ruta y variables del HMI en marcas o en un bloque de datos. [Enunciado, pp. 3, 5 y 10](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=3)
 
-**PROFINET.** El S7-1200 actúa como IO-Controller y el controlador ABB como IO-Device. El switch Allen-Bradley une PLC, ABB, HMI y PC de ingeniería. La Raspberry propuesta en el proyecto común puede prestar un servicio adicional de consulta; el intercambio evaluado es el enlace PROFINET entre PLC y ABB. Para la entrega se deben registrar la vista de red, los nombres de dispositivo, las IP asignadas y los bits configurados. Las direcciones de red y periferia de la mesa siguen por comprobar. [Enunciado, pp. 5, 7–8 y 11](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=7)
+**PROFINET.** El S7-1200 actúa como IO-Controller y el controlador ABB como IO-Device. El switch Allen-Bradley conecta por Ethernet el PLC, el controlador ABB, el HMI y la PC de ingeniería. La demostración debe mostrar el intercambio PROFINET entre el PLC y el ABB. Para la entrega se deben registrar la vista de red, los nombres de dispositivo, las IP asignadas y los bits configurados. Las direcciones de red y periferia de la mesa siguen por comprobar. [Enunciado, pp. 5, 7–8 y 11](../enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=7)
 
 | Sentido | Señales exigidas |
 | --- | --- |
