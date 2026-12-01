@@ -1,0 +1,98 @@
+// =====================================================================
+// FB_ABB_Sim  ·  ABB simulado para ensayar el PLC sin robot  ·  BORRADOR SIN COMPILAR
+// Responde a PLC_CajaEnLectura con la lectura elegida y cumple el acuse:
+//   solicitud -> (Retraso) -> RB_Res* -> acuse del PLC -> borra RB_Res*.
+// Para negro: tras el acuse el brazo "retira": RB_FueraDeZona baja durante
+// el retiro y luego sube RB_RetiroCompleto.
+// Valores de lectura: 0 = sin respuesta (prueba de T_Robot), 1 = negro,
+// 2 = blanco, 3 = no seguro. Se usan en orden: Lectura1, Lectura2, ...
+// =====================================================================
+FUNCTION_BLOCK "FB_ABB_Sim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      PLC_CajaEnLectura : Bool;
+      PLC_ResultadoRecibido : Bool;
+      SimListo : Bool;
+      Reiniciar : Bool;
+      Lectura1 : Int;
+      Lectura2 : Int;
+      Lectura3 : Int;
+      Lectura4 : Int;
+      Retraso : Time := T#2s;
+   END_VAR
+
+   VAR_OUTPUT
+      RB_Listo : Bool;
+      RB_ResNegro : Bool;
+      RB_ResBlanco : Bool;
+      RB_ResNoSeguro : Bool;
+      RB_RetiroCompleto : Bool;
+      RB_FueraDeZona : Bool;
+   END_VAR
+
+   VAR
+      Idx : Int;
+      Resp : Int;
+      Retirando : Bool;
+      rSol : R_TRIG;
+      rAck : R_TRIG;
+      tResp : TON_TIME;
+      tRet : TON_TIME;
+   END_VAR
+
+   VAR_TEMP
+      v : Int;
+   END_VAR
+
+BEGIN
+#rSol(CLK := #PLC_CajaEnLectura);
+#rAck(CLK := #PLC_ResultadoRecibido);
+
+IF #Reiniciar THEN
+    #Idx := 0;
+    #Resp := 0;
+    #Retirando := FALSE;
+    #RB_RetiroCompleto := FALSE;
+END_IF;
+
+CASE #Idx OF
+    0: #v := #Lectura1;
+    1: #v := #Lectura2;
+    2: #v := #Lectura3;
+    3: #v := #Lectura4;
+    ELSE #v := 3;
+END_CASE;
+
+// Nueva solicitud: se borra el retiro anterior
+IF #rSol.Q THEN
+    #RB_RetiroCompleto := FALSE;
+END_IF;
+
+// Responder tras el retraso, una sola vez por solicitud
+#tResp(IN := #PLC_CajaEnLectura AND (#Resp = 0) AND NOT #PLC_ResultadoRecibido, PT := #Retraso);
+IF #tResp.Q AND (#Resp = 0) THEN
+    #Resp := #v;                         // si v = 0 no responde (ensayo de T_Robot)
+END_IF;
+
+// Acuse del PLC: borrar el resultado; si fue negro, iniciar retiro
+IF #rAck.Q THEN
+    IF #Resp = 1 THEN
+        #Retirando := TRUE;
+    END_IF;
+    #Resp := 0;
+    #Idx := #Idx + 1;
+END_IF;
+
+#tRet(IN := #Retirando, PT := #Retraso);
+IF #tRet.Q THEN
+    #Retirando := FALSE;
+    #RB_RetiroCompleto := TRUE;
+END_IF;
+
+#RB_Listo := #SimListo;
+#RB_ResNegro := (#Resp = 1);
+#RB_ResBlanco := (#Resp = 2);
+#RB_ResNoSeguro := (#Resp = 3);
+#RB_FueraDeZona := NOT #Retirando;
+END_FUNCTION_BLOCK

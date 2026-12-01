@@ -1,0 +1,19 @@
+// DB_Ajustes · tiempos configurables desde el HMI. Valores de partida de guia_01_requisitos.md.
+// Los tres tiempos de posicionamiento (T_Lectura, T_CZ, T_Fin) se ajustan en la mesa.
+DATA_BLOCK "DB_Ajustes"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      T_Lectura : Time := T#1s;
+      T_CZ : Time := T#1s;
+      T_Fin : Time := T#1s;
+      T_CW : Time := T#1500ms;
+      T_CZ_empuje : Time := T#1500ms;
+      T_CX : Time := T#1500ms;
+      T_Retorno : Time := T#1s;
+      T_Vigilancia : Time := T#10s;
+      T_Robot : Time := T#15s;
+   END_STRUCT;
+BEGIN
+END_DATA_BLOCK

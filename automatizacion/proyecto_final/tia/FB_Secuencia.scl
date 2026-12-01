@@ -1,0 +1,313 @@
+// =====================================================================
+// FB_Secuencia  ·  Mesa INDAEN (S7-1200 CPU 1212C)  ·  BORRADOR SIN COMPILAR
+// Secuencia completa: arranque, negro / blanco / no seguro, recirculación,
+// modo cíclico, emergencia y falla. Etapas según guia_02_primer_ensayo.md.
+// Importar en TIA Portal: Bloques de programa > Agregar fuente externa (.scl)
+// > clic derecho > Generar bloques. Corregir lo que el compilador marque.
+//
+// Etapas (#Etapa):
+//   0 reposo        10 E1 transporte a P6     11 E1 posicionando (T_Lectura)
+//   20 E2 solicitud 21 E2 acuse
+//   30 E3N negro normal, espera retiro
+//   31 E3T CW extiende   32 CW retorna
+//   40 E4D MC hasta P3   41 posicionando (T_CZ)  50 E5D CZ extiende  51 CZ retorna
+//   60 E4B MC+MA hasta P2  61 MA hasta P1  62 posicionando (T_Fin)
+//   70 E5B decide   71 CX extiende   72 CX retorna  -> 10
+//   98 emergencia   99 falla (comunicación / vigilancia / robot)
+//
+// DECISIÓN PENDIENTE CON EL DOCENTE: negro en modo cíclico. Aquí se asume
+// (propuesta de integracion/contexto_robotica.md): se conserva "negro" como
+// lectura, la caja sigue por CW y la ruta hasta CX y no se espera el retiro.
+// =====================================================================
+FUNCTION_BLOCK "FB_Secuencia"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      P1 : Bool;
+      P2 : Bool;
+      P3 : Bool;
+      P4 : Bool;
+      P5 : Bool;
+      P6 : Bool;
+      Marcha : Bool;
+      EmergenciaOK : Bool;     // contacto NC: TRUE = sana, FALSE = accionada
+      Ciclico : Bool;
+      Reconocer : Bool;
+      RB_Listo : Bool;
+      RB_ResNegro : Bool;
+      RB_ResBlanco : Bool;
+      RB_ResNoSeguro : Bool;
+      RB_RetiroCompleto : Bool;
+      RB_FueraDeZona : Bool;
+      T_Lectura : Time;
+      T_CZ : Time;
+      T_Fin : Time;
+      T_CW : Time;
+      T_CZ_empuje : Time;
+      T_CX : Time;
+      T_Retorno : Time;
+      T_Vigilancia : Time;
+      T_Robot : Time;
+   END_VAR
+
+   VAR_OUTPUT
+      MA : Bool;
+      MB : Bool;
+      MC : Bool;
+      CW : Bool;
+      CZ : Bool;
+      CX : Bool;
+      PLC_CajaEnLectura : Bool;
+      PLC_ModoCiclico : Bool;
+      PLC_ResultadoRecibido : Bool;
+      PLC_Emergencia : Bool;
+      AlarmaEmergencia : Bool;
+      AlarmaComunicacion : Bool;
+      AlarmaVigilancia : Bool;
+      Etapa : Int;
+      Resultado : Int;         // 0 ninguno, 1 negro, 2 blanco, 3 no seguro
+      CntNegras : DInt;
+      CntBlancas : DInt;
+      CntRecirc : DInt;
+   END_VAR
+
+   VAR
+      Ruta : Int;              // 2 = ruta blanca (hacia MA), 3 = ruta dudosa (hacia CZ)
+      rMarcha : R_TRIG;
+      rReconocer : R_TRIG;
+      rP1 : R_TRIG;
+      rP2 : R_TRIG;
+      rP3 : R_TRIG;
+      rP6 : R_TRIG;
+      tLect : TON_TIME;
+      tCZp : TON_TIME;
+      tFin : TON_TIME;
+      tCW : TON_TIME;
+      tCZe : TON_TIME;
+      tCX : TON_TIME;
+      tRet : TON_TIME;
+      tVig : TON_TIME;
+      tRobot : TON_TIME;
+   END_VAR
+
+   VAR_TEMP
+      nRes : Int;
+   END_VAR
+
+BEGIN
+// ---- Flancos y número de resultados activos ----
+#rMarcha(CLK := #Marcha);
+#rReconocer(CLK := #Reconocer);
+#rP1(CLK := #P1);
+#rP2(CLK := #P2);
+#rP3(CLK := #P3);
+#rP6(CLK := #P6);
+#nRes := BOOL_TO_INT(#RB_ResNegro) + BOOL_TO_INT(#RB_ResBlanco) + BOOL_TO_INT(#RB_ResNoSeguro);
+
+// ---- Temporizadores (se reinician solos al salir de su etapa) ----
+#tLect(IN := (#Etapa = 11), PT := #T_Lectura);
+#tCZp(IN := (#Etapa = 41), PT := #T_CZ);
+#tFin(IN := (#Etapa = 62), PT := #T_Fin);
+#tCW(IN := ((#Etapa = 31) AND #RB_FueraDeZona), PT := #T_CW);
+#tCZe(IN := (#Etapa = 50), PT := #T_CZ_empuje);
+#tCX(IN := (#Etapa = 71), PT := #T_CX);
+#tRet(IN := ((#Etapa = 32) OR (#Etapa = 51) OR (#Etapa = 72)), PT := #T_Retorno);
+// Vigilancia: cinta en marcha esperando su sensor, o CW esperando brazo fuera de zona
+#tVig(IN := ((#Etapa = 10) OR (#Etapa = 40) OR (#Etapa = 60) OR (#Etapa = 61)
+             OR ((#Etapa = 31) AND NOT #RB_FueraDeZona)), PT := #T_Vigilancia);
+// Robot: desde la solicitud hasta el cierre del acuse, o hasta el retiro
+#tRobot(IN := ((#Etapa = 20) OR (#Etapa = 21) OR (#Etapa = 30)), PT := #T_Robot);
+
+// ---- Transiciones globales (la emergencia manda sobre todo) ----
+IF (#Etapa <> 98) AND NOT #EmergenciaOK THEN
+    #Etapa := 98;
+ELSIF (#Etapa <> 98) AND (#Etapa <> 99) THEN
+    IF #tVig.Q THEN
+        #AlarmaVigilancia := TRUE;
+        #Etapa := 99;
+    ELSIF #tRobot.Q THEN
+        #AlarmaComunicacion := TRUE;
+        #Etapa := 99;
+    ELSIF (#Etapa <> 0) AND NOT #RB_Listo THEN
+        #AlarmaComunicacion := TRUE;     // pérdida de enlace o de RB_Listo en marcha
+        #Etapa := 99;
+    END_IF;
+END_IF;
+
+// ---- Salidas a cero; cada etapa activa solo lo que necesita ----
+#MA := FALSE;  #MB := FALSE;  #MC := FALSE;
+#CW := FALSE;  #CZ := FALSE;  #CX := FALSE;
+
+CASE #Etapa OF
+    0:  // E0 reposo
+        IF #rMarcha.Q AND #EmergenciaOK AND #RB_Listo THEN
+            #Resultado := 0;
+            #Etapa := 10;
+        END_IF;
+
+    10: // E1: MB lleva la caja por P4, P5 y P6
+        #MB := TRUE;
+        IF #rP6.Q THEN
+            #Etapa := 11;
+        END_IF;
+
+    11: // E1: posicionamiento en lectura (T_Lectura)
+        #MB := TRUE;
+        IF #tLect.Q THEN
+            #Resultado := 0;
+            #Etapa := 20;
+        END_IF;
+
+    20: // E2: solicitud de lectura; guardar un único resultado
+        IF #nRes = 1 THEN
+            IF #RB_ResNegro THEN
+                #Resultado := 1;
+            ELSIF #RB_ResBlanco THEN
+                #Resultado := 2;
+            ELSE
+                #Resultado := 3;
+            END_IF;
+        ELSIF #nRes > 1 THEN
+            #Resultado := 3;             // dos resultados a la vez = no seguro
+        END_IF;
+        IF #Resultado <> 0 THEN
+            #Etapa := 21;
+        END_IF;
+
+    21: // E2: acuse; esperar que el ABB borre su resultado
+        IF #nRes = 0 THEN
+            CASE #Resultado OF
+                1:  // negro
+                    IF #Ciclico THEN
+                        #CntNegras := #CntNegras + 1;
+                        #Ruta := 2;      // ASUNCIÓN: negro en cíclico sigue la ruta blanca
+                        #Etapa := 31;
+                    ELSE
+                        #Etapa := 30;
+                    END_IF;
+                2:  // blanco
+                    #Ruta := 2;
+                    #Etapa := 31;
+                ELSE // no seguro
+                    #Ruta := 3;
+                    #Etapa := 31;
+            END_CASE;
+        END_IF;
+
+    30: // E3N: negro en modo normal; el ABB retira
+        IF #RB_RetiroCompleto AND #RB_FueraDeZona THEN
+            #CntNegras := #CntNegras + 1;
+            #Etapa := 0;
+        END_IF;
+
+    31: // E3T: CW transfiere de cinta 2 a 3, solo con el brazo fuera de zona
+        #CW := #RB_FueraDeZona;
+        IF #tCW.Q THEN
+            #Etapa := 32;
+        END_IF;
+
+    32: // CW retorna
+        IF #tRet.Q THEN
+            IF #Ruta = 3 THEN
+                #Etapa := 40;
+            ELSE
+                #Etapa := 60;
+            END_IF;
+        END_IF;
+
+    40: // E4D: MC lleva la caja hasta P3
+        #MC := TRUE;
+        IF #rP3.Q THEN
+            #Etapa := 41;
+        END_IF;
+
+    41: // E4D: posicionamiento frente a CZ (T_CZ), MC sigue hasta vencer
+        #MC := TRUE;
+        IF #tCZp.Q THEN
+            #Etapa := 50;
+        END_IF;
+
+    50: // E5D: CZ devuelve la caja a la cinta 2 (entre P4 y P5)
+        #CZ := TRUE;
+        IF #tCZe.Q THEN
+            #Etapa := 51;
+        END_IF;
+
+    51: // CZ retorna; recirculación contada
+        IF #tRet.Q THEN
+            #CntRecirc := #CntRecirc + 1;
+            #Etapa := 10;                // MB arranca, P5 y P6 de nuevo
+        END_IF;
+
+    60: // E4B: MC y MA juntas; P3 pasa con CZ retraído; en P2 se detiene MC
+        #MC := TRUE;
+        #MA := TRUE;
+        IF #rP2.Q THEN
+            #Etapa := 61;
+        END_IF;
+
+    61: // MA sigue hasta P1
+        #MA := TRUE;
+        IF #rP1.Q THEN
+            #Etapa := 62;
+        END_IF;
+
+    62: // E5B: posicionamiento junto a MA (T_Fin)
+        #MA := TRUE;
+        IF #tFin.Q THEN
+            #Etapa := 70;
+        END_IF;
+
+    70: // E5B: normal = retiro manual; cíclico = vuelta por CX
+        IF #Ciclico THEN
+            #Etapa := 71;
+        ELSE
+            IF #Resultado = 2 THEN
+                #CntBlancas := #CntBlancas + 1;
+            END_IF;
+            #Etapa := 0;
+        END_IF;
+
+    71: // CX devuelve la caja al inicio de la cinta 2
+        #CX := TRUE;
+        IF #tCX.Q THEN
+            #Etapa := 72;
+        END_IF;
+
+    72:
+        IF #tRet.Q THEN
+            #Etapa := 10;
+        END_IF;
+
+    98: // Emergencia: todo detenido; rearme = desenclavar + retirar caja + reconocer
+        IF #EmergenciaOK AND #rReconocer.Q THEN
+            #Etapa := 0;                 // la siguiente caja exige una marcha nueva
+        END_IF;
+
+    99: // Falla de comunicación, vigilancia o robot
+        IF #rReconocer.Q AND #RB_Listo AND #EmergenciaOK THEN
+            #AlarmaComunicacion := FALSE;
+            #AlarmaVigilancia := FALSE;
+            #Etapa := 0;
+        END_IF;
+
+    ELSE
+        #Etapa := 99;
+END_CASE;
+
+// ---- Protecciones finales ----
+// Ninguna cinta arranca con un cilindro extendido y ningún cilindro empuja con cintas en marcha
+IF #CW OR #CZ OR #CX THEN
+    #MA := FALSE;  #MB := FALSE;  #MC := FALSE;
+END_IF;
+IF #MA OR #MB OR #MC THEN
+    #CW := FALSE;  #CZ := FALSE;  #CX := FALSE;
+END_IF;
+
+// ---- Señales hacia el ABB y alarmas ----
+#PLC_CajaEnLectura := (#Etapa = 20);
+#PLC_ResultadoRecibido := (#Etapa = 21);
+#PLC_ModoCiclico := #Ciclico;
+#PLC_Emergencia := (NOT #EmergenciaOK) OR (#Etapa = 98);
+#AlarmaEmergencia := (#Etapa = 98);
+END_FUNCTION_BLOCK

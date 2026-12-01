@@ -2,6 +2,8 @@
 
 Proyecto final: la mesa INDAEN clasifica cajas con un PLC Siemens S7-1200 y un robot ABB IRB 120. Automatización programa el PLC y el HMI. Robótica prepara el ABB. Al final se unen por PROFINET.
 
+**Lo que tienes que hacer tú, en orden y con casillas: [TUS_PASOS.md](TUS_PASOS.md).**
+
 ## Guías
 
 | Guía | Quién | Para qué |

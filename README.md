@@ -2,7 +2,7 @@
 
 Proyecto común de Robótica y Automatización Industrial de la UCB Tarija. La celda de INDAEN clasifica cajas metálicas por color con una mesa de tres cintas, un PLC Siemens y un robot ABB IRB 120.
 
-**Proyecto final · 1 de diciembre de 2026.** **Para empezar con Automatización, abrir [la Guía 2 · Empieza aquí](automatizacion/proyecto_final/guia_02_primer_ensayo.md).** Lleva paso a paso del plano de la mesa al GRAFCET, TIA Portal y el primer ensayo con una caja. La [Guía 1](automatizacion/proyecto_final/guia_01_requisitos.md) explica qué calificará el docente.
+**Proyecto final · 1 de diciembre de 2026.** **Para empezar, abrir [Tus pasos](docs/guia_maestra/TUS_PASOS.md).** Para el detalle de Automatización, [la Guía 2 · Empieza aquí](automatizacion/proyecto_final/guia_02_primer_ensayo.md). Lleva paso a paso del plano de la mesa al GRAFCET, TIA Portal y el primer ensayo con una caja. La [Guía 1](automatizacion/proyecto_final/guia_01_requisitos.md) explica qué calificará el docente.
 
 ## Árbol del repositorio
 

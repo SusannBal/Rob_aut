@@ -1,0 +1,35 @@
+﻿Nombre;Tipo de datos;Dirección;Comentario;Estado
+P1;Bool;%I0.0;Sensor P1 (cinta 1, lado CX). Hipótesis: I0.0-I0.5 = P1-P6 en orden;Hipótesis
+P2;Bool;%I0.1;Sensor P2 (cinta 1, junto a CZ);Hipótesis
+P3;Bool;%I0.2;Sensor P3 (cinta 3);Hipótesis
+P4;Bool;%I0.3;Sensor P4 (cinta 2, entrada);Hipótesis
+P5;Bool;%I0.4;Sensor P5 (cinta 2). Anotado OMRON E3FB-TP11;Hipótesis
+P6;Bool;%I0.5;Sensor P6 (cinta 2, lectura). Anotado fotoeléctrico con reflector;Hipótesis
+Emergencia_NC;Bool;%I0.6;Emergencia NC: 1 = sana, 0 = accionada. DISCREPANCIA: el informe de visita registra I0.6 como pulsador verde/reset;Discrepancia
+Marcha;Bool;%I0.7;Pulsador verde NA. DISCREPANCIA: el informe de visita registra I0.7 como emergencia;Discrepancia
+MA;Bool;%Q0.0;Motor cinta 1 (hacia retiro manual). Hipótesis por rótulo de foto;Hipótesis
+MB;Bool;%Q0.1;Motor cinta 2 (hacia el robot);Hipótesis
+MC;Bool;%Q0.2;Motor cinta 3 (hacia CZ);Hipótesis
+CW;Bool;%Q0.3;Cilindro cinta 2 a 3, junto al robot. DISCREPANCIA: la foto rotula Q0.3 en el extremo izquierdo;Discrepancia
+CZ;Bool;%Q0.4;Cilindro zona central, cinta 3 a 2;Hipótesis
+CX;Bool;%Q0.5;Cilindro cinta 1 a 2, junto al retiro. DISCREPANCIA: la foto rotula Q0.5 junto al robot;Discrepancia
+PLC_CajaEnLectura;Bool;%M30.0;PLC a ABB: caja detenida en lectura (solicitud). En la mesa pasa a periferia PROFINET;Pendiente
+PLC_ModoCiclico;Bool;%M30.1;PLC a ABB: modo cíclico activo;Pendiente
+PLC_ResultadoRecibido;Bool;%M30.2;PLC a ABB: acuse del resultado;Pendiente
+PLC_Emergencia;Bool;%M30.3;PLC a ABB: aviso de emergencia;Pendiente
+RB_Listo;Bool;%M31.0;ABB a PLC: robot listo;Pendiente
+RB_ResNegro;Bool;%M31.1;ABB a PLC: resultado negro;Pendiente
+RB_ResBlanco;Bool;%M31.2;ABB a PLC: resultado blanco;Pendiente
+RB_ResNoSeguro;Bool;%M31.3;ABB a PLC: lectura no segura;Pendiente
+RB_RetiroCompleto;Bool;%M31.4;ABB a PLC: retiro de la caja negra completo;Pendiente
+RB_FueraDeZona;Bool;%M31.5;ABB a PLC: brazo fuera de la zona de transferencia;Pendiente
+HMI_Marcha;Bool;%M400.0;HMI: marcha (momentáneo: SetBit al pulsar, ResetBit al soltar);Propuesta
+HMI_Ciclico;Bool;%M400.1;HMI: selector modo cíclico (switch);Propuesta
+HMI_Reconocer;Bool;%M400.2;HMI: reconocer alarma (momentáneo);Propuesta
+HMI_ParoSim;Bool;%M400.3;HMI: simula emergencia solo en PLCSIM, no usar en la mesa;Propuesta
+Sim_SimListo;Bool;%M410.0;Simulación: RB_Listo del ABB simulado;Propuesta
+Sim_Reiniciar;Bool;%M410.1;Simulación: reinicia la secuencia de lecturas del ABB simulado;Propuesta
+Sim_Lectura1;Int;%MW412;Simulación: 1.ª lectura (0 sin respuesta, 1 negro, 2 blanco, 3 no seguro);Propuesta
+Sim_Lectura2;Int;%MW414;Simulación: 2.ª lectura;Propuesta
+Sim_Lectura3;Int;%MW416;Simulación: 3.ª lectura;Propuesta
+Sim_Lectura4;Int;%MW418;Simulación: 4.ª lectura;Propuesta
