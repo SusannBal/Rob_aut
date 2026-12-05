@@ -1,10 +1,12 @@
 # Programa del PLC · borrador para TIA Portal
 
+> **Actualizado 4-dic.** Los `.scl` son **solo referencia de la lógica**. La rúbrica exige programar en **Ladder, por bloques separados** (OB1 solo llama a bloques; secuencia, cintas, cilindros, robot y alarmas en bloques distintos; FB con DB de instancia), **sin direcciones absolutas en la lógica**. Las señales `PLC_`/`RB_` van en un **DB propio** (`DB_Robot`), no en `%M`. La comunicación con el robot es **Ethernet** con la PC Ubuntu/ROS (p. ej. TSEND_C), no PROFINET.
+
 **Estado: borrador sin compilar.** Lo escribí a mano a partir del enunciado y de `guia_02_primer_ensayo.md`. Nadie lo ha compilado ni probado. Tu primera tarea es importarlo, corregir lo que marque el compilador y ensayarlo en PLCSIM con la guía de abajo.
 
 | Archivo | Qué es |
 | --- | --- |
-| [tabla_variables.csv](tabla_variables.csv) | Etiquetas del PLC: 8 entradas, 6 salidas, 10 señales PLC↔ABB, memorias del HMI y de simulación. |
+| [tabla_variables.csv](tabla_variables.csv) | Etiquetas del PLC: 8 entradas, 6 salidas, 10 señales PLC↔robot (en DB_Robot), memorias del HMI y de simulación. |
 | [DB_Ajustes.scl](DB_Ajustes.scl) | Bloque de datos con los 9 tiempos, para ajustar desde el HMI. |
 | [FB_Secuencia.scl](FB_Secuencia.scl) | La secuencia completa (etapas 0 a 99). |
 | [FB_ABB_Sim.scl](FB_ABB_Sim.scl) | ABB simulado que contesta negro, blanco o no seguro, según lo que elijas. |
@@ -37,7 +39,7 @@
 "PLC_ResultadoRecibido" := "DB_Secuencia".PLC_ResultadoRecibido;
 "PLC_Emergencia" := "DB_Secuencia".PLC_Emergencia;
 
-// Solo en simulación (quitar en la mesa y conectar los RB_* a periferia PROFINET):
+// Solo en simulación (quitar en la mesa y conectar los RB_* a la comunicación Ethernet, Actualizado 4-dic):
 "DB_ABB_Sim"(PLC_CajaEnLectura := "PLC_CajaEnLectura", PLC_ResultadoRecibido := "PLC_ResultadoRecibido",
     SimListo := "Sim_SimListo", Reiniciar := "Sim_Reiniciar",
     Lectura1 := "Sim_Lectura1", Lectura2 := "Sim_Lectura2", Lectura3 := "Sim_Lectura3", Lectura4 := "Sim_Lectura4");
@@ -80,7 +82,7 @@ Guarda una captura de la tabla de observación en los pasos 3, 7 y 10. Es la tra
 ## Qué NO está resuelto
 
 - **Direcciones físicas.** Las entradas y salidas son hipótesis. Verifícalas en el laboratorio antes de cargar al PLC real.
-- **PROFINET real.** En la mesa las diez señales pasan a periferia. Ahora usan `%M30` y `%M31` para simular.
+- **Ethernet real (Actualizado 4-dic; antes PROFINET).** En la mesa las diez señales viajan por Ethernet a la PC Ubuntu/ROS. En el borrador usan `%M30` y `%M31` para simular; en el proyecto real deben estar en `DB_Robot`.
 - **Negro en modo cíclico.** Es una asunción, marcada en el código. Confírmala con el docente.
 - **Cilindros sin finales de carrera.** Los tiempos `T_CW`, `T_CZ_empuje` y `T_CX` son estimados. Ajústalos en la mesa.
 - **Rearme tras falla.** El código la libera con `Reconocer` y vuelve a reposo. Falta acordar si hay que retirar la caja primero.

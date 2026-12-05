@@ -1,3 +1,5 @@
+> **Actualizado 4-dic.** PROFINET queda reemplazado: el robot lo controla una PC Ubuntu con ROS (nodo Python) y el PLC se comunica con ella por Ethernet (p. ej. TSEND_C; PC 192.168.125.1, PLC 192.168.125.30). Las señales PLC_/RB_ siguen igual, pero van en un DB propio del PLC. Donde este documento diga PROFINET, IO-Controller/IO-Device o periferia, léase Ethernet con la PC Ubuntu/ROS.
+
 # Robótica para la clasificación de cajas
 
 El ABB IRB 120 tiene dos tareas en la mesa de Automatización. Lee una caja detenida frente al cilindro CW y, en modo normal, retira la caja si es negra. El PLC Siemens S7-1200 CPU 1212C decide la ruta y acciona cintas y cilindros. La guía de IMT-343 del 20 de noviembre de 2026 define la secuencia en las páginas 5–7 y el intercambio de señales en la página 8. [Proyecto final de clasificación de cajas por color con recirculación y robot ABB](../automatizacion/enunciados/Proyecto_Final_Clasificacion_Cajas.pdf)

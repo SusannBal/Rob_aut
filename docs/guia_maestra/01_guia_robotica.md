@@ -2,7 +2,7 @@
 
 Orden de trabajo del ABB IRB 120 + IRC5 para el proyecto final. Sin Raspberry Pi: todo corre en una PC Windows y en el IRC5. Fuentes: [contexto de Robótica](../../integracion/contexto_robotica.md), [requisitos](../../automatizacion/proyecto_final/guia_01_requisitos.md), [idea del 26/11](../ideas/2026-11-26.md), [Robótica (submódulo, rev. 739a72e)](../../robotica/). Raíz de VEVAS Studio en esta guía: `robotica/04_hito3_4_control_real/02_vevas_studio/` (abreviada `VS/`).
 
-**Límite honesto.** VEVAS ya mueve el brazo (figuras, juntas, RWS). **No** trae lectura de color, señales PROFINET ni retiro de cajas: eso se construye en los pasos 2 y 3 y se marca como evidencia propia.
+**Límite honesto.** VEVAS ya mueve el brazo (figuras, juntas, RWS). **No** trae lectura de color, señales PLC_/RB_ por Ethernet ni retiro de cajas: eso se construye en los pasos 2 y 3 y se marca como evidencia propia.
 
 ## Paso 1 · Arrancar VEVAS Studio en simulación (Windows)
 
@@ -44,9 +44,9 @@ python consola_vevas.py --modo sim --puerto 9012 --abrir
 
 **Terminó cuando** hay 3 sesiones en `VS/sesiones/` (negro, blanco, no seguro) y el documento de decisiones. La simulación **no** valida color ni agarre real.
 
-## Paso 3 · Comportamiento según las señales PROFINET
+## Paso 3 · Comportamiento según las señales PLC_/RB_ (Actualizado 4-dic: por Ethernet, no PROFINET)
 
-Direcciones de bits **aún sin asignar** (acordar con Automatización; ver [guía de requisitos](../../automatizacion/proyecto_final/guia_01_requisitos.md) y [enunciado, p. 8](../../automatizacion/enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=8)). El S7-1200 es IO-Controller; el IRC5 es IO-Device (opción PROFINET 888-2/888-3 por verificar).
+Direcciones de bits **aún sin asignar** (acordar con Automatización; ver [guía de requisitos](../../automatizacion/proyecto_final/guia_01_requisitos.md) y [enunciado, p. 8](../../automatizacion/enunciados/Proyecto_Final_Clasificacion_Cajas.pdf#page=8)). **Actualizado 4-dic:** el robot lo controla una PC Ubuntu (192.168.125.1) con ROS; un nodo Python habla por Ethernet con el PLC (192.168.125.30) con el protocolo que elija el grupo (p. ej. TSEND_C/TCP, Modbus TCP). Las señales y su comportamiento siguen igual; ya no hay IO-Controller/IO-Device ni opción 888-2/888-3.
 
 | Señal | Qué hace Robótica |
 | --- | --- |
@@ -92,7 +92,7 @@ Orden de pruebas reales:
 - [ ] E. Con una caja: lectura real, los tres colores, retiro negro, `RB_FueraDeZona` y nuevo ciclo.
 - [ ] F. Fallos: `PLC_Emergencia`, `T_Robot` (15 s) vencido, pérdida del enlace.
 
-**Terminó cuando** A a F están registrados. Si falta la opción PROFINET o el sensor/pinza, parar en el último paso válido y documentarlo (costo y alcance con el docente).
+**Terminó cuando** A a F están registrados. Si falta el enlace Ethernet con el PLC o el sensor/pinza, parar en el último paso válido y documentarlo (costo y alcance con el docente).
 
 ## Paso 5 · Evidencia que guardar
 

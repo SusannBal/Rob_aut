@@ -1,5 +1,7 @@
 # Tus pasos · lo que tienes que hacer tú, en orden
 
+> **Qué cambió el 4-dic (Actualizado 4-dic).** (1) La comunicación PLC–robot **no es PROFINET**: el robot lo controla una PC Ubuntu con ROS (nodo Python) y el PLC habla con ella por Ethernet con el protocolo que elija el grupo (p. ej. TSEND_C). (2) Red por cable: PC Ubuntu/robot 192.168.125.1, PLC 192.168.125.30, HMI 192.168.125.67. (3) Equipo fijo: CPU 1212C AC/DC/Relé firmware V4.6, HMI KTP400 Basic v17.0.0.0, TIA Portal V20 parchado. (4) La rúbrica pide Ladder, bloques separados, sin direcciones absolutas en la lógica y señales PLC_/RB_ en un DB propio. (5) La rúbrica oficial es A-F (40 pts de revisión previa + 60 de defensa). **Entrega: 15 de diciembre, 23:59, al LMS.** La fecha de la defensa no se dijo en clase: confirmarla con el docente.
+
 Lo que se podía adelantar sin la mesa ya está hecho (borradores). Tú haces lo que exige TIA Portal, el laboratorio y el docente. Marca cada casilla al terminar. Si un paso falla, no sigas: anota qué pasó y pregunta.
 
 ## Qué ya está hecho (a revisar, no a empezar de cero)
@@ -49,7 +51,7 @@ Lo que se podía adelantar sin la mesa ya está hecho (borradores). Tú haces lo
 ## Parte E · Unión con Robótica
 
 - [ ] **E1.** Acuerden juntos la tabla de las 10 señales ([guía de unión](03_guia_union.md), hito H1).
-- [ ] **E2.** Quita el ABB simulado del OB1 y conecta las señales a periferia PROFINET.
+- [ ] **E2.** Quita el ABB simulado del OB1 y conecta las señales por Ethernet con la PC Ubuntu/ROS (Actualizado 4-dic; ya no periferia PROFINET).
 - [ ] **E3.** Prueba del enlace con el docente (hitos H4 y H5).
 
 ## Parte F · Entrega
@@ -60,5 +62,5 @@ Lo que se podía adelantar sin la mesa ya está hecho (borradores). Tú haces lo
 
 - Las direcciones físicas, el sentido de las cintas y cuál cilindro es cuál.
 - Qué hace una caja negra en modo cíclico (el código asume una ruta; está marcado).
-- La opción PROFINET del ABB, el sensor de color y la pinza.
+- El protocolo Ethernet con la PC Ubuntu/ROS (Actualizado 4-dic; antes opción PROFINET del ABB), el sensor de color y la pinza.
 - Si el HMI de la entrega es el panel real o WinCC en simulación.

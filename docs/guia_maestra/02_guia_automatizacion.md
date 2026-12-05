@@ -1,12 +1,14 @@
-# Guía maestra 02 · Automatización por fases (PLC, HMI y PROFINET)
+# Guía maestra 02 · Automatización por fases (PLC, HMI y Ethernet con la PC del robot)
 
-Plan de trabajo para la mesa INDAEN (3 cintas MA/MB/MC, cilindros CW/CZ/CX, sensores P1-P6, S7-1200 1212C, HMI y ABB IRB 120 por PROFINET). No se usa Raspberry Pi: todo el control corre en el PLC. Esta guía **resume y apunta**; el detalle está en:
+Plan de trabajo para la mesa INDAEN (3 cintas MA/MB/MC, cilindros CW/CZ/CX, sensores P1-P6, S7-1200 1212C, HMI y ABB IRB 120 controlado por una PC Ubuntu con ROS; **Actualizado 4-dic: la comunicación PLC–robot es Ethernet (p. ej. TSEND_C), no PROFINET**). Programación en Ladder, en bloques separados, sin direcciones absolutas en la lógica y con las señales PLC_/RB_ en un DB propio. Entrega: 15-dic 23:59 al LMS. No se usa Raspberry Pi: todo el control corre en el PLC. Esta guía **resume y apunta**; el detalle está en:
 
 - [Guía 01 · Requisitos](../../automatizacion/proyecto_final/guia_01_requisitos.md) (recorrido, temporizadores, señales, rúbrica)
 - [Guía 02 · Primer ensayo](../../automatizacion/proyecto_final/guia_02_primer_ensayo.md) (etapas E0-E5B, pasos TIA, primer ensayo)
 - [Registro de E/S](../../automatizacion/proyecto_final/registro_es.csv) · [Protocolo de pruebas](../../automatizacion/proyecto_final/protocolo_pruebas.csv) · [Contexto de robótica](../../integracion/contexto_robotica.md)
 
 ## Mapa de fases y rúbrica (100 puntos)
+
+> **Actualizado 4-dic:** la rúbrica oficial es A-F: Parte 1 (40 pts: A Programa PLC 16, B HMI 10, C Comunicación Ethernet/ROS 4, D Informe 10) y Parte 2 (60 pts: E Mesa 20, F Individual 40). Los puntajes entre paréntesis de la tabla son los del enunciado anterior; úsalos solo como guía de fases. Ver [guía 01 §4](../../automatizacion/proyecto_final/guia_01_requisitos.md).
 
 | Fase | Qué se cierra | Criterio de rúbrica al que aporta |
 | --- | --- | --- |
@@ -15,7 +17,7 @@ Plan de trabajo para la mesa INDAEN (3 cintas MA/MB/MC, cilindros CW/CZ/CX, sens
 | F3 TIA Portal | Tags, DB, E0-E2 hasta CW | Programa PLC (25, parte) |
 | F4 Ramas completas | Ramas, emergencia, cíclico, enclavamientos | Programa PLC (25), Seguridad (10) |
 | F5 HMI | Sinóptico, ajustes, alarmas | HMI (15) |
-| F6 PROFINET real | Intercambio PLC-ABB en la mesa | Comunicación PROFINET (15) |
+| F6 Ethernet real (Actualizado 4-dic) | Intercambio PLC–PC Ubuntu/ROS en la mesa | C. Comunicación Ethernet/ROS (4) |
 | F7 Pruebas | 6 casos obligatorios con evidencia | Seguridad (10), Informe y demostración (10) |
 | F8 Entrega | Informe PDF y video | Informe y demostración (10) |
 
@@ -74,15 +76,14 @@ Detalle: [guia_01 §2 HMI](../../automatizacion/proyecto_final/guia_01_requisito
 
 **Terminado cuando:** la fila P17-SIM se cumple y hay capturas de sinóptico, ajustes y alarmas.
 
-## F6 · PROFINET real
+## F6 · Ethernet real con la PC Ubuntu/ROS (Actualizado 4-dic)
 Detalle: [contexto_robotica.md](../../integracion/contexto_robotica.md) (señales, consumo de lectura, acuerdos) y [guia_02 §3 paso 6](../../automatizacion/proyecto_final/guia_02_primer_ensayo.md).
-- [ ] Confirmar opción PROFINET Device del IRC5 y GSDML con docente/integrador.
-- [ ] S7-1200 como IO-Controller, ABB como IO-Device; nombres, IP y direcciones de periferia registrados.
-- [ ] Las 4 señales PLC→ABB y 6 ABB→PLC asignadas en TIA y en RAPID.
+- [ ] Elegir protocolo (TSEND_C/TCP-UDP, Modbus TCP o S7 desde Python); IP y puerto registrados. Red: PC Ubuntu/robot 192.168.125.1, PLC 192.168.125.30, HMI 192.168.125.67.
+- [ ] Las 4 señales PLC→robot y 6 robot→PLC en un DB propio del PLC y leídas/escritas por el nodo ROS en Python.
 - [ ] Protocolo solicitud, resultado, acuse y borrado observado en el enlace real.
 - [ ] Caída de enlace y de `RB_Listo` provocan falla.
 
-**Terminado cuando:** hay captura de la vista de redes y una traza real de una solicitud con su acuse.
+**Terminado cuando:** hay diagrama de red con IP, la configuración del protocolo y una traza real de una solicitud con su acuse.
 
 ## F7 · Pruebas de los 6 casos obligatorios
 Detalle: [protocolo_pruebas.csv](../../automatizacion/proyecto_final/protocolo_pruebas.csv) (filas -SIM y -MESA).
@@ -105,7 +106,7 @@ Detalle: [protocolo_pruebas.csv](../../automatizacion/proyecto_final/protocolo_p
 ## F8 · Informe PDF y video
 Detalle: [guia_01 §4 Entregables](../../automatizacion/proyecto_final/guia_01_requisitos.md).
 - [ ] Portada: asignatura, título, integrantes, grupo, fecha.
-- [ ] Los 9 entregables en orden (componentes, E/S, GRAFCET, programa TIA, PROFINET, HMI, protocolo, video, conclusiones).
+- [ ] Los 9 entregables en orden (componentes, E/S, GRAFCET, programa TIA, comunicación Ethernet, HMI, protocolo, video, conclusiones).
 - [ ] Cada imagen explica qué acredita; anexar planos corregidos.
 - [ ] Video corto con recorrido de la caja y estados relevantes.
 - [ ] Todos los integrantes participan en la demostración.
