@@ -1,5 +1,7 @@
 # Diseño en Ladder (KOP), red por red
 
+> **Actualización 5-dic:** la sección 4 (`Secuencia`, 57 redes) se reparte en varios bloques; ver `DISENO_REPARTO_SECUENCIA.md`. Las redes siguen siendo las mismas, pero viven en `FB_Tiempos`, `FC_Fallas`, `FC_Ordenes`, `FC_Fase1_Lectura`, `FC_Fase2_Desvio`, `FC_Fase3_Retiro` y `FB_Secuencia`.
+
 Plano para armar el programa del PLC (S7-1200 CPU 1212C, TIA Portal V20, interfaz en inglés) tal como lo pide la rúbrica A: **OB1 solo llama; bloques separados para secuencia, cintas, cilindros, robot y alarmas; FB con DB de instancia, FC sin memoria; sin direcciones absolutas en la lógica; señales `PLC_`/`RB_` en un DB propio.**
 
 Capa de E/S: ver `DISENO_FC_IO.md` (`Entradas [FC1]` copia `%I` a memorias `M_*` al inicio; `Salidas [FC7]` copia memorias a `%Q` al final; etiquetas en `tags_import_TIA.xlsx`). **En todos los bloques de abajo, la lógica usa solo las memorias `M_P1`…`M_P6`, `M_Emergencia_OK`, `M_Marcha`, `M_MA`…`M_CX` (y `HMI_*`); nunca las físicas `I1_P1`…`I8_Marcha`, `Q1_MA`…`Q6_CX`, que aparecen solo en `Entradas`/`Salidas`.** Convención de nombres de Susann: `I<n>_...` / `Q<n>_...` físicas, `M_*` en `%M100.x` (imágenes) y `%M200.x` (mandos), `HMI_*` en el Global DB `HMI` (`"HMI".HMI_Marcha`, no en `%M`).
