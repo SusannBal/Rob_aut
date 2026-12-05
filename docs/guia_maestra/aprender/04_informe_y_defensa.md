@@ -40,7 +40,7 @@ Nota: el enunciado §9.1 habla de PROFINET y la rúbrica de Ethernet con PC Ubun
 - [ ] **Cap. 2.** Columnas sugeridas: dirección PLC, símbolo (nombre en TIA), dispositivo, borne, tipo de contacto (NA/NC), continuidad (valor o «sí/no»), prueba funcional (bit en reposo / bit en acción), fecha, quién verificó. Parte de [registro_es.csv](../../../automatizacion/proyecto_final/registro_es.csv).
 - [ ] **Cap. 3.** Tabla con nombre, dirección, sentido (PLC→robot o robot→PLC), significado. Incluye PLC_CajaEnLectura, PLC_ModoCiclico, PLC_ResultadoRecibido, PLC_Emergencia, RB_Listo, RB_ResNegro, RB_ResBlanco, RB_ResNoSeguro, RB_RetiroCompleto, RB_FueraDeZona.
 - [ ] **Cap. 4.** Un párrafo por camino (negra, no segura, blanca, cíclico, emergencia) con los nombres de los pasos del GRAFCET. Un solo paso activo a la vez.
-- [ ] **Cap. 5.** Exporta (impresión a PDF o PDF desde TIA) y añade al margen un comentario breve por bloque: «OB1 solo llama», «FB_Secuencia: pasos», etc. Cada segmento con título y comentario también dentro de TIA.
+- [ ] **Cap. 5.** Exporta (impresión a PDF o PDF desde TIA) y añade al margen un comentario breve por bloque: «OB1 solo llama», «Secuencia [FB1]: pasos», etc. Cada segmento con título y comentario también dentro de TIA.
 - [ ] **Cap. 6.** Captura de la vista de redes + dibujo propio: PC Ubuntu/robot 192.168.125.1, PLC .30, HMI .67, todos en el mismo switch, máscara 255.255.255.0. Protocolo, IP destino, puerto, bloque usado (por ejemplo TSEND_C si lo eligen) y qué hace el nodo ROS.
 - [ ] **Cap. 7.** Una captura por pantalla (Proceso, Ajustes, Alarmas, mínimo). Debajo: qué muestra, qué botones hay, qué variable controla cada uno, el código verde/gris/rojo.
 - [ ] **Cap. 9.** Los casos del protocolo: negra, blanca, no segura, cíclico, desactivar cíclico en recorrido, emergencia, falla de comunicación. La rúbrica D4(1) dice «6 casos»; el enunciado §9.1 lista 6, la defensa tiene 5. Entrega los 6 del enunciado.
@@ -97,7 +97,7 @@ Un cuaderno o una hoja; una fila por problema, escrita **en el momento**, no a �
 
 | N.º | Fecha | Qué pasó (síntoma) | Causa | Qué hice | ¿Resuelto? | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| P-01 | | «Error al compilar FB_Secuencia» | | | | captura |
+| P-01 | | «Error al compilar Secuencia» | | | | captura |
 
 - [ ] Anota **cada error de compilación** y cómo lo corregiste (esto es el A4 de [TUS_PASOS.md](../TUS_PASOS.md)).
 - [ ] Anota discrepancias de direcciones, fallas de comunicación, cambios de firmware, forzados que olvidaste soltar.

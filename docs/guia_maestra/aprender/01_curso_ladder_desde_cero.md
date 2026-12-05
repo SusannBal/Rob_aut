@@ -214,9 +214,9 @@ Regla de oro del curso: **nunca escribas %I0.0 o %Q0.1 dentro de la lógica**. P
    - **Output**: `Motor` (Bool), `EnMarcha` (Bool).
    - **Static** (memoria propia): `Marcado` (Bool). Aquí es donde cada instancia guarda lo suyo.
 3. Segmento "Cinta": `Orden` (NA) -> `Paro` (NC) -> bobina `Motor`. Segundo segmento: `Motor` -> `EnMarcha`.
-4. Crea un **FC_Cintas** (o una zona del bloque de cintas) y arrastra `FB_Cinta` **tres veces**. En cada llamada TIA pregunta por el DB de instancia: nombres `DB_Cinta_MA`, `DB_Cinta_MB`, `DB_Cinta_MC`.
+4. Crea un **Cintas [FC4]** (o una zona del bloque de cintas) y arrastra `FB_Cinta` **tres veces**. En cada llamada TIA pregunta por el DB de instancia: nombres `DB_Cinta_MA`, `DB_Cinta_MB`, `DB_Cinta_MC`.
 5. Conecta parámetros: `Orden` <- `Orden_MA` (Bool de la secuencia), `Motor` -> `MA`; igual para MB y MC con sus ordenes. `Paro` <- `Paro_General` (Bool) en las tres.
-6. En OB1 solo la llamada a `FC_Cintas`.
+6. En OB1 solo la llamada a `Cintas`.
 
 **Cómo comprobar en PLCSIM:** pon `Orden_MA`=1: solo `MA` se enciende. `Orden_MB`=1: solo MB. `Paro_General`=1: las tres se apagan. En el árbol verás 3 DB de instancia nuevos (cada cinta con su memoria).
 

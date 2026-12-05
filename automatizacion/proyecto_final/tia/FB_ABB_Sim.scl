@@ -1,3 +1,4 @@
+// NOTA: este archivo usa nombres antiguos (P1..P6, Marcha, MA..CX son parametros locales de la interfaz). Convencion vigente: fisicas I1_P1..I8_Marcha / Q1_MA..Q6_CX solo en FC_Entradas/FC_Salidas; la logica usa M_* (%M100.x imagenes, %M200.x mandos). En OB1 conectar los parametros a M_P1..M_P6, M_Marcha, M_MA..M_CX.
 // =====================================================================
 // FB_ABB_Sim  ·  ABB simulado para ensayar el PLC sin robot  ·  BORRADOR SIN COMPILAR
 // Responde a PLC_CajaEnLectura con la lectura elegida y cumple el acuse:

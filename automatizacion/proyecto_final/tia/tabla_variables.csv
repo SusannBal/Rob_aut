@@ -1,18 +1,32 @@
 ﻿Nombre;Tipo de datos;Dirección;Comentario;Estado;Nota
-P1;Bool;%I0.0;Sensor P1 (cinta 1, lado CX). Hipótesis: I0.0-I0.5 = P1-P6 en orden;Hipótesis;
-P2;Bool;%I0.1;Sensor P2 (cinta 1, junto a CZ);Hipótesis;
-P3;Bool;%I0.2;Sensor P3 (cinta 3);Hipótesis;
-P4;Bool;%I0.3;Sensor P4 (cinta 2, entrada);Hipótesis;
-P5;Bool;%I0.4;Sensor P5 (cinta 2). Anotado OMRON E3FB-TP11;Hipótesis;
-P6;Bool;%I0.5;Sensor P6 (cinta 2, lectura). Anotado fotoeléctrico con reflector;Hipótesis;
-Emergencia_NC;Bool;%I0.6;Emergencia NC: 1 = sana, 0 = accionada. DISCREPANCIA: el informe de visita registra I0.6 como pulsador verde/reset;Discrepancia;
-Marcha;Bool;%I0.7;Pulsador verde NA. DISCREPANCIA: el informe de visita registra I0.7 como emergencia;Discrepancia;
-MA;Bool;%Q0.0;Motor cinta 1 (hacia retiro manual). Hipótesis por rótulo de foto;Hipótesis;
-MB;Bool;%Q0.1;Motor cinta 2 (hacia el robot);Hipótesis;
-MC;Bool;%Q0.2;Motor cinta 3 (hacia CZ);Hipótesis;
-CW;Bool;%Q0.3;Cilindro cinta 2 a 3, junto al robot. DISCREPANCIA: la foto rotula Q0.3 en el extremo izquierdo;Discrepancia;
-CZ;Bool;%Q0.4;Cilindro zona central, cinta 3 a 2;Hipótesis;
-CX;Bool;%Q0.5;Cilindro cinta 1 a 2, junto al retiro. DISCREPANCIA: la foto rotula Q0.5 junto al robot;Discrepancia;
+I1_P1;Bool;%I0.0;Sensor P1 (cinta 1, lado CX). Hipótesis: I0.0-I0.5 = P1-P6 en orden;Confirmado por informe (croquis, sin medir);
+I2_P2;Bool;%I0.1;Sensor P2 (cinta 1, junto a CZ);Confirmado por informe (croquis, sin medir);
+I3_P3;Bool;%I0.2;Sensor P3 (cinta 3);Confirmado por informe (croquis, sin medir);
+I4_P4;Bool;%I0.3;Sensor P4 (cinta 2, entrada);Confirmado por informe (croquis, sin medir);
+I5_P5;Bool;%I0.4;Sensor P5 (cinta 2). Anotado OMRON E3FB-TP11;Hipótesis (posición I0.4 añadida después en croquis, OMRON confirmado por foto);
+I6_P6;Bool;%I0.5;Sensor P6 (cinta 2, lectura). Anotado fotoeléctrico con reflector;Confirmado por informe (croquis, sin medir);
+I7_Emergencia_NC;Bool;%I0.6;Emergencia NC: 1 = sana, 0 = accionada. DISCREPANCIA: el informe de visita registra I0.6 como pulsador verde/reset;Contradicción informe vs enunciado: croquis dice I0.7=emergencia, verificar en lab;
+I8_Marcha;Bool;%I0.7;Pulsador verde NA. DISCREPANCIA: el informe de visita registra I0.7 como emergencia;Contradicción informe vs enunciado: croquis dice I0.6=verde/reset, verificar en lab;
+Q1_MA;Bool;%Q0.0;Motor cinta 1 (hacia retiro manual). Hipótesis por rótulo de foto;Contradicción: foto rotula Q0.2 en motor trasero izquierdo y Q0.0 en extremo del robot, verificar en lab;
+Q2_MB;Bool;%Q0.1;Motor cinta 2 (hacia el robot);Hipótesis (foto: Q0.1 motor delantero izquierdo);
+Q3_MC;Bool;%Q0.2;Motor cinta 3 (hacia CZ);Contradicción: foto rotula Q0.0 junto al robot (MC) y Q0.2 en motor trasero izquierdo, verificar en lab;
+Q4_CW;Bool;%Q0.3;Cilindro cinta 2 a 3, junto al robot. DISCREPANCIA: la foto rotula Q0.3 en el extremo izquierdo;Contradicción informe vs enunciado: foto rotula Q0.5 junto al robot (CW), Q0.3 a la izquierda, verificar en lab;
+Q5_CZ;Bool;%Q0.4;Cilindro zona central, cinta 3 a 2;Confirmado por informe (rótulo foto: único cilindro central, sin ensayo);
+Q6_CX;Bool;%Q0.5;Cilindro cinta 1 a 2, junto al retiro. DISCREPANCIA: la foto rotula Q0.5 junto al robot;Contradicción informe vs enunciado: foto rotula Q0.3 a la izquierda (CX junto a MA), verificar en lab;
+M_P1;Bool;%M100.0;Imagen de I1_P1: sensor P1 (cinta 1, lado CX);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_P2;Bool;%M100.1;Imagen de I2_P2: sensor P2 (cinta 1, junto a CZ);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_P3;Bool;%M100.2;Imagen de I3_P3: sensor P3 (cinta 3);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_P4;Bool;%M100.3;Imagen de I4_P4: sensor P4 (cinta 2, entrada);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_P5;Bool;%M100.4;Imagen de I5_P5: sensor P5 (cinta 2);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_P6;Bool;%M100.5;Imagen de I6_P6: sensor P6 (cinta 2, lectura);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_Emergencia_OK;Bool;%M100.6;Imagen de I7_Emergencia_NC: 1 = sana, 0 = accionada (no se invierte);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_Marcha;Bool;%M100.7;Imagen de marcha: I8_Marcha OR HMI_Marcha (la escribe Entradas);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
+M_MA;Bool;%M200.0;Mando motor cinta 1 (lo copia FC_Salidas a Q1_MA);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
+M_MB;Bool;%M200.1;Mando motor cinta 2 (lo copia FC_Salidas a Q2_MB);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
+M_MC;Bool;%M200.2;Mando motor cinta 3 (lo copia FC_Salidas a Q3_MC);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
+M_CW;Bool;%M200.3;Mando cilindro CW (lo copia FC_Salidas a Q4_CW);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
+M_CZ;Bool;%M200.4;Mando cilindro CZ (lo copia FC_Salidas a Q5_CZ);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
+M_CX;Bool;%M200.5;Mando cilindro CX (lo copia FC_Salidas a Q6_CX);Propuesta;"Mando de salida en %M200.x; lo escribe la lógica, FC_Salidas lo pasa a %Q"
 PLC_CajaEnLectura;Bool;DB_Robot.PLC_CajaEnLectura;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M30.0
 PLC_ModoCiclico;Bool;DB_Robot.PLC_ModoCiclico;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M30.1
 PLC_ResultadoRecibido;Bool;DB_Robot.PLC_ResultadoRecibido;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M30.2
@@ -23,10 +37,10 @@ RB_ResBlanco;Bool;DB_Robot.RB_ResBlanco;en DB propio, ver comunicacion;Pendiente
 RB_ResNoSeguro;Bool;DB_Robot.RB_ResNoSeguro;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M31.3
 RB_RetiroCompleto;Bool;DB_Robot.RB_RetiroCompleto;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M31.4
 RB_FueraDeZona;Bool;DB_Robot.RB_FueraDeZona;en DB propio, ver comunicacion;Pendiente;Actualizado 4-dic: antes %M31.5
-HMI_Marcha;Bool;%M400.0;HMI: marcha (momentáneo: SetBit al pulsar, ResetBit al soltar);Propuesta;
-HMI_Ciclico;Bool;%M400.1;HMI: selector modo cíclico (switch);Propuesta;
-HMI_Reconocer;Bool;%M400.2;HMI: reconocer alarma (momentáneo);Propuesta;
-HMI_ParoSim;Bool;%M400.3;HMI: simula emergencia solo en PLCSIM, no usar en la mesa;Propuesta;
+HMI_Marcha;Bool;"""HMI"".HMI_Marcha";HMI: marcha (momentáneo: SetBit al pulsar, ResetBit al soltar) (Entradas la une a I8_Marcha en M_Marcha);Propuesta;
+HMI_Ciclico;Bool;"""HMI"".HMI_Ciclico";HMI: selector modo cíclico (switch);Propuesta;
+HMI_Reconocer;Bool;"""HMI"".HMI_Reconocer";HMI: reconocer alarma (momentáneo);Propuesta;
+HMI_ParoSim;Bool;"""HMI"".HMI_ParoSim";HMI: simula emergencia solo en PLCSIM, no usar en la mesa;Propuesta;
 Sim_SimListo;Bool;%M410.0;Simulación: RB_Listo del ABB simulado;Propuesta;
 Sim_Reiniciar;Bool;%M410.1;Simulación: reinicia la secuencia de lecturas del ABB simulado;Propuesta;
 Sim_Lectura1;Int;%MW412;Simulación: 1.ª lectura (0 sin respuesta, 1 negro, 2 blanco, 3 no seguro);Propuesta;

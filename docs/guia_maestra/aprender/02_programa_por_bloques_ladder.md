@@ -12,17 +12,17 @@ Esta guía es el **plano** del programa. Léela después de hacer el curso de TI
 
 | Bloque | Tipo | Para qué sirve | Por qué separado (A1) |
 | --- | --- | --- | --- |
-| `OB1_Main` | OB | Solo **llama** a los demás, en orden. Cero lógica propia. | Rúbrica: «OB1 solo llama bloques». |
-| `FB_Secuencia` | FB + DB instancia | Guarda `Etapa` (Int) y decide a qué etapa se pasa. Un solo paso activo. | Tiene memoria (la etapa y flancos). |
+| `Main [OB1]` | OB | Solo **llama** a los demás, en orden. Cero lógica propia. | Rúbrica: «OB1 solo llama bloques». |
+| `Secuencia [FB1]` | FB + DB instancia | Guarda `Etapa` (Int) y decide a qué etapa se pasa. Un solo paso activo. | Tiene memoria (la etapa y flancos). |
 | `FB_Cinta` | FB | Maneja **una** cinta. Se usa 3 veces: instancias `MA`, `MB`, `MC`. | Mismo código, tres cintas: no se copia nada. |
 | `FB_Cilindro` | FB | Maneja **un** cilindro con tiempo de empuje y de retorno. Instancias `CW`, `CZ`, `CX`. | Tiene temporizadores (memoria). |
 | `FB_ComRobot` | FB | Handshake PLC–ABB: pone las señales `PLC_…`, lee las `RB_…`, guarda un único resultado. | Tiene memoria (resultado guardado). |
-| `FC_Seguridad` | FC | Seta NC, enclavamientos de 7.2, paro general. Entrega `EmergenciaOK` y `Permiso…`. | Sin memoria: basta una FC. |
+| `Seguridad [FC2]` | FC | Seta NC, enclavamientos de 7.2, paro general. Entrega `EmergenciaOK` y `Permiso…`. | Sin memoria: basta una FC. |
 | `FB_Alarmas` | FB | Vigilancia (`T_Vigilancia`), robot (`T_Robot`), alarma de comunicación, emergencia, enclavada hasta reconocer. | Tiene temporizadores y memoria de alarma. |
 | `FC_Animacion` | FC (opcional) | Variables auxiliares para animar el HMI (cinta que «se mueve»). | Se puede borrar sin afectar el proceso. |
 | `DB_Ajustes` | DB global | Todos los tiempos (`T_Lectura`, `T_CZ`, `T_Fin`, `T_CW`, `T_CZ_empuje`, `T_CX`, `T_Retorno`, `T_Vigilancia`, `T_Robot`). | Un lugar único donde cambiar un tiempo. |
 | `DB_Robot` | DB global | Las señales `PLC_CajaEnLectura`, `PLC_ModoCiclico`, `PLC_ResultadoRecibido`, `PLC_Emergencia` y `RB_Listo`, `RB_ResNegro`, `RB_ResBlanco`, `RB_ResNoSeguro`, `RB_RetiroCompleto`, `RB_FueraDeZona`. | Es la «ventana» al robot; luego se conecta a `TSEND_C`/`TRCV_C` sin tocar la lógica. |
-| `DB_HMI` | DB global | `HMI_Marcha`, `HMI_Ciclico`, `HMI_Reconocer`, contadores, `Etapa` visible, textos de alarma. | La pantalla solo lee y escribe aquí. |
+| `HMI` | DB global (`"HMI".HMI_Marcha` etc.) | `HMI_Marcha`, `HMI_Ciclico`, `HMI_Reconocer`, contadores, `Etapa` visible, textos de alarma. | La pantalla solo lee y escribe aquí. |
 | `DB_Mesa` | DB global | Entradas y salidas ya con nombre: sensores `P1…P6`, `Marcha`, `Emergencia_NC`, motores y cilindros. | Una sola copia «con nombre» de las E/S físicas. |
 
 **Idea clave:** FB = bloque con memoria (cada uso lleva su DB de instancia); FC = bloque sin memoria; DB = tabla de variables. Cuando una cosa se repite (3 cintas, 3 cilindros), se hace **un FB y se usa tres veces**.
@@ -33,13 +33,13 @@ Esta guía es el **plano** del programa. Léela después de hacer el curso de TI
 
 ## 2. Segmentos de cada bloque
 
-### 2.1 `OB1_Main` (solo llamadas)
+### 2.1 `Main` (solo llamadas)
 
 | Seg. | Título | Contenido (sin lógica propia) |
 | --- | --- | --- |
-| 1 | Seguridad primero | Llamar `FC_Seguridad`. Comentario: «Se ejecuta antes que todo para que la emergencia mande». |
+| 1 | Seguridad primero | Llamar `Seguridad`. Comentario: «Se ejecuta antes que todo para que la emergencia mande». |
 | 2 | Comunicación con el robot | Llamar `FB_ComRobot` (DB `DB_ComRobot_Inst`). |
-| 3 | Secuencia | Llamar `FB_Secuencia` (DB `DB_Secuencia_Inst`). |
+| 3 | Secuencia | Llamar `Secuencia` (DB `DB_Secuencia`). |
 | 4 | Cintas | Llamar `FB_Cinta` tres veces: DB `MA_Inst`, `MB_Inst`, `MC_Inst`. |
 | 5 | Cilindros | Llamar `FB_Cilindro` tres veces: DB `CW_Inst`, `CZ_Inst`, `CX_Inst`. |
 | 6 | Alarmas | Llamar `FB_Alarmas`. |
@@ -47,7 +47,7 @@ Esta guía es el **plano** del programa. Léela después de hacer el curso de TI
 
 Los cuadros de llamada se arrastran desde el árbol del proyecto al segmento. Al soltar un FB, TIA pregunta por el DB de instancia: **Aceptar** crea uno nuevo.
 
-### 2.2 `FC_Seguridad`
+### 2.2 `Seguridad`
 
 Salida `EmergenciaOK` (Bool), `PermisoCintas` (Bool), `PermisoCilindros` (Bool).
 
@@ -56,7 +56,7 @@ Salida `EmergenciaOK` (Bool), `PermisoCintas` (Bool), `PermisoCilindros` (Bool).
 3. **«Permiso para cilindros».** `—[ EmergenciaOK ]—[/ MA ]—[/ MB ]—[/ MC ]—( PermisoCilindros )`. Comentario: «Ningún cilindro empuja con una cinta en marcha (enclavamiento 7.2)».
 4. **«Transferencia segura CW».** `—[ RB_FueraDeZona ]—( PermisoCW_Robot )`. Comentario: «CW solo empuja si el brazo está fuera de la zona».
 
-### 2.3 `FB_Secuencia` (el cerebro: un solo paso activo)
+### 2.3 `Secuencia` (el cerebro: un solo paso activo)
 
 Variable estática `Etapa` (Int). Como es **un solo número**, es imposible tener dos pasos a la vez: eso cumple A3. Variables de flanco: `rMarcha`, `rP6`, `rP3`, `rP2`, `rP1`, `rReconocer` (usa el contacto «P_TRIG» o la instrucción `R_TRIG` desde Instrucciones básicas > Operaciones lógicas con bits).
 
@@ -94,11 +94,11 @@ Segmentos de **salidas lógicas** (lo que las etapas piden; los FB de abajo las 
 
 Comentario común de cada transición: «De etapa X a Y cuando Z. Solo avanza con la etapa actual (un solo paso activo)».
 
-**Cómo sé que salió bien:** en PLCSIM, mirando `DB_Secuencia_Inst.Etapa` ves **un solo número** y cambia solo cuando se cumple la condición del segmento.
+**Cómo sé que salió bien:** en PLCSIM, mirando `DB_Secuencia.Etapa` ves **un solo número** y cambia solo cuando se cumple la condición del segmento.
 
 ### 2.4 `FB_Cinta` (una cinta; instancias MA, MB, MC)
 
-Entradas: `Orden` (Bool, lo pide la secuencia), `Permiso` (Bool, de `FC_Seguridad`). Salida: `Motor` (Bool). Las bobinas reales (`MA`, `MB`, `MC`) se asignan fuera del FB, en `DB_Mesa`.
+Entradas: `Orden` (Bool, lo pide la secuencia), `Permiso` (Bool, de `Seguridad`). Salida: `Motor` (Bool). Las bobinas reales (`MA`, `MB`, `MC`) se asignan fuera del FB, en `DB_Mesa`.
 
 1. **«Motor en marcha».** `—[ Orden ]—[ Permiso ]—( Motor )`. Comentario: «El motor gira solo si la secuencia lo pide y la seguridad lo permite. Sin permiso, se apaga solo».
 2. **«Aviso de cinta activa».** `—[ Motor ]—( EnMarcha )`. Comentario: «Lo usa el HMI y FC_Animacion».
@@ -118,7 +118,7 @@ Los tiempos llegan desde `DB_Ajustes` en la llamada de OB1 (ej.: `T_Empuje := "D
 
 ### 2.6 `FB_ComRobot` (handshake con el ABB)
 
-Los datos viven en `DB_Robot`. Hoy se prueban con `HMI_…`/`Sim_…` y, cuando el docente confirme el protocolo, se reemplazan por `TSEND_C`/`TRCV_C` **sin tocar `FB_Secuencia`**.
+Los datos viven en `DB_Robot`. Hoy se prueban con `HMI_…`/`Sim_…` y, cuando el docente confirme el protocolo, se reemplazan por `TSEND_C`/`TRCV_C` **sin tocar `Secuencia`**.
 
 1. **«Robot listo».** `—[ RB_Listo ]—( RobotListo )`. Comentario: «Si cae RB_Listo con la mesa en marcha, FB_Alarmas lo trata como falla de comunicación».
 2. **«Contar resultados activos».** Tres `[MOVE]` con conversión (o tres contactos y un comparador `nRes`): `RB_ResNegro`, `RB_ResBlanco`, `RB_ResNoSeguro`. Comentario: «Si hay dos a la vez, se considera no seguro».
@@ -145,7 +145,7 @@ Los datos viven en `DB_Robot`. Hoy se prueban con `HMI_…`/`Sim_…` y, cuando 
 
 - `DB_Ajustes`: los 9 tiempos del archivo `tia/DB_Ajustes.scl` (tipo Time, con valor inicial). Se editan desde el HMI.
 - `DB_Robot`: 4 señales `PLC_…` + 6 señales `RB_…` (Bool).
-- `DB_HMI`: `HMI_Marcha`, `HMI_Ciclico`, `HMI_Reconocer`, `HMI_ParoSim`, contadores `CntNegras`, `CntBlancas`, `CntRecirc`.
+- DB `HMI`: `HMI_Marcha`, `HMI_Ciclico`, `HMI_Reconocer`, `HMI_ParoSim`, contadores `CntNegras`, `CntBlancas`, `CntRecirc`.
 - `DB_Mesa`: `P1…P6`, `Marcha`, `Emergencia_NC`, `MA…MC`, `CW…CX`.
 
 Importante: crea los DB con **Acceso optimizado** (valor por defecto) para que puedas usar nombres, no direcciones.
@@ -160,7 +160,7 @@ Antes de empezar: crea el proyecto, agrega la CPU 1212C (6ES7 212-1BE40-0XB0, V4
 
 | Etapa | Qué armas | Prueba en PLCSIM (qué debes ver) |
 | --- | --- | --- |
-| 1. Arranque y transporte hasta P6 | `DB_Mesa`, `DB_Ajustes`, `FC_Seguridad`, `FB_Cinta` (x3), `FB_Secuencia` solo con etapas 0, 10, 11 | Poner `Emergencia_NC = 1`, `RB_Listo = 1`, pulsar `Marcha`: `Etapa` pasa a 10 y `MB` se enciende. Activar `P6`: pasa a 11 y tras `T_Lectura` a 20. |
+| 1. Arranque y transporte hasta P6 | `DB_Mesa`, `DB_Ajustes`, `Seguridad`, `FB_Cinta` (x3), `Secuencia` solo con etapas 0, 10, 11 | Poner `Emergencia_NC = 1`, `RB_Listo = 1`, pulsar `Marcha`: `Etapa` pasa a 10 y `MB` se enciende. Activar `P6`: pasa a 11 y tras `T_Lectura` a 20. |
 | 2. Solicitud y handshake con ABB simulado | `FB_ComRobot`, `DB_Robot`, simulación `Sim_…` | En etapa 20 sube `PLC_CajaEnLectura`. Pones `RB_ResBlanco = 1`: `Etapa` pasa a 21 y sube `PLC_ResultadoRecibido`. Bajas `RB_ResBlanco`: sigue. |
 | 3. Los tres resultados | Etapas 30, 31, 32 y bifurcación por `Resultado` | Negro: `Etapa` 30, espera `RB_RetiroCompleto` y `RB_FueraDeZona` y vuelve a 0. Blanco y no seguro: 31, enciende `CW` solo si `RB_FueraDeZona = 1`. |
 | 4. Recirculación y blanca | `FB_Cilindro` (x3), etapas 40 a 51 y 60 a 62, 70 | No seguro: `MC` hasta `P3`, `CZ` extiende y retorna, `CntRecirc` = 1 y vuelve a 10. Blanco: `MC`+`MA`, `P2`, `P1`, `T_Fin`, `CntBlancas` = 1, y a 0. |
@@ -179,10 +179,10 @@ Antes de empezar: crea el proyecto, agrega la CPU 1212C (6ES7 212-1BE40-0XB0, V4
 
 | Indicador | Dónde se cumple |
 | --- | --- |
-| OB1 solo llama bloques | `OB1_Main`, segmentos 1 a 7, sin lógica propia |
-| Bloques separados (secuencia, cintas, cilindros, robot, alarmas) | `FB_Secuencia`, `FB_Cinta`, `FB_Cilindro`, `FB_ComRobot`, `FB_Alarmas` |
-| FB con DB de instancia donde hay memoria | Etapa, temporizadores y flancos: `DB_Secuencia_Inst`, `MA_Inst`…, `CX_Inst` |
-| DB globales ordenados | `DB_Ajustes`, `DB_Robot`, `DB_HMI`, `DB_Mesa` |
+| OB1 solo llama bloques | `Main`, segmentos 1 a 7, sin lógica propia |
+| Bloques separados (secuencia, cintas, cilindros, robot, alarmas) | `Secuencia`, `FB_Cinta`, `FB_Cilindro`, `FB_ComRobot`, `FB_Alarmas` |
+| FB con DB de instancia donde hay memoria | Etapa, temporizadores y flancos: `DB_Secuencia`, `MA_Inst`…, `CX_Inst` |
+| DB globales ordenados | `DB_Ajustes`, `DB_Robot`, `DB_Alarmas`, `HMI`, `DB_Mesa` |
 | Sin código copiado | Una `FB_Cinta` y una `FB_Cilindro` reutilizadas 3 veces |
 
 ### A2 · Variables y comentarios
@@ -199,7 +199,7 @@ Antes de empezar: crea el proyecto, agrega la CPU 1212C (6ES7 212-1BE40-0XB0, V4
 
 | Indicador | Dónde se cumple |
 | --- | --- |
-| Estructura por pasos | `FB_Secuencia`: `Etapa` con valores 0, 10 a 72, 98, 99 |
+| Estructura por pasos | `Secuencia`: `Etapa` con valores 0, 10 a 72, 98, 99 |
 | Un solo paso activo | `Etapa` es un solo Int: una transición escribe un único valor |
 | Transiciones claras | Segmentos 10 a 21 (una condición por segmento) |
 | Tiempos de posicionamiento | `T_Lectura`, `T_CZ`, `T_Fin` en `DB_Ajustes` |
@@ -209,11 +209,11 @@ Antes de empezar: crea el proyecto, agrega la CPU 1212C (6ES7 212-1BE40-0XB0, V4
 
 | Indicador | Dónde se cumple |
 | --- | --- |
-| Seta NC | `FC_Seguridad` seg. 1; `EmergenciaOK` |
-| Enclavamientos | `FC_Seguridad` seg. 2 y 3; `Permiso` en cada FB |
+| Seta NC | `Seguridad` seg. 1; `EmergenciaOK` |
+| Enclavamientos | `Seguridad` seg. 2 y 3; `Permiso` en cada FB |
 | `T_Vigilancia` | `FB_Alarmas` seg. 1 y 2 |
 | `T_Robot` | `FB_Alarmas` seg. 3 y 4 |
-| Rearme controlado | `FB_Secuencia` seg. 24 y `FB_Alarmas` seg. 6 |
+| Rearme controlado | `Secuencia` seg. 24 y `FB_Alarmas` seg. 6 |
 
 **Cómo sé que salió bien:** puedes señalar con el dedo, en TIA, un segmento por cada fila de estas tablas.
 
@@ -244,7 +244,7 @@ Pasos:
 
 Datos internos (no E/S): defínelos dentro del bloque (variables *Static* o *Temp*), nunca en marcas `%M` sin nombre. Y NO uses nombres con espacios, tildes o `ñ`.
 
-**Cómo sé que salió bien:** hacer clic en cualquier contacto y ver su nombre (nunca `%I…`), y la referencia cruzada muestra cada `P1…P6` usado en `FB_Secuencia` o `FC_Seguridad`.
+**Cómo sé que salió bien:** hacer clic en cualquier contacto y ver su nombre (nunca `%I…`), y la referencia cruzada muestra cada `P1…P6` usado en `Secuencia` o `Seguridad`.
 
 ---
 
