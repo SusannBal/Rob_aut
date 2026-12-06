@@ -12,7 +12,9 @@ Regla de reparto: **lo que necesita memoria va en FB, lo que solo calcula va en 
 | `FC_Fase1_Lectura` [FC10] | FC | Marcha, P6, lectura, decisión por resultado, retiro de negro | 22 a 30 | Hecho y verificado (PDF en exportados_tia) |
 | `FC_Fase2_Desvio` [FC11] | FC | CW, CZ y recirculación | 31 a 37 | Hecho y verificado |
 | `FC_Fase3_Retiro` [FC12] | FC | Ruta blanca, cíclico y CX | 38 a 45 | Hecho y verificado |
-| `FB_Secuencia` [FB1] | FB | Guarda `Etapa`, `Resultado`, `Ruta`, contadores; llama a las fases; rearme, falla, emergencia y aplica `Etapa` | 1, 52 a 57 | Pendiente |
+| `FB_Secuencia` [FB1] | FB | Guarda `Etapa`, `Resultado`, `Ruta`, contadores; llama a las fases; rearme, falla, emergencia y aplica `Etapa` | 1, 52 a 57 | Hecho (9 redes, compila sin errores; faltan títulos) |
+
+`FB_Secuencia` [FB1]: solo `Etapa` es Output; `Ruta`, `Resultado`, `CntNegras`, `CntBlancas` y `CntRecirc` son Static (un InOut de FC no puede recibir un Output del FB que llama). Redes: 1 copia `Etapa` a `EtapaNueva`; 2 a 4 llaman a las fases 1, 2 y 3; 5 rearme de emergencia (98, `EmergenciaOK`, `Reconocer_Pulso` → 0); 6 rearme de falla (99, `EmergenciaOK`, `Reconocer_Pulso`, `RB_Listo` → 0); 7 `FallaDet` → 99; 8 `/EmergenciaOK` → 98; 9 `EtapaNueva` a `Etapa`. No hay red de etapa inválida: `Etapa` solo recibe constantes del programa.
 
 ## Idea del paso único por scan
 
