@@ -9,9 +9,9 @@ Regla de reparto: **lo que necesita memoria va en FB, lo que solo calcula va en 
 | `FB_Tiempos` [FB2] | FB | Flancos (`-|P|-` con memoria `mX` en Static) y 9 `TON_TIME` | 2 a 16 | Hecho; revisar títulos |
 | `FC_Fallas` [FC8] | FC | Detecta fallas y calcula `Opera` | 17 a 21 | Hecho y verificado |
 | `FC_Ordenes` [FC9] | FC | `Etapa` a `MA_Orden`…`CX_Orden` | 46 a 51 | Hecho; corregir red 3 (60) y red 5 (CZ_Orden) |
-| `FC_Fase1_Lectura` [FC10] | FC | Marcha, P6, lectura, decisión por resultado, retiro de negro | 22 a 30 | Hecho; corregir red 4 (falta `Etapa==20`) |
-| `FC_Fase2_Desvio` [FC11] | FC | CW, CZ y recirculación | 31 a 37 | Pendiente |
-| `FC_Fase3_Retiro` [FC12] | FC | Ruta blanca, cíclico y CX | 38 a 45 | Pendiente |
+| `FC_Fase1_Lectura` [FC10] | FC | Marcha, P6, lectura, decisión por resultado, retiro de negro | 22 a 30 | Hecho y verificado (PDF en exportados_tia) |
+| `FC_Fase2_Desvio` [FC11] | FC | CW, CZ y recirculación | 31 a 37 | Hecho y verificado |
+| `FC_Fase3_Retiro` [FC12] | FC | Ruta blanca, cíclico y CX | 38 a 45 | Hecho y verificado |
 | `FB_Secuencia` [FB1] | FB | Guarda `Etapa`, `Resultado`, `Ruta`, contadores; llama a las fases; rearme, falla, emergencia y aplica `Etapa` | 1, 52 a 57 | Pendiente |
 
 ## Idea del paso único por scan
