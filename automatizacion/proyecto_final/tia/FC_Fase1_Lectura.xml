@@ -1,0 +1,1528 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document>
+  <Engineering version="V20"/>
+  <SW.Blocks.FC ID="0">
+    <AttributeList>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Input">
+            <Member Name="Etapa" Datatype="Int"/>
+            <Member Name="ResultadoLeido" Datatype="Int"/>
+            <Member Name="NumResultados" Datatype="Int"/>
+            <Member Name="Opera" Datatype="Bool"/>
+            <Member Name="Marcha_Pulso" Datatype="Bool"/>
+            <Member Name="P6_Pulso" Datatype="Bool"/>
+            <Member Name="Fin_Lectura" Datatype="Bool"/>
+            <Member Name="RB_Listo" Datatype="Bool"/>
+            <Member Name="Ciclico" Datatype="Bool"/>
+            <Member Name="RB_RetiroCompleto" Datatype="Bool"/>
+            <Member Name="RB_FueraDeZona" Datatype="Bool"/>
+          </Section>
+          <Section Name="Output"/>
+          <Section Name="InOut">
+            <Member Name="EtapaNueva" Datatype="Int"/>
+            <Member Name="Resultado" Datatype="Int"/>
+            <Member Name="Ruta" Datatype="Int"/>
+            <Member Name="CntNegras" Datatype="DInt"/>
+          </Section>
+          <Section Name="Temp"/>
+          <Section Name="Constant"/>
+          <Section Name="Return">
+            <Member Name="Ret_Val" Datatype="Void"/>
+          </Section>
+        </Sections>
+      </Interface>
+      <AutoNumber>false</AutoNumber>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>FC_Fase1_Lectura</Name>
+      <Number>10</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit ID="1" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="31"/>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="Marcha_Pulso"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="35"/>
+                <Access Scope="LocalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="RB_Listo"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="39">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="41">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="45" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="47">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>10</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="49">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="in"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="35" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="35" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="35" Name="out"/>
+                  <NameCon UId="39" Name="en"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="39" Name="in"/>
+                </Wire>
+                <Wire UId="44">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="39" Name="out1"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="39" Name="eno"/>
+                  <NameCon UId="45" Name="en"/>
+                </Wire>
+                <Wire UId="48">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="45" Name="in"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="49"/>
+                  <NameCon UId="45" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="2" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="3" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 0 a 10 cuando hay pulso de marcha y el robot está listo. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="4" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>E0 a E1 Marcha</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="6" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>10</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="31"/>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="P6_Pulso"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="35" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="37">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>11</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="in"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="35" Name="en"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="35" Name="in"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="35" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="7" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="8" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 10 a 11 cuando se detecta el pulso de P6. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="9" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>E1 llegó a P6</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="B" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>11</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="31"/>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="Fin_Lectura"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="35">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="37">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="41" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="43">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>20</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="45">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="in"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="35" Name="en"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="35" Name="in"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="35" Name="out1"/>
+                </Wire>
+                <Wire UId="42">
+                  <NameCon UId="35" Name="eno"/>
+                  <NameCon UId="41" Name="en"/>
+                </Wire>
+                <Wire UId="44">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="41" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="41" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="C" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 11 a 20 cuando termina el posicionamiento de lectura. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="E" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>E1 posicionada</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="10" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>20</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Ne" UId="31">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="ResultadoLeido"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="35">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Move" UId="37">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="ResultadoLeido"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="41">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="43" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="45">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>21</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="pre"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="31" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="37" Name="en"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="37" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="37" Name="out1"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="37" Name="eno"/>
+                  <NameCon UId="43" Name="en"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="43" Name="in"/>
+                </Wire>
+                <Wire UId="48">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="43" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="11" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="12" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 20 a 21 cuando llega un resultado distinto de cero. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="13" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="14" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Guardar resultado</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="15" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>21</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Eq" UId="31">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="NumResultados"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="35">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Eq" UId="37">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="41">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>1</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="43"/>
+                <Access Scope="LocalVariable" UId="45">
+                  <Symbol>
+                    <Component Name="Ciclico"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Add" UId="47">
+                  <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+                  <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="49">
+                  <Symbol>
+                    <Component Name="CntNegras"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="51">
+                  <Constant>
+                    <ConstantType>DInt</ConstantType>
+                    <ConstantValue>1</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="53">
+                  <Symbol>
+                    <Component Name="CntNegras"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="55">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="57">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>2</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="59">
+                  <Symbol>
+                    <Component Name="Ruta"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="61" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="63">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>31</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="65">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="pre"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="31" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="37" Name="pre"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="37" Name="in1"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="37" Name="in2"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="37" Name="out"/>
+                  <NameCon UId="43" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="43" Name="operand"/>
+                </Wire>
+                <Wire UId="48">
+                  <NameCon UId="43" Name="out"/>
+                  <NameCon UId="47" Name="en"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="49"/>
+                  <NameCon UId="47" Name="in1"/>
+                </Wire>
+                <Wire UId="52">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="47" Name="in2"/>
+                </Wire>
+                <Wire UId="54">
+                  <IdentCon UId="53"/>
+                  <NameCon UId="47" Name="out"/>
+                </Wire>
+                <Wire UId="56">
+                  <NameCon UId="47" Name="eno"/>
+                  <NameCon UId="55" Name="en"/>
+                </Wire>
+                <Wire UId="58">
+                  <IdentCon UId="57"/>
+                  <NameCon UId="55" Name="in"/>
+                </Wire>
+                <Wire UId="60">
+                  <IdentCon UId="59"/>
+                  <NameCon UId="55" Name="out1"/>
+                </Wire>
+                <Wire UId="62">
+                  <NameCon UId="55" Name="eno"/>
+                  <NameCon UId="61" Name="en"/>
+                </Wire>
+                <Wire UId="64">
+                  <IdentCon UId="63"/>
+                  <NameCon UId="61" Name="in"/>
+                </Wire>
+                <Wire UId="66">
+                  <IdentCon UId="65"/>
+                  <NameCon UId="61" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="16" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="17" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 21 a 31 cuando se borra el resultado del ABB, la lectura fue negra y se usa modo cíclico. Solo avanza con la etapa actual (un solo paso activo). La ruta para negro en cíclico es una propuesta pendiente de confirmar con el docente.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="18" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="19" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Acuse, negro cíclico</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="1A" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>21</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Eq" UId="31">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="NumResultados"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="35">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Eq" UId="37">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="41">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>1</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="43">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="LocalVariable" UId="45">
+                  <Symbol>
+                    <Component Name="Ciclico"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="47" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="49">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>30</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="51">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="pre"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="31" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="37" Name="pre"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="37" Name="in1"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="37" Name="in2"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="37" Name="out"/>
+                  <NameCon UId="43" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="43" Name="operand"/>
+                </Wire>
+                <Wire UId="48">
+                  <NameCon UId="43" Name="out"/>
+                  <NameCon UId="47" Name="en"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="49"/>
+                  <NameCon UId="47" Name="in"/>
+                </Wire>
+                <Wire UId="52">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="47" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="1B" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="1C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 21 a 30 cuando se borra el resultado del ABB, la lectura fue negra y se usa modo normal. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="1D" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="1E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Acuse, negro normal</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="1F" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>21</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Eq" UId="31">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="NumResultados"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="35">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Eq" UId="37">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="41">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>2</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Move" UId="43">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="45">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>2</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="Ruta"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="49" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="51">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>31</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="53">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="pre"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="31" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="37" Name="pre"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="37" Name="in1"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="37" Name="in2"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="37" Name="out"/>
+                  <NameCon UId="43" Name="en"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="43" Name="in"/>
+                </Wire>
+                <Wire UId="48">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="43" Name="out1"/>
+                </Wire>
+                <Wire UId="50">
+                  <NameCon UId="43" Name="eno"/>
+                  <NameCon UId="49" Name="en"/>
+                </Wire>
+                <Wire UId="52">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="49" Name="in"/>
+                </Wire>
+                <Wire UId="54">
+                  <IdentCon UId="53"/>
+                  <NameCon UId="49" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="20" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="21" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 21 a 31 cuando se borra el resultado del ABB y la lectura fue blanca. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="22" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="23" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Acuse, blanco</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="24" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>21</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Eq" UId="31">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="NumResultados"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="35">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Eq" UId="37">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Resultado"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="41">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>3</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Move" UId="43">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="45">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>3</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="Ruta"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="49" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="51">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>31</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="53">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="pre"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="31" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="37" Name="pre"/>
+                </Wire>
+                <Wire UId="40">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="37" Name="in1"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="37" Name="in2"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="37" Name="out"/>
+                  <NameCon UId="43" Name="en"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="43" Name="in"/>
+                </Wire>
+                <Wire UId="48">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="43" Name="out1"/>
+                </Wire>
+                <Wire UId="50">
+                  <NameCon UId="43" Name="eno"/>
+                  <NameCon UId="49" Name="en"/>
+                </Wire>
+                <Wire UId="52">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="49" Name="in"/>
+                </Wire>
+                <Wire UId="54">
+                  <IdentCon UId="53"/>
+                  <NameCon UId="49" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="25" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="26" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 21 a 31 cuando se borra el resultado del ABB y la lectura fue no segura. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="27" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="28" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Acuse, no seguro</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="29" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="Eq" UId="21">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="Etapa"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>30</ConstantValue>
+                  </Constant>
+                </Access>
+                <Part Name="Contact" UId="27"/>
+                <Access Scope="LocalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Opera"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="31"/>
+                <Access Scope="LocalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="RB_RetiroCompleto"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="35"/>
+                <Access Scope="LocalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="RB_FueraDeZona"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Add" UId="39">
+                  <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+                  <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+                </Part>
+                <Access Scope="LocalVariable" UId="41">
+                  <Symbol>
+                    <Component Name="CntNegras"/>
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="43">
+                  <Constant>
+                    <ConstantType>DInt</ConstantType>
+                    <ConstantValue>1</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="45">
+                  <Symbol>
+                    <Component Name="CntNegras"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Move" UId="47" DisabledENO="true">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+                <Access Scope="LiteralConstant" UId="49">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>0</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="51">
+                  <Symbol>
+                    <Component Name="EtapaNueva"/>
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail/>
+                  <NameCon UId="21" Name="pre"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="23"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="26">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="27" Name="in"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="27" Name="operand"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="27" Name="out"/>
+                  <NameCon UId="31" Name="in"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="31" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="31" Name="out"/>
+                  <NameCon UId="35" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="35" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="35" Name="out"/>
+                  <NameCon UId="39" Name="en"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="41"/>
+                  <NameCon UId="39" Name="in1"/>
+                </Wire>
+                <Wire UId="44">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="39" Name="in2"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="45"/>
+                  <NameCon UId="39" Name="out"/>
+                </Wire>
+                <Wire UId="48">
+                  <NameCon UId="39" Name="eno"/>
+                  <NameCon UId="47" Name="en"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="49"/>
+                  <NameCon UId="47" Name="in"/>
+                </Wire>
+                <Wire UId="52">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="47" Name="out1"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="2A" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="2B" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>De etapa 30 a 0 cuando el robot confirma el retiro y está fuera de zona. Solo avanza con la etapa actual (un solo paso activo).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="2C" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="2D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>es-ES</Culture>
+                  <Text>Retiro de negro</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.FC>
+</Document>
