@@ -21,6 +21,9 @@ Reúne en un solo lugar lo que antes estaba repartido en `tia/DISENO_*.md`. Nomb
 | `FC_Cilindros` | FC | — | Main red 9 | no |
 | `FC_Alarmas` | FC | 6 | Main red 10 (`DB_Alarmas`) | no (usa `DB_Alarmas`) |
 | `FC_Salidas` | FC | — | Main red 11 | no |
+| `FC_HMI_Alarmas` | FC (nuevo, HMI) | — | Main red 12 | no |
+| `FC_HMI_Animaciones` | FC (nuevo, HMI) | — | Main red 13 | no |
+| `FC_HMI_Tiempos` | FC (nuevo, HMI) | — | Main red 14 | no |
 
 `FB_ABB_Sim` (SCL) es solo ayuda de prueba y no forma parte de la entrega en Ladder.
 
@@ -54,6 +57,12 @@ Reúne en un solo lugar lo que antes estaba repartido en `tia/DISENO_*.md`. Nomb
 
 **FC_Salidas** — Input: `EmergenciaOK`. Copia `M_MA`…`M_CX` a `Q0.0`…`Q0.5` en serie con `EmergenciaOK`. Único bloque que escribe `%Q`.
 
+**FC_HMI_Alarmas** (parte A de la guía HMI) — copia `DB_Alarmas.AlarmaEmergencia`, `AlarmaComunicacion`, `AlarmaVigilancia` y `AlarmaRobotSinRespuesta` a los bits `%X8` a `%X11` de `HMI.Alarms` (Word), que disparan las 4 alarmas discretas.
+
+**FC_HMI_Animaciones** — copia `Q1_MA`, `Q2_MB` y `M_P6` a `HMI.Trend_MA`, `Trend_MB`, `Trend_P6` (Int 0/1), porque la Trend view no grafica Bool.
+
+**FC_HMI_Tiempos** — convierte `HMI.T_Lectura_ms`, `T_CZ_ms`, `T_Fin_ms`, `T_Vigilancia_ms` y `T_Robot_ms` (DInt, ms) a Time en `DB_Ajustes`.
+
 ## 3. Bases de datos
 
 | DB | N.º | Tipo | Contenido |
@@ -65,7 +74,7 @@ Reúne en un solo lugar lo que antes estaba repartido en `tia/DISENO_*.md`. Nomb
 | `DB_Secuencia` | — | Instancia de `FB_Secuencia` | `Etapa` (Int), `Ruta`, `Resultado` (Int), `CntNegras`, `CntBlancas`, `CntRecirc` (DInt) |
 | `DB_Tiempos` | — | Instancia de `FB_Tiempos` | las memorias de flanco y los 9 TON |
 
-DBs que se añaden para la HMI (ver `05_GUIA_HMI.md`, Paso 2): `DB_HMI_Aux` con `Alarms` (Word), `Trend_MA`, `Trend_MB`, `Trend_P6` (Int).
+Ampliaciones para la HMI (ver `05A_HMI_PLC_DB_Y_FC.md`): el DB `HMI` se amplía con `Alarms` (Word), `Trend_MA`, `Trend_MB`, `Trend_P6` (Int) y los 5 `T_*_ms` (DInt); `DB_Alarmas` suma `AlarmaRobotSinRespuesta` (Bool). Todo en el DB `HMI`; no se crea ningún DB auxiliar.
 
 ## 4. Variables globales (tabla de etiquetas)
 

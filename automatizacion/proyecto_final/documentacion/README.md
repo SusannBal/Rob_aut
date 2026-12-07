@@ -18,7 +18,11 @@ automatizacion/
     │   ├── 02_PRUEBAS_REALIZADAS_PLCSIM.md   Pruebas validadas y cómo se hicieron
     │   ├── 03_PRUEBAS_PENDIENTES_SIMULACION.md  Qué falta en PLCSIM, en orden
     │   ├── 04_PRUEBAS_PENDIENTES_LABORATORIO.md Qué probar en la mesa real
-    │   ├── 05_GUIA_HMI.md                    Guía HMI KTP400 paso a paso, con tema claro/oscuro
+    │   ├── 05_GUIA_HMI.md                    Guía HMI: índice, mapa de TIA y rúbrica B1–B5
+    │   ├── 05A_HMI_PLC_DB_Y_FC.md            HMI parte A: DB HMI, 4.ª alarma, 3 FC nuevos
+    │   ├── 05B_HMI_PROYECTO_Y_VARIABLES.md   HMI parte B: panel, variables, listas de textos
+    │   ├── 05C_HMI_PLANTILLA_Y_PROCESO.md    HMI parte C: plantilla y pantalla Proceso
+    │   ├── 05D_HMI_RESTO_DE_PANTALLAS.md     HMI parte D: Ajustes, Recetas, Alarmas, Curvas, Usuario, tema, simulación
     │   └── 06_CATALOGO_BLOQUES_Y_DB.md       Todos los FC, FB y DB con su interfaz
     ├── grafcet/                     GRAFCET principal y de seguridad (SVG)
     ├── hmi/                         Maqueta del sinóptico (SVG) y notas
