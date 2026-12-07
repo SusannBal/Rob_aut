@@ -28,3 +28,8 @@
 ## Cómo construirla
 
 Sigue `TIA_PORTAL\HMI\guias\00_GENERAL\GUIA_GENERAL_PLC_HMI_DESDE_CERO.md`, Pasos 5 a 10, con `02_PRACTICOS\Ej01_Transporte_cajas` como ejemplo. Si el panel real es el KTP400 Basic, pregunta antes al docente qué funciones admite: es más limitado que WinCC RT Advanced y la resolución es de 480×272.
+
+
+## Referencias visuales y guía paso a paso
+
+Los PNG/SVG de referencia (modo oscuro y claro, con barra de navegación y botón sol/luna) están en [`referencias/`](referencias/). La guía paso a paso para armarla en TIA Portal está en [`../documentacion/05_GUIA_HMI.md`](../documentacion/05_GUIA_HMI.md).

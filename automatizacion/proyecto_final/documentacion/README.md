@@ -18,9 +18,11 @@ automatizacion/
     │   ├── 02_PRUEBAS_REALIZADAS_PLCSIM.md   Pruebas validadas y cómo se hicieron
     │   ├── 03_PRUEBAS_PENDIENTES_SIMULACION.md  Qué falta en PLCSIM, en orden
     │   ├── 04_PRUEBAS_PENDIENTES_LABORATORIO.md Qué probar en la mesa real
-    │   └── 05_GUIA_HMI.md                    Guía HMI KTP400 con recursos
+    │   ├── 05_GUIA_HMI.md                    Guía HMI KTP400 paso a paso, con tema claro/oscuro
+    │   └── 06_CATALOGO_BLOQUES_Y_DB.md       Todos los FC, FB y DB con su interfaz
     ├── grafcet/                     GRAFCET principal y de seguridad (SVG)
     ├── hmi/                         Maqueta del sinóptico (SVG) y notas
+    │   └── referencias/             PNG/SVG de referencia (oscuro y claro), iconos sol/luna, generar_mockups.py
     ├── comunicacion/                Simulador del robot (PC Ubuntu, Python)
     └── tia/                         Proyecto TIA Portal
         ├── README.md, CONVENCIONES_SUSANN.md
@@ -36,4 +38,4 @@ automatizacion/
 1. `01` para entender el programa.
 2. `02` para ver lo ya validado.
 3. `03` y `04` como lista de trabajo (simulación y laboratorio).
-4. `05` cuando empieces la HMI.
+4. `05` cuando empieces la HMI y `06` como catálogo de bloques y DB.
