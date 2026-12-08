@@ -81,8 +81,8 @@ En cada una de las 13 filas, marca **las tres casillas**: *Accessible from HMI/O
 Con el DB abierto, mira la columna **Offset**: `HMI_Marcha` 0.0, `HMI_Ciclico` 0.1, `HMI_Reconocer` 0.2, `HMI_ParoSim` 0.3, **`Alarms` 2.0**, `Trend_MA` 4.0, `Trend_MB` 6.0, `Trend_P6` 8.0, `T_Lectura_ms` 10.0, `T_CZ_ms` 14.0, `T_Fin_ms` 18.0, `T_Vigilancia_ms` 22.0, `T_Robot_ms` 26.0. Si algún valor difiere, anótalo; no cambia nada del programa.
 
 ### 2.4b Marcar escribibles los contadores de `DB_Secuencia` (para el botón RESET CONTADORES)
-1. Árbol → `FB_Secuencia` (doble clic) → en la interfaz, variables `CntNegras`, `CntBlancas`, `CntRecirc` (Static) y también `Etapa`, `Resultado`.
-2. En esas filas marca *Accessible from HMI/OPC UA/Web API* y *Visible in HMI engineering*; en los **tres contadores** marca también **Writable from HMI/OPC UA/Web API**.
+1. Árbol → `FB_Secuencia` (doble clic) → en la interfaz, variables `CntNegras`, `CntBlancas`, `CntRecirc` y `Resultado` (sección **Static**) y `Etapa` (sección **Output**). **No muevas `Etapa` de sección**: se queda en Output y la HMI la lee igual desde `DB_Secuencia`.
+2. En esas filas marca *Accessible from HMI/OPC UA/Web API* y *Visible in HMI engineering*; en los **tres contadores** marca también **Writable from HMI/OPC UA/Web API**. En `Etapa` y `Resultado` **deja Writable sin marcar** (la HMI nunca escribe la etapa).
 3. Compila `FB_Secuencia` (**0 errores**). Esto no cambia su lógica; el botón RESET de la HMI solo escribirá 0 en esos tres contadores.
 
 ### 2.5 Compilar el DB
