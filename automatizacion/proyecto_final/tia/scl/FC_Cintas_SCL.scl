@@ -1,0 +1,45 @@
+// =====================================================================
+// FC_Cintas_SCL - enclavamientos de los 3 motores de cinta
+// Entrada: ordenes de la secuencia. Salida: mandos M_MA/M_MB/M_MC
+// (los copia FC_Salidas a Q1_MA/Q2_MB/Q3_MC).
+// Regla (enunciado 4.8): ninguna cinta arranca con un cilindro extendido
+// ni con una orden de empuje activa; con emergencia no arranca ninguna.
+// Sin finales de carrera: "extendido" = salida del cilindro energizada.
+// =====================================================================
+FUNCTION "FC_Cintas_SCL" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      MA_Orden : Bool;
+      MB_Orden : Bool;
+      MC_Orden : Bool;
+      CW_Orden : Bool;       // orden de empuje (bloquea cintas)
+      CZ_Orden : Bool;
+      CX_Orden : Bool;
+      CW_Salida : Bool;      // estado actual del mando (M_CW)
+      CZ_Salida : Bool;
+      CX_Salida : Bool;
+      EmergenciaOK : Bool;   // 1 = sana
+   END_VAR
+   VAR_OUTPUT
+      Mando_MA : Bool;
+      Mando_MB : Bool;
+      Mando_MC : Bool;
+      Rechazo : Bool;        // diagnostico: hay orden de cinta bloqueada
+   END_VAR
+   VAR_TEMP
+      Permiso : Bool;
+   END_VAR
+BEGIN
+// Permiso general: emergencia sana y ningun cilindro activo ni pedido
+#Permiso := #EmergenciaOK
+            AND NOT (#CW_Orden OR #CZ_Orden OR #CX_Orden)
+            AND NOT (#CW_Salida OR #CZ_Salida OR #CX_Salida);
+
+// Cada motor gira solo si la secuencia lo pide Y hay permiso (sin set/reset: al caer el permiso se apaga solo)
+#Mando_MA := #MA_Orden AND #Permiso;
+#Mando_MB := #MB_Orden AND #Permiso;
+#Mando_MC := #MC_Orden AND #Permiso;
+
+#Rechazo := (#MA_Orden OR #MB_Orden OR #MC_Orden) AND NOT #Permiso;
+END_FUNCTION

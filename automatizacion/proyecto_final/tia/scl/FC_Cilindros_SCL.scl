@@ -1,0 +1,39 @@
+// =====================================================================
+// FC_Cilindros_SCL - enclavamientos de los 3 cilindros (monoestables)
+// Salida: mandos M_CW/M_CZ/M_CX (FC_Salidas los copia a Q4_CW/Q5_CZ/Q6_CX).
+// Regla (enunciado 4.8): un cilindro solo empuja con las 3 cintas detenidas;
+// CW ademas exige el brazo del robot fuera de zona. Al desenergizar la valvula
+// monoestable el cilindro retrocede solo; el retorno se espera por tiempo.
+// =====================================================================
+FUNCTION "FC_Cilindros_SCL" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      CW_Orden : Bool;
+      CZ_Orden : Bool;
+      CX_Orden : Bool;
+      MA_Salida : Bool;      // estado actual de los motores (M_MA, M_MB, M_MC ya calculados)
+      MB_Salida : Bool;
+      MC_Salida : Bool;
+      RB_FueraDeZona : Bool;
+      EmergenciaOK : Bool;
+   END_VAR
+   VAR_OUTPUT
+      Mando_CW : Bool;
+      Mando_CZ : Bool;
+      Mando_CX : Bool;
+      Rechazo : Bool;
+   END_VAR
+   VAR_TEMP
+      Permiso : Bool;
+   END_VAR
+BEGIN
+#Permiso := #EmergenciaOK AND NOT (#MA_Salida OR #MB_Salida OR #MC_Salida);
+
+#Mando_CW := #CW_Orden AND #Permiso AND #RB_FueraDeZona;   // CW: brazo fuera de zona
+#Mando_CZ := #CZ_Orden AND #Permiso;
+#Mando_CX := #CX_Orden AND #Permiso;
+
+#Rechazo := (#CW_Orden OR #CZ_Orden OR #CX_Orden)
+            AND (NOT #Permiso OR (#CW_Orden AND NOT #RB_FueraDeZona));
+END_FUNCTION
