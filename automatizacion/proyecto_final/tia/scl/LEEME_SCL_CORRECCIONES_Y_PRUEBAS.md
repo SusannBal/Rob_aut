@@ -15,12 +15,23 @@ Siguen en Ladder: FC_Entradas, FC_Seguridad, FC_Alarmas, FC_Salidas. Conectar en
 
 ## Que corregi respecto de `FB_Secuencia.scl` (borrador)
 1. **Vigilancia**: el temporizador seguia contando al pasar de etapa 60 a 61 y podia dar falla falsa con la caja avanzando bien. Ahora se reinicia en cada cambio de etapa.
-2. **Blancas en ciclico**: antes solo contaba en modo normal. Ahora cuenta en ambos (enunciado 5.5: contador de cajas blancas). Confirmar con el docente.
+2. **Blancas en ciclico**: antes solo contaba en modo normal. Ahora cuenta en ambos (enunciado sec. 6 pide contadores de negras, blancas y recirculaciones sin distinguir modo; el borrador contaba solo en normal).
 3. **Modo ciclico fijado al pedir la lectura** (`CicloGuardado`): si el operador cambia el selector entre la lectura y el acuse, la caja negra ya no toma la rama equivocada (era el supuesto 11 de DISENO_LADDER).
 4. **Fallas separadas** (`Falla_Vigilancia`, `Falla_Robot`, `Falla_Enlace`) en vez de dos alarmas mezcladas.
 5. **Rearme de emergencia y falla** limpian `Resultado`, para no arrastrar una lectura vieja.
 6. **Etapas con nombre** (constantes `E_*`) y comentarios por etapa; mismo comportamiento del resto.
 7. Los enclavamientos (cinta vs cilindro) salieron a FC_Cintas/FC_Cilindros, donde se auditan.
+
+## Estado en TIA (2026-12-09)
+Importados con "External source files > Generate blocks from source" y compilados en PLC_1: FB_Secuencia_SCL (FB3), FC_Cintas_SCL (FC17), FC_Cilindros_SCL (FC16). 0 errores; FB_Secuencia_SCL da 37 advertencias que el panel no detalla (pendiente de revisar). Todavia NO conectado en OB1 ni probado en PLCSIM.
+Importante: el modo ciclico se lee en vivo en la etapa 70 (enunciado 4.7: si se desactiva durante el recorrido, la caja termina el ciclo y se detiene en el retiro); PLC_ModoCiclico usa el valor fijado solo mientras el robot lee o retira.
+
+## Como ajustar T_CW, T_CZ_empuje, T_CX y T_Retorno
+1. Mesa despejada y docente presente. Go online; abrir DB_Ajustes y la tabla de observacion (o la pantalla Ajustes del HMI).
+2. Con la secuencia en marcha, poner T_CW = 1,5 s (valor inicial del enunciado) y mirar el vastago de CW: si no llega a empujar la caja a la cinta 3, subir de a 0,25 s; si empuja de mas, bajar.
+3. Igual con T_CZ_empuje y T_CX.
+4. T_Retorno: dejar 1 s y comprobar que el vastago ya volvio antes de arrancar la cinta; si no, subir. Anotar los valores finales en el informe.
+5. Los tres de posicionamiento (T_Lectura, T_CZ, T_Fin) se ajustan mirando donde se detiene la caja respecto de CW, CZ y MA.
 
 ## Pruebas (PLCSIM antes de la mesa)
 1. Reposo: Etapa = 0, ninguna salida. Marcha sin RB_Listo no arranca.

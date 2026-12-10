@@ -319,7 +319,9 @@ CASE #Etapa OF
         END_IF;
 
     70: // ---- E5B: normal = retiro manual; ciclico = vuelta por CX
-        // CORRECCION: la caja blanca se cuenta en AMBOS modos (antes solo en normal).
+        // Enunciado 4.7: si el modo se desactiva durante el recorrido, la caja termina
+        // el ciclo en curso y se detiene en el retiro (aqui se lee el selector EN VIVO).
+        // Contadores (enunciado 6): la caja blanca se cuenta en AMBOS modos.
         IF #Resultado = 2 THEN
             #CntBlancas := #CntBlancas + 1;
         END_IF;
@@ -362,7 +364,13 @@ END_CASE;
 // ================= 6. Senales hacia el robot =================
 #PLC_CajaEnLectura := (#Etapa = #E_SOLICITUD);
 #PLC_ResultadoRecibido := (#Etapa = #E_ACUSE);
-#PLC_ModoCiclico := #Ciclico;
+// Mientras el robot lee/retira usa el modo fijado en la etapa 20 (asi robot y PLC deciden igual);
+// fuera de la lectura sigue el selector en vivo (enunciado 4.7).
+IF (#Etapa = #E_SOLICITUD) OR (#Etapa = #E_ACUSE) OR (#Etapa = #E_NEGRO_RETIRO) THEN
+    #PLC_ModoCiclico := #CicloGuardado;
+ELSE
+    #PLC_ModoCiclico := #Ciclico;
+END_IF;
 #PLC_Emergencia := (NOT #EmergenciaOK) OR (#Etapa = #E_EMERGENCIA);
 
 // ================= 7. Memoria del scan anterior =================
