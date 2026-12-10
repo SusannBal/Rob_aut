@@ -25,6 +25,13 @@ Cumple en la rúbrica: **B2 (1)** variables externas con el mismo tipo que en el
 
 6. **Finish.** En el árbol aparece `HMI_Mesa [KTP400 Basic PN]` con sus carpetas (*Screens, HMI tags, HMI alarms, Connections, Runtime settings…*).
 
+### 1.0 Si agregaste el panel **sin** el asistente (no pasa nada)
+El asistente solo ahorra pasos; el resultado es el mismo. Con el panel `HMI_Mesa` ya en el árbol, haz a mano lo que el asistente habría hecho:
+1. **Conexión al PLC:** árbol → **Devices & networks** → **Network view**. Arrastra desde el puerto verde de `HMI_Mesa` hasta el puerto verde de `PLC_1` (se dibuja la línea *PN/IE_1*). Después, botón **Connections** (arriba a la izquierda de la vista) → elige **HMI connection** → clic en `HMI_Mesa` y arrastra hasta `PLC_1`. Aparece `HMI_Connection_1`. Compruébalo en `HMI_Mesa` → **Connections**.
+2. **Pantallas y alarmas:** nada que hacer; las creas tú en la parte 5.
+3. **Plantilla, encabezado y botones del asistente:** no los pusiste, que es lo que queremos (la plantilla la haces tú en la parte C).
+4. Si al abrir `HMI_Mesa` → **Screens** ya hay una `Screen_1` o `Pantalla_1` vacía, déjala; la renombrarás a `Proceso` en 5.1.
+
 ### 1.1 Comprobar la red
 1. Árbol → **Devices & networks** → doble clic. Vista **Network view**.
 2. Deben verse `PLC_1` y `HMI_Mesa` unidos por una **línea verde** (*PN/IE_1*) y por una conexión HMI.

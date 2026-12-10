@@ -1,44 +1,95 @@
-# 03 · Pruebas en simulación (PLCSIM): estado tras la corrida del 7-dic-2026
+# 03 · Qué probar del programa SIN estar en el laboratorio (PLCSIM)
 
-Misma técnica que en `02_PRUEBAS_REALIZADAS_PLCSIM.md`. Antes de empezar: `I0.6` = TRUE, `RB_Listo` = TRUE y **`T_Vigilancia` y `T_Robot` en `T#1M`** (los demás tiempos en su valor de fábrica, salvo que la prueba diga otra cosa). El código del caso apunta a `protocolo_pruebas.csv` (columna SIM). Salidas: `Q0.3` = CW, `Q0.4` = CZ, `Q0.5` = CX.
+Todo esto se hace en **S7-PLCSIM V20** con la CPU virtual y la `Watch table`. No hace falta mesa, robot ni panel. Técnica y casos ya validados: [`02_PRUEBAS_REALIZADAS_PLCSIM.md`](02_PRUEBAS_REALIZADAS_PLCSIM.md). Lo que solo se puede probar en la mesa está en [`04_PRUEBAS_PENDIENTES_LABORATORIO.md`](04_PRUEBAS_PENDIENTES_LABORATORIO.md).
 
-Resultados detallados de la corrida: `Resultados_Prueba_03_PLCSIM.md` (en Descargas).
+**Regla de evidencia:** una prueba cuenta como hecha solo si anotaste qué variable viste y qué valor tuvo (captura o texto). «Debería pasar» no es un resultado.
 
-| # | Prueba | Cómo hacerla | Esperado | Caso | Estado |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Marcha sin robot listo | `RB_Listo` = FALSE, pulso de `HMI_Marcha` | `Etapa` = 0 y alarma de comunicación | P08 | **Discrepancia:** la etapa se queda en 0 pero **no hay alarma** (ver «Decisión» abajo) |
-| 2 | Pérdida de `RB_Listo` en marcha | marcha, P6, etapa 20, `RB_Listo` = FALSE | 99, alarma, salidas apagadas, marcha inhibida | P10 | **Verificada** |
-| 3 | Emergencia en 31 y 60 | `I0.6` = FALSE | 98, `Q0.0`–`Q0.5` apagadas | P12 | **Verificada** |
-| 4 | Soltar la seta | `I0.6` = TRUE sin más | sigue en 98 hasta `HMI_Reconocer` y nueva marcha | P12 | **Verificada** |
-| 5 | Reconocer con seta pulsada | en 98, `I0.6` = FALSE y reconocer | no sale de 98 | P12 | **Verificada** |
-| 6 | CW con robot en zona | blanca con `RB_FueraDeZona` = FALSE | `Q0.3` apagada hasta recibirlo | P14 | **Parcial:** `Q0.3` verificada; la etapa avanza a 31 aunque CW no actúa (esperado en este diseño: la etapa espera con la salida inhibida) |
-| 7 | Dos no seguras y luego blanca | no seguro ×2, tercera blanca | `CntRecirc` = 2, tercera por ruta blanca | P04 | **Pendiente** (terminó en 99) |
-| 8 | Quitar cíclico en mitad de ruta | blanca cíclico, antes de P2: `HMI_Ciclico` = FALSE | termina, CX no actúa, vuelve a 0 | P06 | **Parcial:** verificado hasta P1; falta volver a 0 (terminó en 99) |
-| 9 | Contadores | varios ciclos completos | +1 por ciclo | — | **Pendiente** (solo lectura basal) |
-| 10 | Marcha en pleno ciclo | pulso de `HMI_Marcha` en 20 | se ignora | — | **Verificada** |
-| 11 | Enclavamiento cinta–cilindro | observar `Q0.x` en 31, 50, 71 y retorno | ninguna cinta arranca | P15 | **Parcial:** solo etapa 31; faltan 50, 71 y retorno |
-| 12 | Ciclo con tiempos de fábrica | recargar `DB_Ajustes` y un ciclo | sin falla | — | **Parcial:** recarga verificada; el ciclo terminó en 99 |
-| 13 | Comunicación con el simulador Python | `simulador_pc_ubuntu.py` contra TCON/TSEND/TRCV | bits `RB_*` llegan al PLC | P07, P09 | **Pendiente** (aún no hay bloque de comunicación) |
+---
 
-## Decisión pendiente (prueba 1)
-Marcha sin `RB_Listo`: el sistema **no arranca** (correcto) pero **no avisa**. Opciones:
-1. **Dejarlo así** y documentarlo: «sin robot listo la marcha se ignora». Es lo más simple.
-2. **Hacer que avise:** en `FC_Alarmas`, activar `AlarmaComunicacion` si hay pulso de marcha con `RB_Listo` = FALSE en etapa 0. Hay que repetir las pruebas de alarmas.
+## 0. Preparación (antes de cada sesión)
 
-Si la rúbrica o el enunciado exigen el aviso, elige la 2.
+1. PLCSIM con `PLC_1` en **RUN** y el programa cargado (con la parte A de la HMI, `05A`).
+2. Entradas simuladas: `I0.6` = TRUE (seta sana en el simulador; **ojo**: en la mesa real la seta quedó cableada en `I0.7` y la marcha en `I0.6`; en la tabla de etiquetas se intercambiaron las direcciones, así que usa los **nombres** `I7_Marcha` / `I8_Emergencia`, no la dirección).
+3. `RB_Listo` = TRUE en `DB_Robot`.
+4. **Tiempos largos para probar a mano:** edita en el DB **`HMI`** (no en `DB_Ajustes`, porque `FC_HMI_Tiempos` lo sobrescribe cada ciclo):
+   `T_Vigilancia_ms` = 60000 · `T_Robot_ms` = 60000 (los demás pueden quedar de fábrica o en 5000).
+5. `Watch table` con: `Etapa`, `AlarmaActiva`, `AlarmaEmergencia`, `AlarmaComunicacion`, `AlarmaVigilancia`, `AlarmaRobotSinRespuesta`, `HMI.Alarms`, `HMI.Trend_MA/MB/P6`, `CntNegras`, `CntBlancas`, `CntRecirc`, las seis salidas `Q`, `RB_*`, `HMI_Marcha`, `HMI_Reconocer`, `HMI_Ciclico`.
 
-## Los «99» inesperados (pruebas 7, 8 y 12)
-Tres corridas terminaron en 99 sin que se aísle la causa. Lo más probable: con estímulos manuales lentos, venció `T_Vigilancia` (10 s de fábrica) o `T_Robot` (15 s). **Repite esas tres con `T_Vigilancia` y `T_Robot` en `T#1M`** y da P1/P2/P3/P6 sin pausas largas. Si aun así cae en 99, mira `AlarmaVigilancia`, `AlarmaComunicacion` y `Falla_*` en la tabla para saber cuál fue.
+---
 
-## Orden recomendado para lo que falta
-1. Repetir 7, 8 y 12 con vigilancia/robot en `T#1M` (da también 9, el incremento de contadores). **Hazlo antes de la parte A de la HMI**, así si algo falla sabes que no fue por ella.
-2. Completar 11: observar `Q0.x` en etapas 50, 71 y en el retorno.
-3. Decidir la prueba 1.
-4. Hacer la parte A de la HMI (`05A_HMI_PLC_DB_Y_FC.md`). **Al terminarla, repite las pruebas de alarmas** (emergencia, comunicación, vigilancia y la nueva «robot sin respuesta»); la tabla está en el apartado de pruebas de la 05A.
-5. Prueba 13 cuando tengas el bloque de comunicación TCON/TSEND/TRCV.
-6. Pruebas de la HMI (`05D`, apartado 7) cuando la tengas armada.
+## 1. Parte A de la HMI (A1 a A8) — HECHAS el 9-dic-2026
+
+Un compañero las ejecutó en PLCSIM y **las 8 pasaron** (informe `Resultados_simulacion_PLCSIM_actualizado.md`): emergencia `16#0100`, pérdida de `RB_Listo` `16#0200` (cubre P10), vigilancia `16#0400`, robot sin respuesta `16#0800` con `AlarmaComunicacion` = FALSE, suma `16#0900`, reconocimiento a `16#0000`, señales de curvas y `T_Lectura_ms` = 2500 → `T#2S_500MS`. Se restauraron los tiempos de fábrica y se guardó el proyecto. **No hay que repetirlas** salvo que cambies el programa.
+
+---
+
+## 2. Pruebas del ciclo (7, 8, 9, 11 y 12)
+
+Un compañero confirmó (8-dic-2026) que las pruebas **7, 8, 9, 11 y 12 ya se hicieron a mano, una por una**, en PLCSIM. Quedan como **hechas**. Falta solo guardar la evidencia (ver abajo).
+
+| # | Prueba | Esperado | Caso | Estado |
+| --- | --- | --- | --- | --- |
+| 7 | Dos lecturas no seguras y luego blanca | `CntRecirc` = 2; la tercera lectura va por la ruta blanca | P04 | Hecha a mano (confirmada) |
+| 8 | Quitar el cíclico a mitad de ruta | termina el recorrido, CX no actúa, la etapa vuelve a 0 | P06 | Hecha a mano (confirmada) |
+| 9 | Contadores | cada ciclo (negro, blanco, no seguro) suma 1 a su contador y a ningún otro | — | Hecha a mano (confirmada) |
+| 11 | Enclavamiento cinta–cilindro | ninguna cinta arranca mientras un cilindro empuja o retorna (etapas 31, 50, 71 y retorno) | P15 | Hecha a mano (confirmada) |
+| 12 | Ciclo con tiempos de fábrica | sin falla, sin alarma | — | Hecha (confirmada) |
+
+**Evidencia que falta:** no hay traza individual guardada de 7, 8, 9 y 11 (el informe del 8-dic solo registra el criterio). Para dejarlas cerradas en el informe, anota en `protocolo_pruebas.csv` (columnas SIM) la fecha, quién la hizo y el valor final visto (p. ej. `CntRecirc` = 2, etapa final 0). Si el docente pide captura, repite solo esa prueba.
+
+### Ya validadas (no repetir salvo que cambies el programa)
+Marcha en pleno ciclo se ignora (10) · soltar la seta no reinicia (4) · reconocer con la seta pulsada no sale de 98 (5) · emergencia en 31 y 60 (3, solo repetir si cambia `FC_Alarmas`) · CW inhibido con robot en zona (6: la salida; la etapa sí avanza a 31).
+
+---
+
+## 2b. Lo que SÍ falta en el simulador (resumen)
+
+| # | Qué | Cómo | Prioridad |
+| --- | --- | --- | --- |
+| S1 | **Decisión de la prueba 1** (marcha sin `RB_Listo` no avisa) | Ver sección 3; si agregas el aviso, repetir A2 y A6 | Alta (decidir) |
+| S2 | Emergencia en etapas **31 y 60** (prueba 3) | Solo se probó desde etapa 0 (A1). Llegar a 31 y a 60 y bajar la seta: debe ir a 98 y apagar las 6 salidas | Media |
+| S3 | Reconocer con la seta **pulsada** (prueba 5) | En 98 con la seta abajo, pulso de `HMI_Reconocer`: sigue en 98 | Media |
+| S4 | CW inhibido con robot en zona (prueba 6) | `RB_FueraDeZona` = FALSE: la salida de CW no se enciende | Media |
+| S5 | Marcha durante el ciclo se ignora (prueba 10) | Pulso de marcha en etapa 20: no cambia nada | Baja |
+| S6 | **Evidencia** de 7, 8, 9 y 11 (hechas a mano el 8-dic, sin traza) | Anotar en `protocolo_pruebas.csv` (columnas SIM) o repetir con captura | Media |
+| S7 | **HMI en WinCC Runtime Simulation** | Cuando armes las pantallas: ver sección 4 | Después de 05C/05D |
+
+Las pruebas **P07 y P09** (TCP con Python) **no** son del simulador: ver sección 5.
+
+---
+
+## 3. Decisión pendiente (prueba 1)
+
+Marcha sin `RB_Listo`: el sistema **no arranca** (correcto) pero **no avisa**. Opciones: (1) dejarlo así y documentarlo; (2) activar `AlarmaComunicacion` en `FC_Alarmas` ante marcha en etapa 0 con `RB_Listo` = FALSE y repetir las pruebas de alarmas. Es decisión tuya; si el enunciado o la rúbrica no piden el aviso, la 1.
+
+---
+
+## 4. Pruebas de la HMI en simulación (cuando la tengas armada)
+
+WinCC Runtime Simulation + PLCSIM. Tabla completa de 17 casos con rúbrica en [`05D_HMI_RESTO_DE_PANTALLAS.md`](05D_HMI_RESTO_DE_PANTALLAS.md), apartado 7.2. Resumen: navegar las 6 pantallas, fecha/hora, estados EN MARCHA/DETENIDO/EMERGENCIA, colores de sensores/motores/válvulas, vástagos de CW/CZ/CX, caja por etapa, contadores, las 4 alarmas con su texto, acuse, cambio de un tiempo (y que el PLC lo use), receta, curvas, usuarios y tema claro/oscuro.
+
+---
+
+## 5. Lo que NO se puede probar en simulación
+
+| Qué | Por qué | Dónde |
+| --- | --- | --- |
+| Comunicación PLC–Python por TCP (P07, P09) | En PLCSIM V20 estándar el modo es *Softbus interno* y Python no llega por TCP; además **todavía no existe** `TCON`/`TSEND`/`TRCV` en el programa (`FC_Comunicacion` solo maneja las señales `RB_*`) | Diseñar el bloque (ver `tia/DISENO_COMUNICACION.md`) y probar en el laboratorio |
+| Sensores, seta, motores y cilindros reales; sentidos de giro | Hardware | `04` (ya hechas entradas y salidas, falta calibrar) |
+| Tiempos de cilindro y de cinta | Hardware | `04`, Fases B y C |
+| Cinta 3 que «vibra sin arrancar» y cinta 2 con saltos (según la tabla de campo) | Posible falla eléctrica | Avisar al docente |
+| Panel KTP400 real | Hardware | `05D`, apartado 7.5 |
+
+---
+
+## 6. Orden recomendado
+
+1. S1: decidir la prueba 1.
+2. S2 a S5 (todas rápidas, en una sola sesión, tras la sección 0).
+3. S6: anotar o repetir la evidencia de 7, 8, 9 y 11.
+4. S7: HMI en simulación (sección 4) cuando esté armada.
 
 ## Cierre
-- Guardar el proyecto en TIA y exportar los bloques a PDF.
-- Copiar los resultados a `protocolo_pruebas.csv` (columnas SIM).
-- La fila inválida de `T_Vigilancia` en la tabla de observación ya se quitó.
+- Guardar el proyecto en TIA y exportar los bloques modificados a PDF (`tia/exportados_tia/`).
+- Copiar los resultados observados a `protocolo_pruebas.csv` (columnas SIM).
+- Los 5 tiempos editables desde la HMI se cambian en el DB `HMI`; los otros 4 (`T_CW`, `T_CZ_empuje`, `T_CX`, `T_Retorno`) siguen en `DB_Ajustes`.
