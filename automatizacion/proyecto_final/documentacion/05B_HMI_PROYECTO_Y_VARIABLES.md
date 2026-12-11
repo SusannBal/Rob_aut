@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # 05B · HMI, parte 2: agregar el panel, variables, listas y pantallas
 
 Requisito: la **parte A** hecha y probada (DB `HMI` ampliado, 4.ª alarma, 3 FC nuevos). Esto se hace con `HMI_Mesa` (el panel) dentro del mismo proyecto de TIA.

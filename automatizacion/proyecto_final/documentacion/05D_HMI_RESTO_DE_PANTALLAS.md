@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # 05D · HMI, parte 4: Ajustes, Recetas, Alarmas, Curvas, Usuario, tema claro/oscuro y simulación
 
 Requisito: partes A, B y C hechas. Los colores (`Fondo`, `Tarjeta`, `Campo`, `Borde`, `Texto`, `Texto 2`, `Verde`, `Gris`, `Ámbar`, `Rojo`, `Azul`) son los de la tabla de colores de [`05C`](05C_HMI_PLANTILLA_Y_PROCESO.md), apartado 1. La receta para llenar una ficha está en [`05_GUIA_HMI.md`](05_GUIA_HMI.md), apartado 2.1.
