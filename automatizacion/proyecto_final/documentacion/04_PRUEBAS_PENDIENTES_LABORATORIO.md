@@ -2,7 +2,7 @@
 
 Esta guía te lleva de «llego al laboratorio» a «terminé las pruebas». Va en orden: no te saltes pasos. **Con el docente presente. Las salidas mueven motores y aire: manos y cajas fuera de la mesa antes de forzar o de dar RUN.**
 
-IP del PLC: **192.168.125.30**. El PC debe quedar en **192.168.125.x** (por ejemplo `192.168.125.50`, máscara `255.255.255.0`, sin puerta de enlace).
+IP del PLC: **192.168.125.30**. El PC debe quedar en **192.168.125.x** (por ejemplo `192.168.125.60` (la .50 es la laptop Ubuntu), máscara `255.255.255.0`, sin puerta de enlace).
 
 ---
 

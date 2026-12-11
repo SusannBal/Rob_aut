@@ -1,0 +1,180 @@
+FUNCTION_BLOCK "FB_Comm_PC"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR_INPUT
+      HW_ID : HW_ANY;
+      CajaEnLectura : Bool;
+      ModoCiclico : Bool;
+      ResultadoRecibido : Bool;
+      Emergencia : Bool;
+   END_VAR
+
+   VAR_OUTPUT
+      EnlaceOK : Bool;
+      RB_Listo : Bool;
+      RB_ResNegro : Bool;
+      RB_ResBlanco : Bool;
+      RB_ResNoSeguro : Bool;
+      RB_RetiroCompleto : Bool;
+      RB_FueraDeZona : Bool;
+   END_VAR
+
+   VAR
+      Con : TCON_IP_v4;
+      iTCON : TCON;
+      iTDISCON : TDISCON;
+      iTSEND : TSEND;
+      iTRCV : TRCV;
+      tRetry : TON_TIME;
+      tTx : TON_TIME;
+      tRx : TON_TIME;
+      txBuf : Array[0..3] of Byte;
+      rxBuf : Array[0..3] of Byte;
+      seq : USInt;
+      bits : Byte;
+      fallosChk : USInt;
+      conectado : Bool;
+      reqCon : Bool;
+      reqDis : Bool;
+      reqTx : Bool;
+      rxValida : Bool;
+      primerCiclo : Bool := TRUE;
+      txPend : Bool;
+      tWd : TON_TIME;
+      tConWd : TON_TIME;
+      conPend : Bool;
+      cTCONok : UInt;
+      cTCONerr : UInt;
+      cTx : UInt;
+      cTxErr : UInt;
+      cRx : UInt;
+      cRxErr : UInt;
+      cDis : UInt;
+      cDisErr : UInt;
+      stTCON : Word;
+      stTSEND : Word;
+      stTRCV : Word;
+      stTDISCON : Word;
+   END_VAR
+
+BEGIN
+IF #primerCiclo THEN
+    #Con.InterfaceId := #HW_ID;
+    #Con.ID := W#16#1;
+    #Con.ConnectionType := B#16#0B;      // TCP
+    #Con.ActiveEstablished := TRUE;      // el PLC abre la conexión (cliente)
+    #Con.RemoteAddress.ADDR[1] := 192;
+    #Con.RemoteAddress.ADDR[2] := 168;
+    #Con.RemoteAddress.ADDR[3] := 125;
+    #Con.RemoteAddress.ADDR[4] := 50;    // IP de la laptop Ubuntu
+    #Con.RemotePort := 2000;
+    #Con.LocalPort := 0;
+END_IF;
+
+// Conectar (reintenta cada 2 s mientras no esté conectado)
+// REQ se mantiene hasta que TCON termina (DONE o ERROR), igual que en TSEND
+#tRetry(IN := (NOT #conectado) AND (NOT #conPend) AND (NOT #iTCON.BUSY) AND (NOT #iTDISCON.BUSY),
+        PT := T#2s);
+IF #tRetry.Q OR #primerCiclo THEN #conPend := TRUE; END_IF;
+#reqCon := #conPend;
+#iTCON(REQ := #conPend, ID := #Con.ID, CONNECT := #Con);
+IF #iTCON.DONE THEN #conectado := TRUE; #conPend := FALSE; #txPend := FALSE; #cTCONok := #cTCONok + 1; END_IF;
+// Perro guardián de TCON: si REQ queda 3 s sin DONE/ERROR, se suelta para generar un flanco nuevo
+#tConWd(IN := #conPend, PT := T#3s);
+IF #tConWd.Q THEN #conPend := FALSE; END_IF;
+IF #iTCON.ERROR THEN #conectado := FALSE; #conPend := FALSE; #cTCONerr := #cTCONerr + 1; #stTCON := #iTCON.STATUS; END_IF;
+
+// Enviar el latido: se mantiene REQ hasta que TSEND termina (DONE o ERROR)
+#tTx(IN := #conectado AND (NOT #txPend), PT := T#100ms);
+// Se envía al recibir una trama (NDR del ciclo anterior) o, de respaldo, cuando vence tTx
+IF #conectado AND (NOT #txPend) AND (#iTRCV.NDR OR #tTx.Q) THEN
+    #bits := B#16#0;
+    IF #CajaEnLectura THEN #bits := #bits OR B#16#01; END_IF;
+    IF #ModoCiclico THEN #bits := #bits OR B#16#02; END_IF;
+    IF #ResultadoRecibido THEN #bits := #bits OR B#16#04; END_IF;
+    IF #Emergencia THEN #bits := #bits OR B#16#08; END_IF;
+    #seq := #seq + 1;                    // seq es USInt: da la vuelta sola en 255
+    #txBuf[0] := B#16#5A;
+    #txBuf[1] := USINT_TO_BYTE(#seq);
+    #txBuf[2] := #bits;
+    #txBuf[3] := #txBuf[0] XOR #txBuf[1] XOR #txBuf[2];
+    #txPend := TRUE;
+END_IF;
+#iTSEND(REQ := #txPend, ID := #Con.ID, LEN := 4, DATA := #txBuf);
+IF #iTSEND.DONE THEN #cTx := #cTx + 1; #txPend := FALSE; END_IF;
+IF #iTSEND.ERROR THEN #cTxErr := #cTxErr + 1; #stTSEND := #iTSEND.STATUS; #txPend := FALSE; END_IF;
+// Perro guardián: si REQ queda 1 s sin terminar, se suelta para generar un flanco nuevo
+#tWd(IN := #txPend, PT := T#1s);
+IF #tWd.Q THEN #txPend := FALSE; END_IF;
+IF NOT #conectado THEN #txPend := FALSE; END_IF;
+
+// Recibir trama de 4 bytes
+#rxValida := FALSE;
+#iTRCV(EN_R := #conectado, ID := #Con.ID, LEN := 4, ADHOC := FALSE, DATA := #rxBuf);
+IF #iTRCV.NDR THEN
+    #cRx := #cRx + 1;
+    IF (#rxBuf[0] = B#16#5A) AND (#rxBuf[3] = (#rxBuf[0] XOR #rxBuf[1] XOR #rxBuf[2])) THEN
+        #RB_Listo := (#rxBuf[2] AND B#16#01) <> B#16#0;
+        #RB_ResNegro := (#rxBuf[2] AND B#16#02) <> B#16#0;
+        #RB_ResBlanco := (#rxBuf[2] AND B#16#04) <> B#16#0;
+        #RB_ResNoSeguro := (#rxBuf[2] AND B#16#08) <> B#16#0;
+        #RB_RetiroCompleto := (#rxBuf[2] AND B#16#10) <> B#16#0;
+        #RB_FueraDeZona := (#rxBuf[2] AND B#16#20) <> B#16#0;
+        #rxValida := TRUE;
+        #fallosChk := 0;
+    ELSE
+        #fallosChk := #fallosChk + 1;
+    END_IF;
+END_IF;
+
+IF #iTRCV.ERROR THEN #cRxErr := #cRxErr + 1; #stTRCV := #iTRCV.STATUS; END_IF;
+
+// Vigilante: sin trama válida en 500 ms, o errores, o 3 tramas malas = soltar y reconectar
+#tRx(IN := #conectado AND (NOT #rxValida), PT := T#500ms);
+IF #conectado AND (#tRx.Q OR #iTRCV.ERROR OR #iTSEND.ERROR OR (#fallosChk >= 3)) THEN
+    #reqDis := TRUE;
+END_IF;
+#iTDISCON(REQ := #reqDis, ID := #Con.ID);
+IF #iTDISCON.DONE THEN #cDis := #cDis + 1; END_IF;
+IF #iTDISCON.ERROR THEN #cDisErr := #cDisErr + 1; #stTDISCON := #iTDISCON.STATUS; END_IF;
+IF #iTDISCON.DONE OR #iTDISCON.ERROR THEN
+    #reqDis := FALSE;
+    #conectado := FALSE;
+    #fallosChk := 0;
+END_IF;
+
+// Estado del enlace; sin enlace, todas las señales del robot a FALSE
+#EnlaceOK := #conectado AND (NOT #tRx.Q);
+IF NOT #EnlaceOK THEN
+    #RB_Listo := FALSE;  #RB_ResNegro := FALSE;  #RB_ResBlanco := FALSE;
+    #RB_ResNoSeguro := FALSE;  #RB_RetiroCompleto := FALSE;  #RB_FueraDeZona := FALSE;
+END_IF;
+#primerCiclo := FALSE;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "DB_Comm_PC"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+"FB_Comm_PC"
+
+BEGIN
+
+END_DATA_BLOCK
+
+FUNCTION "FC_Enlace_PC" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+    "DB_Comm_PC"(HW_ID := "Local~PROFINET_interface_1",
+                 CajaEnLectura := "DB_Robot".PLC_CajaEnLectura,
+                 ModoCiclico := "DB_Robot".PLC_ModoCiclico,
+                 ResultadoRecibido := "DB_Robot".PLC_ResultadoRecibido,
+                 Emergencia := "DB_Robot".PLC_Emergencia);
+    "DB_Robot".RB_Listo := "DB_Comm_PC".RB_Listo;
+    "DB_Robot".RB_ResNegro := "DB_Comm_PC".RB_ResNegro;
+    "DB_Robot".RB_ResBlanco := "DB_Comm_PC".RB_ResBlanco;
+    "DB_Robot".RB_ResNoSeguro := "DB_Comm_PC".RB_ResNoSeguro;
+    "DB_Robot".RB_RetiroCompleto := "DB_Comm_PC".RB_RetiroCompleto;
+    "DB_Robot".RB_FueraDeZona := "DB_Comm_PC".RB_FueraDeZona;
+END_FUNCTION

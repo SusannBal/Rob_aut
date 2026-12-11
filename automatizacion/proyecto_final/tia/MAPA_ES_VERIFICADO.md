@@ -1,5 +1,25 @@
 # Mapa de E/S verificado contra el informe de visita y el enunciado
 
+> ## RESULTADO EN LABORATORIO (11-dic-2026, con el docente): ESTE BLOQUE MANDA SOBRE EL RESTO DEL ARCHIVO
+> Todo lo de abajo son hipótesis previas a la prueba. Lo medido en la mesa real es:
+>
+> | Dirección | Etiqueta en TIA | Resultado |
+> | --- | --- | --- |
+> | %I0.0 a %I0.5 | `I1_P1` a `I6_P6` | Los 6 sensores marcan donde corresponde |
+> | %I0.6 | `I7_Marcha` | Pulsador verde = **Marcha** |
+> | %I0.7 | `I8_Emergencia` | **Seta NC** (1 = sana, 0 = pulsada). Emergencia y rearme probados con el PLC real |
+> | %Q0.0 | `Q1_MA` | Motor cinta 1 |
+> | %Q0.1 | `Q3_MC` | Motor cinta 3 (**antes se creía MB**) |
+> | %Q0.2 | `Q2_MB` | Motor cinta 2 (**antes se creía MC**) |
+> | %Q0.3 | `Q4_CX` | Cilindro CX |
+> | %Q0.4 | `Q5_CZ` | Cilindro CZ |
+> | %Q0.5 | `Q6_CW` | Cilindro CW |
+>
+> Las filas de `Q0.x` de este archivo y los nombres `Q4_CW`, `Q6_CX`, `I7_Emergencia_NC`, `I8_Marcha` quedaron viejos. La fuente vigente es `tabla_variables.csv`.
+>
+> Comportamiento observado de Marcha: la primera pulsación arranca el ciclo, las siguientes se ignoran mientras dura el ciclo, y solo la seta lo detiene. Tras la emergencia (Etapa 98) hace falta rearmar (seta sana + flanco de `HMI_Reconocer`) antes de que Marcha funcione otra vez.
+> Fallas mecánicas anotadas: la cinta 3 vibra y la cinta 2 da saltos (avisar al docente).
+
 Fuentes y alcance:
 
 - **Informe real con fotos**: `automatizacion/visita_indaen/Informe_02/01_Informe/VEVAS_INDAEN_Informe_LaTeX.pdf` (Rev. 03, 49 págs). Las páginas citadas abajo son las del **contador del visor PDF** (la numeración impresa va una menos).

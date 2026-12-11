@@ -1,18 +1,18 @@
 ﻿Nombre;Tipo de datos;Dirección;Comentario;Estado;Nota
-I1_P1;Bool;%I0.0;Sensor P1 (cinta 1, lado CX). Hipótesis: I0.0-I0.5 = P1-P6 en orden;Confirmado por informe (croquis, sin medir);
-I2_P2;Bool;%I0.1;Sensor P2 (cinta 1, junto a CZ);Confirmado por informe (croquis, sin medir);
-I3_P3;Bool;%I0.2;Sensor P3 (cinta 3);Confirmado por informe (croquis, sin medir);
-I4_P4;Bool;%I0.3;Sensor P4 (cinta 2, entrada);Confirmado por informe (croquis, sin medir);
-I5_P5;Bool;%I0.4;Sensor P5 (cinta 2). Anotado OMRON E3FB-TP11;Hipótesis (posición I0.4 añadida después en croquis, OMRON confirmado por foto);
-I6_P6;Bool;%I0.5;Sensor P6 (cinta 2, lectura). Anotado fotoeléctrico con reflector;Confirmado por informe (croquis, sin medir);
-I7_Emergencia_NC;Bool;%I0.6;Emergencia NC: 1 = sana, 0 = accionada. DISCREPANCIA: el informe de visita registra I0.6 como pulsador verde/reset;Contradicción informe vs enunciado: croquis dice I0.7=emergencia, verificar en lab;
-I8_Marcha;Bool;%I0.7;Pulsador verde NA. DISCREPANCIA: el informe de visita registra I0.7 como emergencia;Contradicción informe vs enunciado: croquis dice I0.6=verde/reset, verificar en lab;
-Q1_MA;Bool;%Q0.0;Motor cinta 1 (hacia retiro manual). Hipótesis por rótulo de foto;Contradicción: foto rotula Q0.2 en motor trasero izquierdo y Q0.0 en extremo del robot, verificar en lab;
-Q2_MB;Bool;%Q0.1;Motor cinta 2 (hacia el robot);Hipótesis (foto: Q0.1 motor delantero izquierdo);
-Q3_MC;Bool;%Q0.2;Motor cinta 3 (hacia CZ);Contradicción: foto rotula Q0.0 junto al robot (MC) y Q0.2 en motor trasero izquierdo, verificar en lab;
-Q4_CW;Bool;%Q0.3;Cilindro cinta 2 a 3, junto al robot. DISCREPANCIA: la foto rotula Q0.3 en el extremo izquierdo;Contradicción informe vs enunciado: foto rotula Q0.5 junto al robot (CW), Q0.3 a la izquierda, verificar en lab;
-Q5_CZ;Bool;%Q0.4;Cilindro zona central, cinta 3 a 2;Confirmado por informe (rótulo foto: único cilindro central, sin ensayo);
-Q6_CX;Bool;%Q0.5;Cilindro cinta 1 a 2, junto al retiro. DISCREPANCIA: la foto rotula Q0.5 junto al robot;Contradicción informe vs enunciado: foto rotula Q0.3 a la izquierda (CX junto a MA), verificar en lab;
+I1_P1;Bool;%I0.0;Sensor P1 (cinta 1, lado CX);Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I2_P2;Bool;%I0.1;Sensor P2 (cinta 1, junto a CZ);Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I3_P3;Bool;%I0.2;Sensor P3 (cinta 3);Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I4_P4;Bool;%I0.3;Sensor P4 (cinta 2, entrada);Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I5_P5;Bool;%I0.4;Sensor P5 (cinta 2). OMRON E3FB-TP11;Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I6_P6;Bool;%I0.5;Sensor P6 (cinta 2, lectura);Verificado en laboratorio con el docente (11-dic-2026) (sensor);
+I7_Marcha;Bool;%I0.6;Pulsador verde NA de marcha;Verificado en laboratorio con el docente (11-dic-2026): %I0.6 = Marcha;
+I8_Emergencia;Bool;%I0.7;Seta de emergencia NC: 1 = sana, 0 = pulsada;Verificado en laboratorio con el docente (11-dic-2026): %I0.7 = seta; rearme probado;
+Q1_MA;Bool;%Q0.0;Motor cinta 1;Verificado en laboratorio con el docente (11-dic-2026) (forzado);
+Q2_MB;Bool;%Q0.2;Motor cinta 2 (hacia el robot);Verificado en laboratorio con el docente (11-dic-2026): MB = %Q0.2 (antes %Q0.1);
+Q3_MC;Bool;%Q0.1;Motor cinta 3 (hacia CZ);Verificado en laboratorio con el docente (11-dic-2026): MC = %Q0.1 (antes %Q0.2);
+Q4_CX;Bool;%Q0.3;Cilindro CX (cinta 1 a 2, extremo A);Verificado en laboratorio con el docente (11-dic-2026): CX = %Q0.3;
+Q5_CZ;Bool;%Q0.4;Cilindro zona central CZ, cinta 3 a 2;Verificado en laboratorio con el docente (11-dic-2026) (forzado);
+Q6_CW;Bool;%Q0.5;Cilindro CW (cinta 2 a 3, junto al robot);Verificado en laboratorio con el docente (11-dic-2026): CW = %Q0.5;
 M_P1;Bool;%M100.0;Imagen de I1_P1: sensor P1 (cinta 1, lado CX);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
 M_P2;Bool;%M100.1;Imagen de I2_P2: sensor P2 (cinta 1, junto a CZ);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"
 M_P3;Bool;%M100.2;Imagen de I3_P3: sensor P3 (cinta 3);Propuesta;"Imagen de entrada en %M100.x; solo la escribe Entradas"

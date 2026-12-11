@@ -1,0 +1,45 @@
+// Diagnostico temporal de sensores: Conteo_S4 = P4, Conteo_S5 = P2 (reasignado el 11-dic-2026), Conteo_S6 = P6.
+// Cuenta cuantas veces sube cada sensor (flanco 0 -> 1). No mueve ninguna salida.
+// Para quitarlo: borrar la red de OB1 que llama a FC_Diagnostico_Sensores y los dos bloques.
+
+DATA_BLOCK "DB_Diagnostico"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      Reset_Conteo : Bool;
+      Conteo_S4 : Int;
+      Conteo_S5 : Int;
+      Conteo_S6 : Int;
+      Ant_S4 : Bool;
+      Ant_S5 : Bool;
+      Ant_S6 : Bool;
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK
+
+FUNCTION "FC_Diagnostico_Sensores" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+    IF "DB_Diagnostico".Reset_Conteo THEN
+        "DB_Diagnostico".Conteo_S4 := 0;
+        "DB_Diagnostico".Conteo_S5 := 0;
+        "DB_Diagnostico".Conteo_S6 := 0;
+    ELSE
+        IF "I4_P4" AND NOT "DB_Diagnostico".Ant_S4 THEN
+            "DB_Diagnostico".Conteo_S4 := "DB_Diagnostico".Conteo_S4 + 1;
+        END_IF;
+        IF "I2_P2" AND NOT "DB_Diagnostico".Ant_S5 THEN
+            "DB_Diagnostico".Conteo_S5 := "DB_Diagnostico".Conteo_S5 + 1;
+        END_IF;
+        IF "I6_P6" AND NOT "DB_Diagnostico".Ant_S6 THEN
+            "DB_Diagnostico".Conteo_S6 := "DB_Diagnostico".Conteo_S6 + 1;
+        END_IF;
+    END_IF;
+    "DB_Diagnostico".Ant_S4 := "I4_P4";
+    "DB_Diagnostico".Ant_S5 := "I2_P2";
+    "DB_Diagnostico".Ant_S6 := "I6_P6";
+END_FUNCTION
