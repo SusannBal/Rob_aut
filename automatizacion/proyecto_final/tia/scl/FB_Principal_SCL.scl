@@ -42,6 +42,12 @@ VERSION : 0.1
    END_VAR
 
 BEGIN
+// 0) Tiempos de cilindros editados desde la HMI (ms a Time, con limites)
+"DB_Ajustes".T_CW := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CW_ms, MX := 10000));
+"DB_Ajustes".T_CZ_empuje := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CZe_ms, MX := 10000));
+"DB_Ajustes".T_CX := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CX_ms, MX := 10000));
+"DB_Ajustes".T_Retorno := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_Ret_ms, MX := 10000));
+
 // 1) Secuencia (maquina de estados)
 #Sec(P1 := "M_P1",
      P2 := "M_P2",
@@ -52,9 +58,9 @@ BEGIN
      EmergenciaOK := #EmergenciaOK,
      Ciclico := "HMI".HMI_Ciclico,
      RB_Listo := "DB_Robot".RB_Listo,
-     RB_ResNegro := "DB_Robot".RB_ResNegro,
-     RB_ResBlanco := "DB_Robot".RB_ResBlanco,
-     RB_ResNoSeguro := "DB_Robot".RB_ResNoSeguro,
+     RB_ResNegro := "DB_Robot".RB_ResNegro OR "Prueba_Negro",
+     RB_ResBlanco := "DB_Robot".RB_ResBlanco OR "Prueba_Blanco",
+     RB_ResNoSeguro := "DB_Robot".RB_ResNoSeguro OR "Prueba_NoSeguro",
      RB_RetiroCompleto := "DB_Robot".RB_RetiroCompleto,
      RB_FueraDeZona := "DB_Robot".RB_FueraDeZona,
      T_Lectura := "DB_Ajustes".T_Lectura,
