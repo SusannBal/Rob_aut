@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # Diseño de la capa de E/S: `Entradas [FC1]` y `Salidas [FC7]`
 
 Complemento de `DISENO_LADDER.md`. Idea: **la lógica nunca toca `%I` ni `%Q`**. Al inicio del ciclo `Entradas` copia las entradas físicas a memorias imagen `M_*` (`%M100.x`); al final `Salidas` copia los mandos `M_*` (`%M200.x`) a las salidas físicas. Ventajas: la rúbrica (cero direcciones absolutas en la lógica) se cumple, el estado de las E/S es coherente durante todo el scan y en PLCSIM se puede forzar cualquier memoria sin pelear con la imagen de proceso.

@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # Reparto de la secuencia en varios bloques (5-dic-2026)
 
 Sustituye la parte de `DISENO_LADDER.md` que ponía las 57 redes de `Secuencia` en un solo FB. Motivo (pedido de Susann): legibilidad y rúbrica A (bloques separados por proceso). La lógica de las redes no cambia; solo cambia dónde vive. Los números de red entre paréntesis son los del `DISENO_LADDER.md` original, sección 4.3.

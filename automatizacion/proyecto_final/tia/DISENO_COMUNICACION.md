@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # Diseño de la comunicación PLC <-> PC (TIA V20, S7-1200 CPU 1212C FW V4.6, Ladder)
 
 Complementa `docs/guia_maestra/aprender/03_comunicacion_plc_pc.md` (que explica el "por qué") con el diseño concreto para programar. Contrato: `comunicacion/simulador_pc_ubuntu.py`. Nombres de señales: los de `tia/tabla_variables.csv` (`DB_Robot.<señal>`), sin cambios.

@@ -2,6 +2,22 @@
 
 Entrega al LMS: **15-dic 23:59**. Rúbrica en `guia_01_requisitos.md` §4 (A programa 16 · B HMI 10 · C comunicación 4 · D informe 10 · E mesa 20 · F preguntas 40).
 
+## 0. Actualización del 11-dic-2026 (laboratorio, PLC real)
+
+| Tema | Estado |
+| --- | --- |
+| Mapa E/S | Verificado con el docente: MA Q0.0, MC Q0.1, MB Q0.2, **CX Q0.3**, CZ Q0.4, **CW Q0.5**; P1–P6 = I0.0–I0.5; Marcha I0.6; Seta I0.7 (NC). |
+| `FC_Salidas` | Corregido el cruce CW↔CX (Net 4 → `Q6_CW`, Net 6 → `Q4_CX`). |
+| Ciclo real | Vuelta completa en marcha normal y cíclico (etapas 10→60→61→62→70→71/72); fallos intermitentes en etapa 60 (P2) y etapa 10 de la vuelta 2 siguen sin explicar. |
+| Tiempos fijados (Start value en `HMI [DB2]`) | `T_Lectura` 2000 · `T_CZ` 1000 · `T_Fin` **4600** · `T_Vigilancia` 25000 · `T_Robot` 15000. Comprobados tras la descarga de hardware. |
+| Diagnóstico | `FC_Diagnostico_Sensores`: `Conteo_S4` = P4, `Conteo_S5` = **P2**, `Conteo_S6` = P6. |
+| HMI (KTP400, IP **192.168.125.67**) | Descarga correcta y comunicación resuelta: el panel mostraba `###` hasta activar **PUT/GET** en `PLC_1` y descargar el hardware (CPU en STOP ~35 s). Ver `12`. |
+| Pendiente HMI | Pantalla Inicio + botón 🏠, ayuda "?", estado grande con indicador del robot, paro visible solo en marcha, pantalla Pruebas (solo mesa), tema día/noche por verificar. En la tabla de HMI tags, `Q4_CW` apunta al tag `Q4_CX` (cruce CW/CX): corregir. |
+| Pendiente Ubuntu | Prueba del "no seguro", plan del brazo `11`, fallos de hardware (cinta 3 vibra, cinta 2 da saltos). |
+
+Procedimientos: `09` (vuelta simple), `10` (cíclico), `11` (brazo con Ubuntu), `12` (HMI).
+
+
 ## 1. Qué hicimos
 
 | Área | Hecho |

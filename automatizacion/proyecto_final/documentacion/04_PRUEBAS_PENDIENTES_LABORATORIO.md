@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # 04 · Guía del laboratorio (mesa real), desde cero
 
 Esta guía te lleva de «llego al laboratorio» a «terminé las pruebas». Va en orden: no te saltes pasos. **Con el docente presente. Las salidas mueven motores y aire: manos y cajas fuera de la mesa antes de forzar o de dar RUN.**

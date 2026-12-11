@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # Diseño en Ladder (KOP), red por red
 
 > **Actualización 5-dic:** la sección 4 (`Secuencia`, 57 redes) se reparte en varios bloques; ver `DISENO_REPARTO_SECUENCIA.md`. Las redes siguen siendo las mismas, pero viven en `FB_Tiempos`, `FC_Fallas`, `FC_Ordenes`, `FC_Fase1_Lectura`, `FC_Fase2_Desvio`, `FC_Fase3_Retiro` y `FB_Secuencia`.

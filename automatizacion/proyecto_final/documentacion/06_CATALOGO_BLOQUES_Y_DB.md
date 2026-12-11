@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # 06 · Catálogo completo de bloques (FC, FB, OB) y bases de datos
 
 Reúne en un solo lugar lo que antes estaba repartido en `tia/DISENO_*.md`. Nombres con el prefijo que usas en TIA (`FC_*`, `FB_*`). Los números entre corchetes son los que aparecen en tu árbol; donde pongo «—» no está anotado en el repositorio: míralo en *Program blocks* y complétalo.

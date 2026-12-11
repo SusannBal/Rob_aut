@@ -1,3 +1,5 @@
+> **AVISO 11-dic-2026:** nombres de salidas/entradas desactualizados. Vale la tabla de documentacion/13_HMI_INICIO_PARO_Y_NOMBRES_ACTUALES.md (Q4_CX=Q0.3, Q6_CW=Q0.5, Marcha I0.6, Seta I0.7).
+
 # 07 · Decisiones abiertas: ¿SCL? y válvulas biestables
 
 Fecha: 2026-12-09. Estado: **por decidir con el docente**; nada de esto está implementado todavía.
