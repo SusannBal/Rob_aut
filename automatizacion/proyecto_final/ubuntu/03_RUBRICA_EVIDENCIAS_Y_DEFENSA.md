@@ -9,7 +9,7 @@ Para quien trabaja en la laptop Ubuntu. Aquí está **qué se le va a pedir a la
 | **C1** Enlace Ethernet / nodo ROS (2 pts aprox.) | Enlace PLC ↔ PC funcionando; nodo ROS/Python que corresponde con el enunciado | Nodo/servidor **comentado**, con IP y puerto documentados, corriendo en la mesa |
 | **C2** Handshake y pérdida de comunicación | Las señales `PLC_*` / `RB_*` con el orden correcto y detección de pérdida de enlace | Traza con las 4 etapas del handshake; prueba de corte B8 con el PLC reconectando |
 | **D** Informe | Tablas, diagrama de red, protocolo de pruebas con esperado / observado / conformidad | Aportar su parte (sección 3 de este documento) |
-| **Defensa** (60 pts) | 5 casos E1–E5 de 4 pasos en 20 min + preguntas individuales (40 pts) | Que **todos** sepan explicar la trama, el handshake y qué hace el brazo |
+| **Defensa** (60 pts) | Mesa: 5 casos E1–E5 de 4 pasos en 20 min (20 pts, grupal) + preguntas individuales (40 pts). El **área 4 (comunicación PLC–robot, protocolo, señales, handshake, pérdida de comunicación, nodo ROS en Python)** la puede sortear cualquiera | Que **todos** sepan explicar la trama, el handshake y qué hace el brazo. Detalle de los casos en `guias_laboratorio/04_CASOS_E1_A_E5_Y_PRUEBAS_EXTRA.md` |
 
 Nota sobre el enunciado: habla de PROFINET, pero el 4-dic se cambió a **Ethernet TCP con una PC Ubuntu/ROS**. En el informe hay que explicarlo: el PLC es cliente TCP y la PC es servidor en el puerto 2000.
 

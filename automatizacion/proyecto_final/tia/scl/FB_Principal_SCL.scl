@@ -42,13 +42,21 @@ VERSION : 0.1
    END_VAR
 
 BEGIN
-// 0) Tiempos de cilindros editados desde la HMI (ms a Time, con limites)
+// 0) Tiempos de posicionamiento y vigilancia editados desde la HMI.
+// Se limitan antes de convertir DINT (ms) a TIME para proteger la secuencia.
+"DB_Ajustes".T_Lectura := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_Lectura_ms, MX := 30000));
+"DB_Ajustes".T_CZ := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CZ_ms, MX := 30000));
+"DB_Ajustes".T_Fin := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_Fin_ms, MX := 30000));
+"DB_Ajustes".T_Vigilancia := DINT_TO_TIME(LIMIT(MN := 1000, IN := "HMI".T_Vigilancia_ms, MX := 120000));
+"DB_Ajustes".T_Robot := DINT_TO_TIME(LIMIT(MN := 1000, IN := "HMI".T_Robot_ms, MX := 120000));
+
+// 1) Tiempos de cilindros editados desde la HMI (ms a Time, con limites)
 "DB_Ajustes".T_CW := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CW_ms, MX := 10000));
 "DB_Ajustes".T_CZ_empuje := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CZe_ms, MX := 10000));
 "DB_Ajustes".T_CX := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_CX_ms, MX := 10000));
 "DB_Ajustes".T_Retorno := DINT_TO_TIME(LIMIT(MN := 200, IN := "HMI".T_Ret_ms, MX := 10000));
 
-// 1) Secuencia (maquina de estados)
+// 2) Secuencia (maquina de estados)
 #Sec(P1 := "M_P1",
      P2 := "M_P2",
      P3 := "M_P3",

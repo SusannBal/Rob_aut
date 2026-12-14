@@ -29,13 +29,17 @@
 //   70 decide: retiro manual o CX   71 CX extiende   72 CX retorna  -> 10
 //   98 emergencia        99 falla (enlace / vigilancia / robot)
 //
+// VERSION 0.3 (13-dic-2026, "v3-prueba-mesa"): correcciones A4.5 (tVig 60->61),
+// A4.2/A4.3 (98 -> falla pendiente), A3 (orden 11->20: MB se retira un scan antes de
+// publicar la solicitud y no se acepta un resultado anterior). Ver LEEME_SCL_*.md.
+//
 // PENDIENTE CON EL DOCENTE: negro en modo ciclico. Se asume que la caja
 // negra sigue la ruta blanca y vuelve por CX sin que el robot la retire
 // (enunciado 4.7: "el robot no retira la caja" en ciclico).
 // =====================================================================
 FUNCTION_BLOCK "FB_Secuencia_SCL"
 { S7_Optimized_Access := 'TRUE' }
-VERSION : 0.2
+VERSION : 0.3
    VAR_INPUT
       // --- Sensores y mandos (imagenes M_* escritas por FC_Entradas / FC_Seguridad) ---
       P1 : Bool;
@@ -92,7 +96,7 @@ VERSION : 0.2
 
    VAR
       Ruta : Int;               // 2 = ruta blanca (hacia MA), 3 = ruta dudosa (hacia CZ)
-      EtapaAnt : Int;           // etapa del scan anterior (reinicia la vigilancia)
+      EtapaAnt : Int;           // etapa con la que EMPEZO el scan anterior (se guarda al inicio del scan)
       CicloGuardado : Bool;     // modo ciclico fijado al pedir la lectura
       // Flancos
       rMarcha : R_TRIG;
@@ -165,14 +169,18 @@ BEGIN
       PT := #T_Retorno);
 
 // Vigilancia: una cinta en marcha espera su sensor, o CW espera al brazo.
-// CORRECCION: el temporizador se reinicia en CADA cambio de etapa (antes seguia
-// contando de 60 a 61 y podia dar falla falsa con la caja avanzando bien).
+// CORRECCION v0.3: EtapaAnt se guarda AQUI (justo despues de usarla), no al final del
+// scan. Asi, en el primer scan despues de un cambio de etapa Etapa <> EtapaAnt, IN = FALSE
+// y tVig se reinicia: al llegar a P2 (60 -> 61) P1 recibe TODO T_Vigilancia.
+// Si falta P2 (o P1) la etapa sigue "vigilando" y tVig vence normalmente (Falla 99).
 #vigilando := (#Etapa = #E_AVANCE_P6) OR (#Etapa = #E_MC_P3) OR (#Etapa = #E_MC_MA_P2)
               OR (#Etapa = #E_MA_P1)
               OR ((#Etapa = #E_CW_EXTIENDE) AND NOT #RB_FueraDeZona);
 #tVig(IN := #vigilando AND (#Etapa = #EtapaAnt), PT := #T_Vigilancia);
+#EtapaAnt := #Etapa;
 
-// Robot: desde la solicitud hasta el retiro
+// Robot: PLAZO TOTAL T_Robot desde la solicitud hasta el retiro (etapas 20, 21 y 30):
+// cubre solicitud + acuse + retiro fisico del robot (en negra normal). No se reinicia entre etapas.
 #tRobot(IN := ((#Etapa = #E_SOLICITUD) OR (#Etapa = #E_ACUSE) OR (#Etapa = #E_NEGRO_RETIRO)),
         PT := #T_Robot);
 
@@ -199,7 +207,9 @@ END_IF;
 // ================= 5. Maquina de estados =================
 CASE #Etapa OF
     0:  // ---- E0 reposo: espera marcha con robot listo y emergencia sana
-        IF #rMarcha.Q AND #EmergenciaOK AND #RB_Listo THEN
+        // v0.3: con una falla pendiente no se arranca (solo se sale con RECONOCER desde 99)
+        IF #rMarcha.Q AND #EmergenciaOK AND #RB_Listo
+           AND NOT (#Falla_Vigilancia OR #Falla_Robot OR #Falla_Enlace) THEN
             #Resultado := 0;
             #Etapa := #E_AVANCE_P6;
         END_IF;
@@ -211,27 +221,34 @@ CASE #Etapa OF
         END_IF;
 
     11: // ---- E1: posicionamiento de lectura (T_Lectura); la cinta 2 sigue hasta vencer
-        #MB_Orden := TRUE;
+        // v0.3: en el scan en que vence tLect NO se da la orden de MB (se retira el mando
+        // antes de pasar a 20); la solicitud al robot se publica como pronto un scan despues.
         IF #tLect.Q THEN
             #Resultado := 0;
             #CicloGuardado := #Ciclico;  // el modo se fija al pedir la lectura
             #Etapa := #E_SOLICITUD;
+        ELSE
+            #MB_Orden := TRUE;
         END_IF;
 
     20: // ---- E2: PLC_CajaEnLectura activa; se guarda UN solo resultado
-        IF #nRes = 1 THEN
-            IF #RB_ResNegro THEN
-                #Resultado := 1;
-            ELSIF #RB_ResBlanco THEN
-                #Resultado := 2;
-            ELSE
-                #Resultado := 3;
+        // v0.3: solo se acepta un resultado si la solicitud YA estaba publicada en el scan
+        // anterior (PLC_CajaEnLectura se lee aqui con el valor del scan anterior).
+        IF #PLC_CajaEnLectura THEN
+            IF #nRes = 1 THEN
+                IF #RB_ResNegro THEN
+                    #Resultado := 1;
+                ELSIF #RB_ResBlanco THEN
+                    #Resultado := 2;
+                ELSE
+                    #Resultado := 3;
+                END_IF;
+            ELSIF #nRes > 1 THEN
+                #Resultado := 3;         // dos resultados a la vez = lectura no segura
             END_IF;
-        ELSIF #nRes > 1 THEN
-            #Resultado := 3;             // dos resultados a la vez = lectura no segura
-        END_IF;
-        IF #Resultado <> 0 THEN
-            #Etapa := #E_ACUSE;
+            IF #Resultado <> 0 THEN
+                #Etapa := #E_ACUSE;
+            END_IF;
         END_IF;
 
     21: // ---- E2: PLC_ResultadoRecibido activa; esperar que el robot borre su resultado
@@ -343,9 +360,16 @@ CASE #Etapa OF
         END_IF;
 
     98: // ---- Emergencia: todo detenido. Rearme = desenclavar + retirar caja + reconocer
+        // v0.3: salir de 98 NO borra las fallas. Si habia una falla pendiente se vuelve a 99,
+        // donde se acusa con la regla de siempre (RECONOCER + RB_Listo + emergencia sana);
+        // si no la habia, reposo. En ambos casos hace falta una MARCHA nueva para arrancar.
         IF #EmergenciaOK AND #rReconocer.Q THEN
             #Resultado := 0;
-            #Etapa := #E_REPOSO;         // la siguiente caja exige una marcha nueva
+            IF #Falla_Vigilancia OR #Falla_Robot OR #Falla_Enlace THEN
+                #Etapa := #E_FALLA;
+            ELSE
+                #Etapa := #E_REPOSO;     // la siguiente caja exige una marcha nueva
+            END_IF;
         END_IF;
 
     99: // ---- Falla: se sale con reconocer, robot listo y emergencia sana
@@ -362,7 +386,12 @@ CASE #Etapa OF
 END_CASE;
 
 // ================= 6. Senales hacia el robot =================
-#PLC_CajaEnLectura := (#Etapa = #E_SOLICITUD);
+// v0.3: la solicitud se publica cuando (a) la etapa 20 ya lleva al menos un scan (EtapaAnt = 20,
+// asi MB_Orden ya esta en FALSE en el scan anterior) y (b) el robot no tiene un resultado
+// anterior pendiente (nRes = 0). Una vez publicada se mantiene (se auto-retiene) mientras
+// Etapa = 20, hasta recibir una respuesta valida; al salir de 20 cae sola.
+#PLC_CajaEnLectura := (#Etapa = #E_SOLICITUD) AND (#EtapaAnt = #E_SOLICITUD)
+                      AND (#PLC_CajaEnLectura OR (#nRes = 0));
 #PLC_ResultadoRecibido := (#Etapa = #E_ACUSE);
 // Mientras el robot lee/retira usa el modo fijado en la etapa 20 (asi robot y PLC deciden igual);
 // fuera de la lectura sigue el selector en vivo (enunciado 4.7).
@@ -373,6 +402,5 @@ ELSE
 END_IF;
 #PLC_Emergencia := (NOT #EmergenciaOK) OR (#Etapa = #E_EMERGENCIA);
 
-// ================= 7. Memoria del scan anterior =================
-#EtapaAnt := #Etapa;
+// (EtapaAnt ya no se guarda aqui: se guarda al inicio, junto a tVig; ver seccion 2.)
 END_FUNCTION_BLOCK

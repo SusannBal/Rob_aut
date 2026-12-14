@@ -1,7 +1,16 @@
-# SCL de la secuencia: que se corrigio y que probar
+﻿# SCL de la secuencia: que se corrigio y que probar
 
 Se mantiene el enunciado 4.8: valvulas **monoestables**, sin finales de carrera, cilindros por tiempo. Nada se cambio de eso.
 
+## v0.3 (13-dic-2026): correcciones de `FB_Secuencia_SCL` (referencia: `Clasificacion_Cajas_TCP_20261213_2252.zap20`)
+
+Cambios (la interfaz no cambia; `FB_Principal_SCL`, `FC_Cintas_SCL` y `FC_Cilindros_SCL` no se tocaron):
+1. `#EtapaAnt := #Etapa;` se guarda justo despues de `#tVig(...)` (antes al final): `tVig` se reinicia en 60 -> 61.
+2. Etapa 98: con `Falla_*` pendiente vuelve a 99 (no se borran); etapa 0 exige ninguna falla para arrancar.
+3. Etapa 11: MB no se ordena en el scan en que vence `tLect`. Etapa 20: solo evalua resultados si la solicitud ya se publico. `PLC_CajaEnLectura` se publica un scan despues de entrar a 20, solo con `nRes = 0`, y se auto-retiene.
+4. Documentado: el empuje rechazado de CZ/CX no es alcanzable; CW lo cubre `tVig`.
+La version anterior esta en `respaldo_20261213_antes_correccion/`. Compilacion completa: 0 errores, 50 advertencias (analizadas en `guias_laboratorio/05_INFORME_AUDITORIA_PLC_HMI.md`, 14.1).
+Nota: el comentario `ASUNCION` de la etapa 21 (negra en ciclico sigue la ruta blanca) quedo confirmado por el docente el 14-dic; el texto del comentario aun no se actualizo para no desalinear el fuente del bloque cargado.
 ## Archivos (carpeta `tia/scl/`)
 | Archivo | Que hace |
 | --- | --- |
@@ -25,6 +34,10 @@ Siguen en Ladder: FC_Entradas, FC_Seguridad, FC_Alarmas, FC_Salidas. Conectar en
 ## Estado en TIA (2026-12-09)
 Importados con "External source files > Generate blocks from source" y compilados en PLC_1: FB_Secuencia_SCL (FB3), FC_Cintas_SCL (FC17), FC_Cilindros_SCL (FC16). 0 errores; FB_Secuencia_SCL da 37 advertencias que el panel no detalla (pendiente de revisar). Todavia NO conectado en OB1 ni probado en PLCSIM.
 Importante: el modo ciclico se lee en vivo en la etapa 70 (enunciado 4.7: si se desactiva durante el recorrido, la caja termina el ciclo y se detiene en el retiro); PLC_ModoCiclico usa el valor fijado solo mientras el robot lee o retira.
+
+## Tiempos desde Ajustes y Recetas del HMI
+
+`FB_Principal_SCL` copia ahora los cinco tiempos de Ajustes (`T_Lectura_ms`, `T_CZ_ms`, `T_Fin_ms`, `T_Vigilancia_ms`, `T_Robot_ms`) a `DB_Ajustes`, limitando sus rangos antes de convertirlos a `TIME`. Los valores iniciales de `DB_Ajustes` se alinean con los valores iniciales del DB `HMI`: 2000, 1000, 4600, 25000 y 15000 ms. Los cuatro tiempos de cilindros siguen entrando por el mapeo existente.
 
 ## Como ajustar T_CW, T_CZ_empuje, T_CX y T_Retorno
 1. Mesa despejada y docente presente. Go online; abrir DB_Ajustes y la tabla de observacion (o la pantalla Ajustes del HMI).
@@ -51,3 +64,4 @@ Importante: el modo ciclico se lee en vivo en la etapa 70 (enunciado 4.7: si se 
 - Confirmar que la valvula es monoestable (cae al quitar energia).
 - Ajustar T_CW, T_CZ_empuje, T_CX y T_Retorno hasta que el cilindro termine el recorrido y retorne antes de la siguiente etapa.
 - Verificar direcciones I/Q (MAPA_ES_VERIFICADO.md), en particular CW/CX cruzados y emergencia I0.6/I0.7.
+
