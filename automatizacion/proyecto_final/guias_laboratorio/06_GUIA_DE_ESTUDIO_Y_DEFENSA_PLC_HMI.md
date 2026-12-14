@@ -394,7 +394,7 @@ Panel KTP400 Basic (480×272), `HMI_1`, IP 192.168.125.67; comunica con el PLC p
 |---|---|---|---|
 | **Inicio** | llegar a donde quiere y ver el estado general | 6 botones (Proceso, Ajustes, Alarmas, Curvas, Recetas, Usuario); estado grande y robot | `Etapa` (lista `Estado_Texto`), `RB_Listo` (lista `Robot_Texto`) |
 | **Proceso** | ver la mesa y operarla | sinóptico (3 cintas, 3 cilindros, 6 sensores, robot), MARCHA, PARO, RECONOCER, selector NORMAL/CÍCLICO, PASO, LECT., contadores | `Etapa`, `Resultado`, `CntNegras/Blancas/Recirc`, `Q1_MA…Q6_CW`, `M_P1…M_P6`, `HMI_Marcha`, `HMI_ParoSim`, `HMI_Reconocer`, `HMI_Ciclico` |
-| **Ajustes** | ajustar cinco tiempos | 5 filas × (campo + −100, −5, +5, +100), RESTAURAR, PRUEBAS | `HMI.T_Lectura_ms`, `T_CZ_ms`, `T_Fin_ms`, `T_Vigilancia_ms`, `T_Robot_ms` |
+| **Ajustes** | ajustar cinco tiempos | 5 filas × (campo + −1 s, −0,5 s, +0,5 s, +1 s), RESTAURAR, PRUEBAS | `HMI.T_Lectura_ms`, `T_CZ_ms`, `T_Fin_ms`, `T_Vigilancia_ms`, `T_Robot_ms` |
 | **Recetas** | ajustar tiempos de cilindros | 4 filas (CW, CZ, CX, RET) con −/+; RECETA NORMAL / LENTA | `T_CW_ms`, `T_CZe_ms`, `T_CX_ms`, `T_Ret_ms` |
 | **Alarmas** | ver y reconocer fallas | visor de alarmas, RECONOCER | `HMI.Alarms` bits 8–11, `HMI_Reconocer` |
 | **Pruebas** | dar un resultado sin robot (prueba) | NEGRA, BLANCA, NO SEGURO, campo Resultado | `Prueba_Negro/Blanco/NoSeguro`, `Resultado` |
@@ -423,7 +423,7 @@ Plantilla común: barra con título, fecha/hora, botón Inicio y «?». **Motivo
 
 | Eslabón | Qué ocurre | Dónde mirar |
 |---|---|---|
-| 1 | botón (ej. +100 en P1 a punto de retiro) | el campo de la pantalla |
+| 1 | botón (ej. +1 s en P1 a punto de retiro) | el campo de la pantalla |
 | 2 | tag HMI `T_Fin_ms` | valor en `HMI.T_Fin_ms` |
 | 3 | `FB_Principal_SCL`: `DB_Ajustes.T_Fin := DINT_TO_TIME(LIMIT(200, T_Fin_ms, 30000))` | `DB_Ajustes.T_Fin` |
 | 4 | `Sec.T_Fin` (entrada) → `tFin.PT` | `FB_Principal_SCL_DB.Sec.tFin.PT` |
@@ -444,7 +444,7 @@ Plantilla común: barra con título, fecha/hora, botón Inicio y «?». **Motivo
 
 ## 4.3 Decisiones de diseño del HMI
 
-- **Botones −100, −5, +5, +100:** *Necesidad:* ajustar tiempos sin teclado en un panel de 4" y en el laboratorio. *Qué hicimos:* cuatro botones por fila. **Justificación técnica razonable** (el motivo original no está escrito): salto grueso (±100 ms) para llegar rápido y fino (±5 ms) para afinar.
+- **Botones −1 s, −0,5 s, +0,5 s, +1 s:** *Necesidad:* ajustar tiempos sin teclado en un panel de 4" y en el laboratorio. *Qué hicimos:* cuatro botones por fila (el 14-dic se cambiaron de ±100/±5 ms a ±1 s/±0,5 s). **Justificación técnica razonable** (el motivo original no está escrito): salto grueso (±1 s) para llegar rápido y fino (±0,5 s) para afinar.
 - **RESTAURAR:** cinco `SetTag` que devuelven las cinco filas de Ajustes a su valor original (2000 / 1000 / 4600 / 25000 / 15000). **No** toca Recetas.
 - **NORMAL/LENTA:** escribe los cuatro tiempos de cilindros (1500/1500/1500/1000 o 2500/2500/2500/1500). Permite demostrar el proceso a distinta velocidad sin tocar Ajustes.
 - **Normal/cíclico:** es un **selector de modo** (`HMI_Ciclico`) que cambia el **recorrido** (70 → CX → 10 en vez de 70 → 0); no cambia tiempos.
@@ -738,3 +738,9 @@ Dices: «No es falla de comunicación: `RB_Listo` está en 1. A los 15 s (`T_Rob
 ## Simulacro oral
 
 Terminado el documento, empieza el simulacro: una pregunta básica a la vez, tú respondes con tus palabras y yo te corrijo (qué entendiste bien, qué faltó, cómo decirlo mejor), subiendo la dificultad.
+
+
+---
+
+> **Actualización 14-dic-2026 (pregunta posible en la defensa):** *«¿Por qué Ajustes no escribía y Recetas sí?»* Los cinco objetos-tag HMI originales de tiempos estaban dañados; las variables del PLC y la pantalla estaban bien. Se recrearon con las mismas variables (T_LecturaN_ms … T_RobotN_ms) y Ajustes leyó y escribió. Detalle y pruebas en la guía 07.
+
