@@ -60,7 +60,7 @@ Fuente: *Rúbrica de evaluación del Proyecto Final (IMT-343)*. Los **5 indicado
 |---|---|---|---|
 | A1 Estructura | OB1 de 10 redes solo con llamadas; FB/FC separados; DB por función; bloques sin uso marcados `(NU)`; `FB1/DB14` sin tocar (por confirmar) | Decidir si las 6 redes de `FC_Salidas` cuentan como copia (A1.5) | T1.2; árbol de bloques; informe 05 §12 |
 | A2 Nomenclatura | Títulos y comentarios en OB1, `FC_Seguridad`, `FC_Alarmas`, `FC_HMI_Animaciones`, `FC_HMI_Alarmas`, `FC_Entradas`, `FC_Salidas` | Quitar «verificar en lab» de comentarios de E/S; Find de `%` | T6.3–T6.11 |
-| A3 Secuencia | Etapas completas; 11→20 corregido (MB antes de la solicitud; solicitud solo sin resultado previo); contadores | Parada física de la caja en lectura; las tres salidas; cíclico y su desactivación; **duda docente abierta: conteo por lectura vs caja** (la ruta de la negra en cíclico se resolvió el 14-dic) | E1 pasos 2–3, E2–E4, T6.22, T6.18–T6.20 |
+| A3 Secuencia | Etapas completas; 11→20 corregido (MB antes de la solicitud; solicitud solo sin resultado previo); contadores | Parada física de la caja en lectura; las tres salidas; cíclico y su desactivación; **sin dudas docentes abiertas** (ruta de la negra y conteo por lectura resueltos el 14-dic) | E1 pasos 2–3, E2–E4, T6.22, T6.18–T6.20 |
 | A4 Seguridad | Seta NC; 6 salidas con `AND EmergenciaOK`; 98/99 sin rearranque; falla pendiente no se borra al salir de 98; `tVig` se reinicia en 60→61; CZ/CX rechazado no alcanzable, CW cubierto por `tVig` | Seis salidas a 0; recuperación con uno y dos RECONOCER; `tVig.ET` en 60→61; `T_Robot` y `T_Vigilancia` | E5 + E5-X, E2-X, T6.23–T6.25, T7.1–T7.7 |
 | B1 Pantallas | Pantallas, plantilla y navegación presentes; ajuste de Ajustes (5 filas, 20 botones, Restaurar) en la copia local | **Qué HMI tiene el panel** (T1.8); recorrido real; solapes; objeto EMERGENCIA sin identificar | T1.8, T2.1–T2.13 |
 | B2 Mandos | Tags con tipo PLC; selector, RECONOCER, límites | Efecto real de los botones y de Restaurar | T3.1–T3.12, T4.1–T4.9, T5.1–T5.11, T7.5–T7.9 |
@@ -68,7 +68,7 @@ Fuente: *Rúbrica de evaluación del Proyecto Final (IMT-343)*. Los **5 indicado
 | B4 Animaciones | Tres vástagos por visibilidad | Ida y vuelta real en seis filas; recorrido y color de la caja | T6.3–T6.8, T6.13–T6.15 |
 | B5 Información | PASO, LECT., contadores, cuatro alarmas (bits 8–11, redes 1–4 abiertas) | Última lectura conservada; incremento de contadores; acuse del visor | T6.16–T6.21, T7 (recorridos A y B) |
 
-**Pendientes reales aunque compile:** (1) HMI cargado en el panel sin identificar; (2) todo el comportamiento en marcha sin observar; (3) decisión docente sobre la negra en cíclico y el conteo; (4) `FB1/DB14` por confirmar; (5) objeto EMERGENCIA de Proceso sin identificar.
+**Pendientes reales aunque compile:** (1) HMI cargado en el panel sin identificar; (2) todo el comportamiento en marcha sin observar; (3) ~~decisión docente sobre la negra en cíclico y el conteo~~ resuelta el 14-dic; (4) `FB1/DB14` por confirmar; (5) objeto EMERGENCIA de Proceso sin identificar.
 
 ---
 ## A. PROGRAMA DEL PLC (16 pts)
@@ -102,7 +102,7 @@ Columnas: *Pide* = lo que exige la rúbrica; *Evidencia hoy* = qué tenemos y de
 | A3 (11→20) | Orden de parada y solicitud de lectura (11→20) | **Corregido el 13-dic (v0.3):** en el scan en que vence `T_Lectura` ya no se ordena MB; `PLC_CajaEnLectura` se publica un scan después (`EtapaAnt = 20`) y solo si el robot no tiene un resultado anterior (`nRes = 0`); la etapa 20 ignora resultados hasta que la solicitud estaba publicada. `FC_Enlace_PC` va antes de `FB_Principal_SCL` en OB1 red 3, por lo que el envío sale como pronto dos scans después de retirar MB. El PLC asegura el **orden de bits**; la parada física de la caja se verá en mesa | Ver `Q2_MB` y `PLC_CajaEnLectura` en línea; observar si la caja desliza | E1 pasos 2 y 3 | Captura con las dos señales | |
 | A3.1 | Pasos claros, un solo paso activo | `Etapa` con CASE: 0, 10, 11, 20, 21, 30–32, 40, 41, 50, 51, 60–62, 70–72, 98, 99 (**SCL**) | Verlo en mesa | T6.2 | Lista de etapas vistas en orden | |
 | A3.2 | Tres salidas de la lectura (negra, no segura, blanca) | Rutas 30–32, 40–51, 60–62 (**SCL**) | E1, E2, E3 | E1–E3 (guía 04) | Video + `Etapa` | |
-| A3.3 | Cíclico, incluida su desactivación | Etapa 70 lee el selector; 71/72 (**SCL**). **Ruta de la negra en cíclico: resuelta el 14-dic** (cíclico = ninguna caja se retira; da vueltas; si se desactiva en medio de una lectura y es negra, el robot la recoge: prueba E4-X). **Sigue pendiente el conteo** | E4 | E4 (guía 04) | Video de las dos vueltas y la desactivación | |
+| A3.3 | Cíclico, incluida su desactivación | Etapa 70 lee el selector; 71/72 (**SCL**). **Ruta de la negra en cíclico: resuelta el 14-dic** (cíclico = ninguna caja se retira; da vueltas; si se desactiva en medio de una lectura y es negra, el robot la recoge: prueba E4-X). **Conteo resuelto el 14-dic: por lectura de caja** (coincide con el programa) | E4 | E4 (guía 04) | Video de las dos vueltas y la desactivación | |
 | A3.4 | Tiempos de posicionamiento y cilindros en un DB, ajustables desde el HMI | `DB_Ajustes` escrito por FB4 con límites (**TIA**); botones y Restaurar (**TIA**) | Efecto real | T3.1–T3.12, T4.1–T4.9 | Tabla de cadena panel→HMI→`DB_Ajustes`→PT (T3.4) | |
 | A3.5 | Resultado memorizado y contadores | `DB_Secuencia.Resultado`, `CntNegras/Blancas/Recirc` (**SCL**) | Contar cajas | T6.16–T6.20 | Valores antes/después | |
 
@@ -254,5 +254,8 @@ Estos fallos pueden costar pasos en E2 y E4: no los escondas subiendo tiempos; d
 3. Tras las pruebas: cerrar en TIA los abiertos de 0.2 (títulos de redes, advertencia `Text field_1`, objetos de Proceso) según lo que se observe.
 4. Archivar el proyecto TIA y subir PDF + proyecto al LMS antes del **15-dic 23:59**.
 5. Ensayar E1–E5 (guía 04) dos veces cronometrado.
+
+
+
 
 

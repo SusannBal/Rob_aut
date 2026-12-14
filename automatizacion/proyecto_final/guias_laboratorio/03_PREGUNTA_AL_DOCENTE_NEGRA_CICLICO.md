@@ -1,6 +1,6 @@
 ﻿# Guía 3 – Pregunta al docente: caja negra en modo cíclico
 
-> **RESPUESTA RECIBIDA (14-dic-2026, 9:05, por mensaje del grupo, tras consultar al docente):** con el modo cíclico activo el robot **no retira ni la caja negra ni la blanca**: solo da vueltas. **Si el modo se desactiva en medio de una lectura y la caja es negra, el robot la recoge.** Queda **cerrada la duda sobre la ruta** (la negra en cíclico recircula como la blanca: es lo que ya hace el programa). **Sigue abierta la duda del conteo** (ver abajo) y hay que **observar en mesa** el caso de la desactivación a mitad de lectura (prueba adicional E4-X de la guía 04). No se cambió la lógica.
+> **RESPUESTA RECIBIDA (14-dic-2026, 9:05, por mensaje del grupo, tras consultar al docente):** con el modo cíclico activo el robot **no retira ni la caja negra ni la blanca**: solo da vueltas. **Si el modo se desactiva en medio de una lectura y la caja es negra, el robot la recoge.** Queda **cerrada la duda sobre la ruta** (la negra en cíclico recircula como la blanca: es lo que ya hace el programa). **Conteo resuelto (9:20):** los contadores cuentan **por lectura de caja**: aunque dé 5 vueltas en cíclico, cada vez que el robot lee una caja (blanca, negra o no segura) se contabiliza. **Desactivación (9:19):** si se desactiva el cíclico *justo antes* de la lectura, el robot la recoge como en modo normal; si se desactiva *justo cuando* el robot lee, puede comportarse como cíclico. **Tiempos:** los define el grupo según pruebas (`T_Vigilancia` 25 s es válido). Todo coincide con el programa actual: no se cambió la lógica. Falta **observar en mesa** (prueba adicional E4-X de la guía 04).
 
 ## Lo que ya dice el enunciado (para no preguntar lo que ya está resuelto)
 
@@ -38,4 +38,5 @@ Es decir, que el robot **no retira** en cíclico **ya está definido**. Lo que n
 Se cambia una condición en `FB_Secuencia_SCL` (etapa 21) y se repite E4. Es un cambio pequeño.
 
 **Para Ubuntu:** en cíclico el robot **no retira** (lo dice el enunciado). Lo único pendiente es la ruta de la negra; avisaré cuando el docente responda.
+
 

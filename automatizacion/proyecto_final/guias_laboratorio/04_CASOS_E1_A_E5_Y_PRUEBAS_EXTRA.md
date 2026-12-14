@@ -109,7 +109,7 @@ Registrar: recirculación 1 ☐ ocurrió, contador tras ella __; recirculación 
 
 **Qué decir:** "Lectura dudosa: CW la manda a la cinta 3, P3 y T_CZ la paran frente a CZ, CZ la devuelve entre P4 y P5 y se vuelve a leer sola. Cada recirculación suma uno."
 
-Pregunta pendiente con el docente (ver sec. 7): ¿una caja que se lee tres veces cuenta como 1 o como 3?
+Conteo (resuelto por el docente el 14-dic): se cuenta por lectura; las dos recirculaciones suman 2 en `CntRecirc`.
 
 Tiempo (oficial): inicio __:__ fin __:__
 
@@ -133,9 +133,9 @@ Tiempo (oficial): inicio __:__ fin __:__
 >
 > | Campo | Contenido |
 > |---|---|
-> | X1 | Con CÍCLICO activo, caja **negra**: el robot **no la retira**; da vueltas por la ruta blanca. `PLC_ModoCiclico` = 1; `CntNegras` +1 (anotar si +1 por vuelta) |
+> | X1 | Con CÍCLICO activo, caja **negra**: el robot **no la retira**; da vueltas por la ruta blanca. `PLC_ModoCiclico` = 1; `CntNegras` **+1 en cada lectura** (el docente lo confirmó: por lectura) |
 > | X2 | Quitar CÍCLICO **antes** de que se pida la lectura (etapas 10 u 11) con la negra: el modo se fija al pedir la lectura, así que la lectura sale con `PLC_ModoCiclico` = 0 y el robot **la retira** (etapa 30). Esperado según el docente |
-> | X3 | Quitar CÍCLICO **durante** la lectura (etapas 20 o 21) con la negra: **el programa mantiene el modo fijado en la etapa 20** (para que robot y PLC decidan igual), así que esa lectura sigue como cíclica y la retirada ocurre en la vuelta siguiente. El docente dijo que la recoge: **anotar qué pasó y en qué etapa se quitó**. Si el robot la retira pero el PLC la manda por CX: **hallazgo** (no corregir en la mesa) |
+> | X3 | Quitar CÍCLICO **durante** la lectura (etapas 20 o 21) con la negra: **el programa mantiene el modo fijado en la etapa 20** (para que robot y PLC decidan igual), así que esa lectura sigue como cíclica y la retirada ocurre en la vuelta siguiente. El docente dijo (9:19) que *justo antes* de la lectura la recoge como en normal, y que *justo cuando* el robot lee puede comportarse como cíclico: esto coincide con el programa. **Anotar qué pasó y en qué etapa se quitó.** Si el robot la retira pero el PLC la manda por CX: **hallazgo** (no corregir en la mesa) |
 > | Observado | |
 > | Evidencia | video + `PLC_ModoCiclico`, `Etapa`, `CicloGuardado` (`FB_Principal_SCL_DB.Sec.CicloGuardado`) |
 > | Conformidad | ☐ Conforme ☐ No conforme |
@@ -226,8 +226,12 @@ Reparto sugerido: uno opera panel y mesa (lo decide el dado), otro vigila la set
 ## 7. Preguntas abiertas para el docente (no se resuelven en la mesa)
 
 1. **Negra en cíclico — RESUELTA el 14-dic (docente, por mensaje):** en cíclico el robot **no retira ninguna caja** (ni negra ni blanca): da vueltas. Es lo que ya hace el programa (la negra sigue la ruta blanca y vuelve por CX). Si el modo se desactiva en medio de una lectura y la caja es negra, **el robot la recoge** (ver prueba adicional E4-X). Ver `03_PREGUNTA_AL_DOCENTE_NEGRA_CICLICO.md`. E4 oficial se sigue ensayando con caja blanca.
-2. **Conteo:** ¿una caja que se lee varias veces (recirculación o cíclico) se cuenta **por lectura** o **por caja física**? Hoy `CntRecirc` suma cada recirculación.
+2. **Conteo — RESUELTA el 14-dic (9:20):** se cuenta **por lectura de caja**: aunque dé 5 vueltas en cíclico, cada lectura (blanca, negra o no segura) suma. Es lo que hace el programa: `CntBlancas` en la etapa 70 (cada vuelta, en ambos modos), `CntNegras` en la 30 (normal) o en la 21 (cíclico), `CntRecirc` en la 51 (cada recirculación). **Tiempos:** los define el grupo según pruebas (`T_Vigilancia` 25 s es válido).
 
 Respuesta del docente: ______________________  Fecha: ______
+
+
+
+
 
 

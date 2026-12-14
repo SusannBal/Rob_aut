@@ -1,4 +1,4 @@
-# Guía 06 – Estudio y defensa oral del PLC y el HMI (versión final v0.3)
+﻿# Guía 06 – Estudio y defensa oral del PLC y el HMI (versión final v0.3)
 
 Proyecto IMT-343 «Clasificación de cajas por color con recirculación y robot ABB». Preparada el 14-dic-2026 sobre el archivo `Clasificacion_Cajas_TCP_20261213_2252.zap20`, los fuentes de `tia/scl/`, el enunciado y las guías 00–05. **No cambia el programa ni las guías de prueba.**
 
@@ -380,7 +380,7 @@ Nota: el enunciado propone `T_Vigilancia` = 10 s; el nuestro es 25 s porque una 
 ## 3.6 Lo definido por el enunciado y lo que sigue pendiente
 
 - **Definido:** el robot no retira en cíclico (4.7); la desactivación termina el ciclo en curso; la blanca se cuenta; la recirculación suma.
-- **Pendiente del docente (guía 03):** (1) ¿qué ruta sigue una caja **negra** en cíclico? Hoy el programa la manda por la ruta blanca (CW → MC+MA → CX); (2) ¿una caja leída varias veces cuenta **por lectura o por caja física**? Hoy: negras +1 por vuelta (etapa 21 en cíclico), blancas +1 por vuelta (70), `CntRecirc` +1 por recirculación. La propuesta «contar una sola vez» de la guía 03 es una **propuesta**, no lo que hace el código.
+- **Resuelto por el docente el 14-dic (mensaje del grupo, guía 03):** (1) en cíclico el robot no retira ninguna caja, ni negra ni blanca: dan vueltas (la negra sigue la ruta blanca CW → MC+MA → CX); si se desactiva el modo justo antes de la lectura, el robot la recoge como en normal; si es justo cuando lee, puede comportarse como cíclico. (2) Los contadores cuentan **por lectura de caja**: aunque dé 5 vueltas, cada lectura suma. Coincide con el código: negras +1 por lectura (etapa 21 en cíclico, 30 en normal), blancas +1 por vuelta (70), `CntRecirc` +1 por recirculación. La «propuesta de contar una sola vez» de la guía 03 queda descartada.
 
 ---
 
@@ -685,7 +685,7 @@ Dices: «No lo sabe: no hay finales de carrera. Desenergiza la válvula, que es 
 Dices: «El brazo y CW comparten zona; si el brazo está dentro, CW no empuja. Además `tCW` no cuenta; la espera la corta `tVig` con una falla 99, así que no queda esperando para siempre.» Abres: `FC_Cilindros_SCL` línea 33, `tCW` en FB3. Repregunta: «¿Y si el robot nunca sale?» → falla 3.
 
 **18. CZ vs. CX y contadores.**
-Dices: «CZ recircula una lectura no segura y suma `CntRecirc`; CX reinyecta en cíclico una caja ya leída y no suma recirculación. En cíclico cada vuelta suma una blanca.» Abres: etapas 51 y 70–72. Repregunta: «¿Debería contarse por caja física?» → decisión pendiente del docente.
+Dices: «CZ recircula una lectura no segura y suma `CntRecirc`; CX reinyecta en cíclico una caja ya leída y no suma recirculación. En cíclico cada vuelta suma una blanca.» Abres: etapas 51 y 70–72. Repregunta: «¿Debería contarse por caja física?» → el docente respondió el 14-dic que se cuenta **por lectura de caja**, aunque dé 5 vueltas.
 
 **19. Desconectar el enlace en marcha.**
 Dices: «`FB_Comm_PC` suelta todas las señales del robot a 0, `RB_Listo` cae y la secuencia pasa a 99 con `Falla_Enlace`: mensaje 2, bit 9. Para volver: reconocer con `RB_Listo` = 1 y dar una marcha nueva.» Abres: FB5 final y FB3 transición global. Repregunta: «¿En reposo?» → no genera falla, pero MARCHA no arranca sin `RB_Listo`.
