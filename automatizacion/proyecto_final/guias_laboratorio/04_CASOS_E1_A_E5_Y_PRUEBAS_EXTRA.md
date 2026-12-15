@@ -242,3 +242,14 @@ Respuesta del docente: ______________________  Fecha: ______
 > **Actualización 14-dic-2026:** en Ajustes los botones suben o bajan 250 ms o 500 ms; antes de cada caso, deja los tiempos en 2000 / 1000 / 4600 / 25000 / 15000 y comprueba que el panel los muestra al entrar (guía 07).
 
 
+
+
+> **Actualización 15-dic-2026 (resultados declarados por el grupo en la mesa, con A1/A2 cargados).** Lo anotado aquí es lo que el grupo informó; **hora, valores y número de intento los registra el grupo** en las casillas de arriba, que siguen vacías.
+> - **Ciclos:** blanca en normal, no segura (recirculación) y cíclico, correctos. Contadores bien; en cíclico la negra suma `CntNegras` y la blanca `CntBlancas` una vez **por vuelta** (coincide con el programa: `CntNegras` en la etapa 21, `CntBlancas` en la etapa 70, y una negra no suma blancas).
+> - **LECT.:** conserva la última lectura hasta que entra otra.
+> - **PARO del HMI (`HMI_ParoSim`):** detiene; Alarmas marca la emergencia correcta; RECONOCER funciona.
+> - **Seta física (E5):** detiene; las seis salidas quedan en 0; Proceso muestra el texto EMERGENCIA. **E5 en medio del ciclo:** correcto. **E5-X (emergencia con una falla pendiente):** correcto.
+> - **Vigilancia (E2-X, sin caja en la cinta 2):** pasa a etapa 99 y se queda ahí hasta RECONOCER; tras RECONOCER pasa a 0 y permite una marcha nueva, sin rearranque automático.
+> - **Sensores, motores y válvulas** (ida y vuelta de CW, CZ y CX): correctos.
+> - **No probado:** cable cortado de la seta; `T_Robot` (robot sin respuesta); pérdida de comunicación. El rojo de falla no se confirmó de forma explícita.
+> - **Abierto:** al iniciar, `T_CZ` mostró 1000 y tras Restaurar 2400 (las guías dicen 1000): decidir el valor correcto y dejar igual el start value de `HMI.T_CZ_ms`, el `SetTag` de Restaurar y las guías.

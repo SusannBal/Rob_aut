@@ -430,3 +430,6 @@ Trae todo completo: cada fila es una tarea concreta para TIA.
 
 > **Actualización 14-dic-2026 (campos de edición):** en las filas **P6, P3 y P1** el campo original quedó solo de **salida** (muestra el valor) y se añadió **un campo de solo entrada** a su derecha, junto a los botones −100/+100, para teclear el valor (mismo tag, formato 99999). Las filas Límite sensor/zona y Espera máx. robot no cambian. HMI compilado (0 errores, 1 advertencia), **pendiente de cargar a HMI_1**. Comprobar en el panel: al tocar el campo de entrada aparece el teclado numérico y el campo de salida muestra el mismo valor.
 
+
+
+> **Actualización 15-dic-2026:** `FB_Secuencia_SCL` y el resto del PLC se probaron en la mesa con A1/A2 cargados (resumen en la guía 04). En el PLC se agregó `FC_Habilitar_Salida` [FC3], llamado seis veces desde `FC_Salidas`; los bloques `(NU)` que menciona esta guía ya se borraron del proyecto, y la animación de cajas y pistones se actualizó después de redactar esta guía. Las casillas siguen vacías: las llena el grupo.

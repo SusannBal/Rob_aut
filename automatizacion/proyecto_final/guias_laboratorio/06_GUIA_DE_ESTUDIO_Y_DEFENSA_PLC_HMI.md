@@ -745,3 +745,6 @@ Terminado el documento, empieza el simulacro: una pregunta básica a la vez, tú
 > **Actualización 14-dic-2026 (pregunta posible en la defensa):** *«¿Por qué Ajustes no escribía y Recetas sí?»* Los cinco objetos-tag HMI originales de tiempos estaban dañados; las variables del PLC y la pantalla estaban bien. Se recrearon con las mismas variables (T_LecturaN_ms … T_RobotN_ms) y Ajustes leyó y escribió. Detalle y pruebas en la guía 07.
 
 
+
+
+> **Actualización 15-dic-2026 (pregunta posible en la defensa):** *«¿Qué es `FC_Habilitar_Salida` y por qué existe?»* Las seis salidas físicas repetían la misma condición (`orden AND EmergenciaOK`). Se creó un FC sin memoria con entradas `Orden` y `EmergenciaOK` y salida `Salida`, y `FC_Salidas` lo llama seis veces con distintos parámetros (la rúbrica A1 pide reutilizar un bloque parametrizado). La lógica es la misma: con la emergencia sana la salida sigue a la orden, con emergencia queda en FALSE. *«¿Y `FB_Secuencia` [FB1]?»* Es la plantilla de `DB_Secuencia` [DB14]; nadie lo llama; la secuencia real es `FB_Secuencia_SCL` [FB3]. Está por consultar con el docente.

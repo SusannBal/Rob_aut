@@ -266,3 +266,10 @@ Estos fallos pueden costar pasos en E2 y E4: no los escondas subiendo tiempos; d
 > **Actualización 14-dic-2026:** Ajustes con pasos ±250/±500 ms y tags HMI nuevos para los cinco tiempos (guía 07). Para B2.2/B2.5 y A3.4 la cadena panel → HMI → DB_Ajustes → PT se prueba con estos tags; la evidencia de mesa sigue pendiente.
 
 
+
+
+> **Actualización 15-dic-2026 (A1/A2 hechos y pruebas de mesa).** Proyecto `Clasificacion_Cajas_TCP_FINALV2-H_20261215_1027`.
+> - **A1:** nuevo `FC_Habilitar_Salida` [FC3] (LAD; entradas `Orden` y `EmergenciaOK`, salida `Salida`). Las seis redes de `FC_Salidas` lo llaman: M_MA→Q1_MA, M_MB→Q2_MB, M_MC→Q3_MC, M_CW→Q6_CW, M_CZ→Q5_CZ, M_CX→Q4_CX. Con esto A1.5 ya no repite la condición en seis redes. Los bloques `(NU)` ya se borraron del proyecto. `FB_Secuencia` [FB1] sigue como plantilla de `DB_Secuencia` [DB14]: **por consultar con el docente** (no borrar).
+> - **A2:** títulos de las seis redes de `FC_Salidas` con su dirección; comentario «verificar Q0.3/Q0.5 en lab» reemplazado (mapa de salidas confirmado con el docente el 11-dic); cinco comentarios de la tabla de variables corregidos (`I8_Emergencia`, `Q1_MA`, `Q3_MC`, `M_Emergencia_OK`, `M_Marcha`). Búsqueda en el proyecto de `%`, `DBX`, `DBW` y `DBD`: `DBX`, `DBW` y `DBD` sin coincidencias; las de `%` están en títulos, comentarios, tabla de variables y accesos a bits `"HMI".Alarms.%X8…%X11` (variable simbólica, no dirección física). Estilo de nombres: prefijo + descripción en español; excepciones documentadas: `M_Emergencia_OK`, `HMI_ParoSim`, `Prueba_*`.
+> - **Reparación:** en `FB_Principal_SCL` línea 4 había texto insertado dentro de `LIMIT(...)` (3 errores); se dejó igual que las otras líneas. Compilación: 0 errores / 1 advertencia (nivel de protección, normal).
+> - Cargado al PLC por el grupo (solo cambios) y probado en la mesa: ver el resumen de la guía 04. Las casillas de esta guía siguen sin marcar: las marca el grupo con sus propios datos.
