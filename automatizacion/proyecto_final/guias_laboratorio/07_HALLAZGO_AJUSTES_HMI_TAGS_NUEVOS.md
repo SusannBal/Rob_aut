@@ -1,4 +1,4 @@
-# 07 — Hallazgo: la pantalla Ajustes no leía ni escribía los tiempos (14-dic-2026)
+﻿# 07 — Hallazgo: la pantalla Ajustes no leía ni escribía los tiempos (14-dic-2026)
 
 ## Síntoma
 En el panel KTP400, la pantalla **Ajustes** mostraba 00000 en los tiempos y sus botones no cambiaban el PLC. **Recetas** sí leía y escribía, sobre el mismo DB `HMI` [DB2].
@@ -24,7 +24,7 @@ Se crearon cinco tags HMI nuevos en la Default tag table, con las mismas variabl
 En Ajustes se re-ligaron a ellos los 5 campos E/S, los 20 botones de paso y Restaurar (Change object references). Compilación: 0 errores, 1 advertencia conocida (`Text field_1` sin texto en en-US). Los tags viejos quedan sin usar; no se borraron.
 
 ## Cambios de interfaz de ese día
-- Pasos de Ajustes: −1 s, −0,5 s, +0,5 s, +1 s. Recetas sigue en ±100 ms.
+- Pasos de Ajustes: −500, −250, +250, +500 ms (el 14-dic se redujeron desde ±1 s/±0,5 s, que en la mesa resultaron demasiado grandes). Recetas sigue en ±100 ms. Cambio hecho en la copia local, HMI compilado (0 errores, 1 advertencia); **falta cargarlo a `HMI_1`**.
 - Los 5 campos de Ajustes usan formato 99999 (igual que Recetas).
 
 ## Resultado
@@ -32,3 +32,11 @@ Tras cargar HMI_1 al panel, los cinco campos de Ajustes cambian (confirmado por 
 
 ## Para la defensa
 Si una variable del DB funciona desde un tag y no desde otro con la misma dirección, el fallo está en el objeto-tag del HMI. Se resuelve recreando el tag, no el PLC.
+
+
+
+> **Actualización 14-dic-2026 (tarde, pasos por fila):** en Ajustes, las filas **P6 a lectura, P3 a cilindro CZ y P1 a punto de retiro** tienen solo dos botones, **−100 y +100 ms**; el valor también se escribe tocando el campo (E/S, formato 99999). Las filas **Límite sensor/zona** y **Espera máx. robot** conservan −500/−250/+250/+500 ms. Cambio en la copia local, HMI compilado (0 errores, 1 advertencia), **pendiente de cargar a HMI_1**. Donde esta guía dice «cuatro botones por fila», leer: filas 1–3 con dos botones, filas 4–5 con cuatro. T3.1–T3.4 se aplican según la fila (±100 en 1–3; ±250/±500 en 4–5).
+
+
+> **Actualización 14-dic-2026 (campos de edición):** en las filas **P6, P3 y P1** el campo original quedó solo de **salida** (muestra el valor) y se añadió **un campo de solo entrada** a su derecha, junto a los botones −100/+100, para teclear el valor (mismo tag, formato 99999). Las filas Límite sensor/zona y Espera máx. robot no cambian. HMI compilado (0 errores, 1 advertencia), **pendiente de cargar a HMI_1**. Comprobar en el panel: al tocar el campo de entrada aparece el teclado numérico y el campo de salida muestra el mismo valor.
+

@@ -239,5 +239,6 @@ Respuesta del docente: ______________________  Fecha: ______
 
 ---
 
-> **Actualización 14-dic-2026:** en Ajustes los botones suben o bajan 0,5 s o 1 s; antes de cada caso, deja los tiempos en 2000 / 1000 / 4600 / 25000 / 15000 y comprueba que el panel los muestra al entrar (guía 07).
+> **Actualización 14-dic-2026:** en Ajustes los botones suben o bajan 250 ms o 500 ms; antes de cada caso, deja los tiempos en 2000 / 1000 / 4600 / 25000 / 15000 y comprueba que el panel los muestra al entrar (guía 07).
+
 

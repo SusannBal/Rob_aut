@@ -263,5 +263,6 @@ Estos fallos pueden costar pasos en E2 y E4: no los escondas subiendo tiempos; d
 
 ---
 
-> **Actualización 14-dic-2026:** Ajustes con pasos ±0,5 s/±1 s y tags HMI nuevos para los cinco tiempos (guía 07). Para B2.2/B2.5 y A3.4 la cadena panel → HMI → DB_Ajustes → PT se prueba con estos tags; la evidencia de mesa sigue pendiente.
+> **Actualización 14-dic-2026:** Ajustes con pasos ±250/±500 ms y tags HMI nuevos para los cinco tiempos (guía 07). Para B2.2/B2.5 y A3.4 la cadena panel → HMI → DB_Ajustes → PT se prueba con estos tags; la evidencia de mesa sigue pendiente.
+
 

@@ -5,7 +5,7 @@ Versión 13-dic-2026, basada en `05_INFORME_AUDITORIA_PLC_HMI.md` v2 e integrand
 ## 0. Qué ya está hecho (no repetir ni "arreglar")
 
 Verificado en TIA (configuración), **no** en la mesa:
-- Ajustes tiene 5 campos, 20 botones (−1 s/−0,5 s/+0,5 s/+1 s) y Restaurar con 5 `SetTag`.
+- Ajustes tiene 5 campos, 20 botones (−500/−250/+250/+500 ms) y Restaurar con 5 `SetTag`.
 - Un solo escritor de tiempos: `FB_Principal_SCL` (FB4) escribe los 9 tiempos en `DB_Ajustes` con límites; la llamada a `FC_HMI_Tiempos` se quitó de OB1 (red 8 vacía). Desde la limpieza del 13-dic ese bloque se llama **`FC_HMI_Tiempos (NU) [FC15]`** (NU = no utilizado; se conserva, no se llama). Igual con los bloques ladder antiguos: ver informe 05, sección 12.
 - Nombres de pistones corregidos: tags HMI `Q6_CW` (%Q0.5) y `Q4_CX` (%Q0.3); CZ = `Q5_CZ` (%Q0.4). Los tres enlaces dibujo → tag → salida están verificados por referencias cruzadas.
 - Compilaciones: PLC (compilación completa del software, repetida 13-dic 22:52, versión final v0.3) **0 errores / 50 advertencias**: 45 en `FB_Secuencia_SCL` («might not be initialized»: son lecturas de salidas del propio FB, que se conservan entre scans en el DB de instancia; el valor inicial tras descarga o paso a RUN es FALSE/0; revisado por lectura, sin defecto), 4 en `FC_Fallas (NU)` (bloque no llamado) y 1 en `FC_Alarmas` red 9 (`AlarmaEmergencia` se asigna en la red 1 antes de leerse en la red 9, en todos los caminos). **Que no cambien el comportamiento está razonado por lectura del programa; no está observado en la mesa.** HMI (sin cambios el 13-dic; compilación anterior) 0 errores / 1 advertencia (`Ajustes > Text field_1` sin texto en en-US).
@@ -42,7 +42,7 @@ Referencia: `Clasificacion_Cajas_TCP_20261213_2252.zap20` (v0.3). **Todavía no 
    - cargar solo cambios; después confirmar **online** la lógica v0.3 (T1.7) y **volver a leer los nueve valores**, comparándolos con «Antes» (T1.6).
 
 **2. HMI (KTP400, 192.168.125.67)**
-1. En el panel: Ajustes. Pantalla **nueva** = cinco filas, cuatro botones por fila (−1 s, −0,5 s, +0,5 s, +1 s) y **Restaurar**, sin solapes.
+1. En el panel: Ajustes. Pantalla **nueva** = cinco filas, cuatro botones por fila (−500, −250, +250, +500 ms) y **Restaurar**, sin solapes.
 2. Si aparece la pantalla **antigua**: anotar «**falta cargar `HMI_1`**» y no probar Ajustes todavía; cargar con respaldo previo (Ctrl+L, panel en Transfer) con el docente.
 3. **Registrar los valores antes de pulsar Restaurar.**
 
@@ -53,7 +53,7 @@ Son independientes: el PLC puede estar al día con el panel viejo, o al revés. 
 | Bloque | Pantalla de inicio | Estado de la mesa | Qué se pulsa | Qué se mira en TIA | Qué se debe ver en la máquina | Si no coincide, anotar |
 |---|---|---|---|---|---|---|
 | A (1.1) | ninguna / TIA en línea | parada, sin cajas | nada | `DB_Secuencia.Etapa`, FB3 (versión 0.3) | nada se mueve | qué versión se ve, hora de descarga |
-| B Ajustes (3) | Proceso → Ajustes | parada, Etapa 0, seta desenclavada | −1 s/−0,5 s/+0,5 s/+1 s, Restaurar | `HMI.T_xxx_ms`, `DB_Ajustes.T_xxx`, PT del TON | solo cambia el campo pulsado | fila, botón, valor antes/después, valor en cada eslabón |
+| B Ajustes (3) | Proceso → Ajustes | parada, Etapa 0, seta desenclavada | −500/−250/+250/+500, Restaurar | `HMI.T_xxx_ms`, `DB_Ajustes.T_xxx`, PT del TON | solo cambia el campo pulsado | fila, botón, valor antes/después, valor en cada eslabón |
 | B Recetas (4) | Proceso → Recetas | idem | −/+ y NORMAL/LENTA | `HMI.T_CW_ms…`, `DB_Ajustes.T_CW…` | solo cambia la fila pulsada | idem |
 | B Pruebas (5) | Ajustes → PRUEBAS | idem, sin MARCHA | NEGRA/BLANCA/NO SEGURO mantenidos | `HMI.Prueba_*` | el campo Resultado no cambia en reposo | botón, valor del tag, ¿volvió a 0? |
 | C (6) | Proceso | seta sana, cilindros retraídos, `RB_Listo`=1, una caja en cinta 2, docente y persona en la seta | MARCHA (I0.6 o panel) | tabla de 6.6 | secuencia de etapas, pistones, caja | etapa, salida, dibujo y físico del mismo instante |
@@ -71,7 +71,7 @@ Si el valor observado no coincide con el esperado: **no corregir en la mesa**; f
 | T1.4 | **Leer y anotar los valores actuales antes de pulsar Restaurar** | Panel en Ajustes y Recetas | tablas 3.1 y 4.1, columna "Antes" | nueve valores copiados en papel | |
 | T1.5 | Observar `RB_Listo`, `RB_FueraDeZona`, `Etapa` | tabla de observación en línea | `DB_Robot.RB_Listo`, `RB_FueraDeZona`, `DB_Secuencia.Etapa` | Etapa 0 en reposo; `RB_Listo` = 1 si Ubuntu está listo | |
 | T1.7 | Comprobar que el PLC cargado es la **lógica v0.3** (copia del 13-dic) | Online, FB3 abierto | propiedades de `FB_Secuencia_SCL [FB3]`: versión 0.3; línea ~39 `#EtapaAnt := #Etapa;` justo debajo de `#tVig(...)` | versión 0.3 y `EtapaAnt` junto a `tVig` (si está al final del bloque es la versión anterior) | |
-| T1.8 | **Identificar el HMI que realmente está en el panel** (la corrección v0.3 solo cambió el PLC; la pantalla nueva de Ajustes se hizo antes y está en la copia local, no necesariamente en el panel) | Panel en Proceso → Ajustes | **Pantalla nueva:** cinco filas de tiempo, **cuatro botones por fila** (−1 s, −0,5 s, +0,5 s, +1 s), botón **Restaurar** y botón PRUEBAS, sin solapes. **Pantalla vieja:** otro número de filas o de botones, o sin Restaurar | pantalla nueva → no hay que cargar el HMI. Pantalla vieja → **carga HMI pendiente**: avisar al docente y descargar solo `HMI_1` (Ctrl+L, panel en Transfer, 192.168.125.67) con respaldo previo; no probar Ajustes antes | |
+| T1.8 | **Identificar el HMI que realmente está en el panel** (la corrección v0.3 solo cambió el PLC; la pantalla nueva de Ajustes se hizo antes y está en la copia local, no necesariamente en el panel) | Panel en Proceso → Ajustes | **Pantalla nueva:** cinco filas de tiempo, **cuatro botones por fila** (−500, −250, +250, +500 ms), botón **Restaurar** y botón PRUEBAS, sin solapes. **Pantalla vieja:** otro número de filas o de botones, o sin Restaurar | pantalla nueva → no hay que cargar el HMI. Pantalla vieja → **carga HMI pendiente**: avisar al docente y descargar solo `HMI_1` (Ctrl+L, panel en Transfer, 192.168.125.67) con respaldo previo; no probar Ajustes antes | |
 | T1.9 | Registrar los **nueve** tiempos actuales **antes** de Restaurar (cinco de Ajustes y cuatro de Recetas) | Ajustes y Recetas | tablas 3.1 y 4.1, columna «Antes» | nueve números en papel | |
 | T1.6 | Si se acaba de descargar el PLC | — | DB `HMI` reinicializado | los valores pueden volver a los iniciales o a 0: comparar con T1.4 y anotar | |
 
@@ -140,12 +140,12 @@ Condición: panel en Ajustes, mesa parada. Mirar el campo y `HMI.T_xxx_ms`.
 
 | # | Qué pulsar | Esperado en panel | Esperado en PLC | Observado (filas 1–5) |
 |---|---|---|---|---|
-| T3.1 | +0,5 s una vez | sube 500 ms, solo ese campo | `HMI.T_xxx_ms` +0,5 s | |
-| T3.2 | +1 s una vez | sube 1000 | +1 s | |
-| T3.3 | −0,5 s una vez | baja 500 | −0,5 s | |
-| T3.4 | −1 s una vez | baja 1000 | −1 s | |
-| T3.5 | +1 s repetido hasta el tope | para en 30000 (filas 1–3) o 120000 (filas 4–5) | igual | |
-| T3.6 | −1 s repetido hasta el mínimo | para en 200 (filas 1–3) o 1000 (filas 4–5) | igual | |
+| T3.1 | +250 una vez | sube 250 ms, solo ese campo | `HMI.T_xxx_ms` +250 | |
+| T3.2 | +500 una vez | sube 500 | +500 | |
+| T3.3 | −250 una vez | baja 250 | −250 | |
+| T3.4 | −500 una vez | baja 500 | −500 | |
+| T3.5 | +500 repetido hasta el tope | para en 30000 (filas 1–3) o 120000 (filas 4–5) | igual | |
+| T3.6 | −500 repetido hasta el mínimo | para en 200 (filas 1–3) o 1000 (filas 4–5) | igual | |
 | T3.7 | Pulsar en el límite | no se rompe, no queda en 0 ni en valor raro | sin cambio | |
 | T3.8 | Mirar las otras 4 filas tras cada pulsación | no cambian | sin cambio | |
 | T3.12 | Número completo, sin "+" ni ceros de relleno | sí | — | |
@@ -154,13 +154,13 @@ Condición: panel en Ajustes, mesa parada. Mirar el campo y `HMI.T_xxx_ms`.
 
 | # | Qué hacer | Esperado | Observado |
 |---|---|---|---|
-| T3.9 | Poner +1 s en las 5 filas y pulsar Restaurar | 2000 / 1000 / 4600 / 25000 / 15000 | |
+| T3.9 | Poner +500 en las 5 filas y pulsar Restaurar | 2000 / 1000 / 4600 / 25000 / 15000 | |
 | T3.10 | Mirar Recetas | CW/CZ/CX/RET sin cambios | |
 | T3.11 | Botón PRUEBAS accesible y sin solaparse con Restaurar | sí | |
 
 ### 3.4 Cadena completa (al menos 2 filas, ideal las 5)
 
-Con +1 s en la fila anotar cada eslabón (4600 ms = `T#4s_600ms`):
+Con +500 en la fila anotar cada eslabón (4600 ms = `T#4s_600ms`):
 
 | Fila | Panel | `HMI.T_xxx_ms` | `DB_Ajustes.T_xxx` | `PT` del TON | ¿Coinciden? |
 |---|---|---|---|---|---|
@@ -420,5 +420,13 @@ Trae todo completo: cada fila es una tarea concreta para TIA.
 
 ---
 
-> **Actualización 14-dic-2026 (Ajustes):** los pasos de Ajustes son ahora ±0,5 s y ±1 s (Recetas sigue en ±100 ms). Los cinco campos y botones usan tags HMI nuevos (T_LecturaN_ms, T_CZN_ms, T_FinN_ms, T_VigilanciaN_ms, T_RobotN_ms) porque los originales dejaban el panel en 0 sin leer ni escribir. Ver guía 07. Las casillas de resultados siguen vacías: se llenan en la mesa.
+> **Actualización 14-dic-2026 (Ajustes):** los pasos de Ajustes son ahora ±250 ms y ±500 ms (antes ±0,5 s y ±1 s, demasiado grandes; 14-dic, copia local, compilado 0 errores/1 advertencia, **pendiente de cargar a `HMI_1` en el panel**) (Recetas sigue en ±100 ms). Los cinco campos y botones usan tags HMI nuevos (T_LecturaN_ms, T_CZN_ms, T_FinN_ms, T_VigilanciaN_ms, T_RobotN_ms) porque los originales dejaban el panel en 0 sin leer ni escribir. Ver guía 07. Las casillas de resultados siguen vacías: se llenan en la mesa.
+
+
+
+
+> **Actualización 14-dic-2026 (tarde, pasos por fila):** en Ajustes, las filas **P6 a lectura, P3 a cilindro CZ y P1 a punto de retiro** tienen solo dos botones, **−100 y +100 ms**; el valor también se escribe tocando el campo (E/S, formato 99999). Las filas **Límite sensor/zona** y **Espera máx. robot** conservan −500/−250/+250/+500 ms. Cambio en la copia local, HMI compilado (0 errores, 1 advertencia), **pendiente de cargar a HMI_1**. Donde esta guía dice «cuatro botones por fila», leer: filas 1–3 con dos botones, filas 4–5 con cuatro. T3.1–T3.4 se aplican según la fila (±100 en 1–3; ±250/±500 en 4–5).
+
+
+> **Actualización 14-dic-2026 (campos de edición):** en las filas **P6, P3 y P1** el campo original quedó solo de **salida** (muestra el valor) y se añadió **un campo de solo entrada** a su derecha, junto a los botones −100/+100, para teclear el valor (mismo tag, formato 99999). Las filas Límite sensor/zona y Espera máx. robot no cambian. HMI compilado (0 errores, 1 advertencia), **pendiente de cargar a HMI_1**. Comprobar en el panel: al tocar el campo de entrada aparece el teclado numérico y el campo de salida muestra el mismo valor.
 
