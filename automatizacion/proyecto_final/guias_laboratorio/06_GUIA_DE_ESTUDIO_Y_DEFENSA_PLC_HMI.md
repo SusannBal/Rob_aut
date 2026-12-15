@@ -748,3 +748,6 @@ Terminado el documento, empieza el simulacro: una pregunta básica a la vez, tú
 
 
 > **Actualización 15-dic-2026 (pregunta posible en la defensa):** *«¿Qué es `FC_Habilitar_Salida` y por qué existe?»* Las seis salidas físicas repetían la misma condición (`orden AND EmergenciaOK`). Se creó un FC sin memoria con entradas `Orden` y `EmergenciaOK` y salida `Salida`, y `FC_Salidas` lo llama seis veces con distintos parámetros (la rúbrica A1 pide reutilizar un bloque parametrizado). La lógica es la misma: con la emergencia sana la salida sigue a la orden, con emergencia queda en FALSE. *«¿Y `FB_Secuencia` [FB1]?»* Es la plantilla de `DB_Secuencia` [DB14]; nadie lo llama; la secuencia real es `FB_Secuencia_SCL` [FB3]. Está por consultar con el docente.
+
+
+> **Actualización 15-dic-2026 (tarde, versión corregida):** *«¿Por qué quitaron `FB_Secuencia`?»* Era la primera versión en Ladder, ningún bloque la llamaba y la reemplazó `FB_Secuencia_SCL`. *«¿Por qué `DB_Secuencia` es un DB global?»* Solo publica etapa, resultado y contadores para el panel y las alarmas; la memoria real de la secuencia está en `FB_Principal_SCL_DB`, dentro de `Sec`. *«¿Cambió el funcionamiento?»* La lógica no cambió, pero **esa versión aún no se probó en la mesa**; decir la verdad si preguntan. Solo vale como respuesta si el grupo decide usarla (ver `documentacion/15_...`).
