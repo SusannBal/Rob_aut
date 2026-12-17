@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="44" viewBox="0 0 132 44" role="img">
+<title>Robótica</title>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x=".5" y=".5" width="131" height="43" rx="10" fill="#10273c" stroke="#28465b"/>
+ <g transform="translate(15 11) scale(.92)" color="#60f6d8" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8 4l10 3v4L8 8M4 9l3 8h6L8 8M4 21h13l-2-4H6zM18 11v3m-3 3v-3h6v3"/></g>
+ <text x="46" y="27.6" fill="#f2f9ff" font-size="16" font-weight="bold">Robótica</text>
+</svg>

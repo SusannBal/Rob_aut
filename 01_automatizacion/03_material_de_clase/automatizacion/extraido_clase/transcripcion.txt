@@ -1,0 +1,161 @@
+[00:00] Chicos, buenas tardes a todos, me atienen un ratito, vamos a revisar la súbrica con lo que se ve
+[00:06] evaluar el proyecto final, ya, ya está en el EMS igual, para que la puedan revisar, es un documento
+[00:13] explicativo de cómo se va a defender el día del proyecto, se va a defender de la siguiente manera,
+[00:22] el proyecto se va a calificar sobre 100, aunque todos sabemos que vale 85 puntos de la evaluación final,
+[00:28] los otros 15 son de laboratorio, de esos 140, yo los voy a calificar antes de la defensa con todos
+[00:36] los entregables, y ya está en el EMS la fecha modificada, que es para el 15 a las 23, 59 de la
+[00:43] noche, tienen que estar los entregables, que ahorita van a ver que es, entonces 40 puntos salen de
+[00:48] ahí, 60 puntos se van a calificar aquí el día de la defensa, con el grupo presente, con las
+[00:56] personas del grupo que estén aquí, y este documento explica cómo le sale la calificación,
+[01:01] los número uno son los 40 puntos de la revisión previa, que yo voy a revisar antes de la evaluación,
+[01:07] que son el programa del PLC, el programa del HMI, la comunicación del PLC con el robot y el
+[01:16] informe, cada uno de estos vale una diferente puntada, entonces estos 40 puntos son antes de la
+[01:24] defensa, los siguientes 60 puntos que son estos de acá, son el día de la defensa, 20 puntos de
+[01:31] esos 60 salen del funcionamiento, del proyecto como tal de la mesa, que son 5 casos de pruebas,
+[01:39] que va a ser el concaja blanca, caja negra, caja no segura, y para la de emergencia son 4,
+[01:47] no son 5, con los 4 casos de pruebas, y otros 40 puntos son de preguntas individuales,
+[01:55] dos preguntas individuales y una tarea en vivo para cada uno de los integrantes del grupo,
+[01:59] vamos a ser mediante azar, mediante unos dados, al inicio vamos a sortear, yo tengo un grupo de
+[02:06] áreas, y una pregunta del 1 al 6, entonces cada estudiante va a tener una pregunta diferente,
+[02:12] una tarea en vivo, que es una acción que tiene que hacer ese momento con el programa del PLC,
+[02:16] y después otra pregunta, de ahí salen 40 puntos, en la parte de la revisión previa que es la
+[02:25] parte grupal, hay indicadores que si se cumple en 5 de 5 son el 100% del puntaje en
+[02:32] de cada uno de estos, y eso está explicado acá, por ejemplo en el programa del PLC que vale los 16
+[02:38] puntos, se califica la estructura y modularidad, y aquí explica que tiene que cumplir si cumple los
+[02:43] 5, valen los 4 puntos que corresponden en este punta, variables y no menclatura, lógica de la
+[02:51] secuencia, seguridad y enclavementos, cada uno vale 4 puntos, y aquí te dan los requisitos de
+[02:58] cada uno, si cumple los 5, valen los 4 puntos y si no va bajando, en el HMI, que son 10 puntos,
+[03:08] estos son los calificables, sin óptico de pantallas, variables y mandos, estado y colores,
+[03:13] animaciones, información y proceso de alarmas, comunicación, PLC-robot son 4 puntos en la
+[03:21] seterna de PLC-robot, y el HAN-Shade y supervisión de comunicación, y cómo van a hacer esa comunicación.
+[03:29] 10 puntos son el informe, que es formato y redacción, componentes, entradas y salidas
+[03:35] verificadas, que es parte de lo que ya han hecho en el laboratorio, toda la documentación técnica,
+[03:40] que tiene que tener descripción escrita de la secuencia implementada, o sea la lógica programación,
+[03:45] el programa exportado, comentado desde TIA-PORT, el diagrama de red con IPS y la configuración de la
+[03:51] conexión PLC con el robot o la PCU-Bunto, con la que van a 4 red, y las capturas explicadas de la
+[03:57] pantalla HME y KAN-Programa, además de un video de demostración, por tanto, pruebas y conclusiones,
+[04:05] protocolo con los 5-4-5-4 casos de prueba, resultado del esperado y observado en conforme a cada caso,
+[04:12] problemas encontrados con la causa en sus pruebas, perdón, pasé.
+[04:18] Problemas encontrados con su causa, solución a cada problema y las conclusiones técnicas propias,
+[04:29] eso es parte del informe. En lo que corresponde ya a los 20 puntos que son de la revista del funcionamiento
+[04:38] de su proyecto como tal, se dividen en estas 5 categorías, el arranque con la caja negra,
+[04:44] la caja blanca, cuando es una lectura no segura, el modo síclico y la parada de emergencia,
+[04:49] los 5 casos. Cada uno de estos casos tiene 4 preguntas, cuando la pregunta es bien, o sea,
+[05:00] el sistema funciona como la pregunta lo explica, es un punto, si es que hay alguna ayuda de
+[05:05] intermedio, 0-5 y si no hace lo que se espera hacer, te pide cada categoría. Si es que hay algo
+[05:16] que no funciona mientras estemos haciendo las pruebas, si un paso falla, si yo pongo la caja en la
+[05:23] caja en la posición siguiente para seguir evaluando, si es que hay que hacer alguna corrección del
+[05:27] programa en vivo, les voy a dar 5 minutos para corregir el programa, si es que habría que hacer algo
+[05:33] mientras yo estoy acá, para hacer la secuencia de funcionamiento son 20 minutos, entonces esos 5
+[05:41] minutos de modificación en programa en caso que lo necesiten para la prueba de funcionamiento
+[05:45] entra dentro de esos 20, si no funciona ningún caso, no es que se van a plazar en la defensa,
+[05:51] directamente vamos a empezar a las preguntas individuales, pero estos 20 puntos ya estarían
+[05:56] 0 en la manera grupal, si es que falla algo en el laboratorio que no depende de ustedes como la
+[06:02] red o el aire comprimido, si es que yo lo puedo comprobar, eso lo vamos a reprogramar en otra fecho,
+[06:09] lo vamos a hacer ese mismo día después, si es que yo veo que el programa que está cargando,
+[06:15] que están corriendo es diferente, al que me han entregado una noche antes, igual no lo voy a
+[06:20] calificar, porque yo voy a calificar sobre lo que está en el lMS, respecto a las preguntas
+[06:28] individuales y al trabajo en vivo, hay 5 áreas igual, una que es programación, funcionamiento
+[06:36] del sistema y seguridad, HMA, comunicación, integración y diagnóstico de fallas, vamos a usar
+[06:43] un dado de 6 caras, cada uno va a el IHPA, a las arbamos, le va a tocar un número diferente al
+[06:48] de sus compañeros y eso va a definir que les toque una de estas áreas, en el caso de 4 integrantes
+[06:56] por ejemplo, va a tener 2 a 3 minutos para la pregunta del área que le toque, son 6 preguntas
+[07:03] posibles de cada área, eso lo vamos a hacer al azar, una tarea en vivo, 4 minutos y una pregunta
+[07:09] cruzada, o sea de otra área que no haya sido la área que ya le ha tocado, otro 1 o 3 minutos,
+[07:14] son preguntas bien simples, ni tareas casi nada larga, y el domino técnico es algo que yo
+[07:20] califico aparte, definiéndolo en base a cómo responden, es los 3 evaluaciones individuales,
+[07:29] 2 preguntas y la tarea en vivo, cada pregunta vale 14 puntos, la pregunta de su área y la tarea
+[07:38] en vivo vale en 14 puntos de los 40, la pregunta cruzada vale 8 puntos y el domino técnico que
+[07:44] yo califico son 4 puntos, si es excelente, son 14, si es bueno, 10.5, regular 7, deficiente ser,
+[07:53] cómo se calcula la nota final, la parte del grupo que es revisión previa y el funcionamiento de la
+[08:00] mesa es sobre 60, esto es como que para todos los estudiantes es la misma nota, porque se hace
+[08:08] califico en manera grupal y lo que es individual son los 40 puntos, con un factor que 0,5 más 0,5 por los
+[08:15] puntos individuales dividido 20, con un factor máximo de 1, esto que quiere decir que la nota final
+[08:23] sale, los puntos del grupo que han tenido, digamos que se han sacado 40, por el factor más los puntos
+[08:31] individuales sobre 100, con la característica esto lo he hecho porque si es que hay una persona que
+[08:38] grupalmente, o sea la evaluación individual es para yo comprobar que todos los estudiantes saben
+[08:46] del proyecto que han hecho, si es que no supieran nada y si sale cancero en la evaluación individual,
+[08:52] aún así si es que han hecho bien lo grupal tendrían 60 puntos, pero no es correcto que
+[08:57] aprueben de ese medio es por eso que hay este factor, si es que en su evaluación individual
+[09:03] sacan menos de 20 puntos o sea la mitad de las, responden menos de la mitad de las 3 preguntas que
+[09:10] les toca, se aplica el factor, que quiere decir que digamos aquí hay un ejemplo gráfico, si se han
+[09:17] sacado 40 sobre 40 en las preguntas, el factor es 1, entonces y el grupo se había sacado 50
+[09:25] sobre 60, entonces la nota final son los 50 puntos del grupo más los 40 de sus preguntas, pero si
+[09:32] se sacan menos de 20 aquí ya aplica el factor que se calcula de la siguiente manera 0,5 más 0,5 por los puntos
+[09:39] individuales dividido 20, si es que se sacaran menos de 20, por ejemplo en este caso 15, 15
+[09:47] dividido 20 por 0,5 más 0,5 les da un factor de 0,88 y ese factor se le multiplica los puntos
+[09:55] del grupo y después se le suma su nota individual de preguntas, esto es para asegurar de que si es
+[10:03] que no defiende en nada de manera individual la nota tampoco les va a salir para probar con
+[10:07] la nota de todo el grupal, siempre que os respondan más de la mitad de su evaluación individual las
+[10:13] notas del grupo se va a sumar al 100 por ciento de la calificación y este ejemplo es clarito y
+[10:20] explica siempre que tengan 20 puntos o más de las preguntas, los puntos del grupo se le sumen su
+[10:27] totalidad, si tienen menos de 20 se va variando el peso de esos puntos que les aplican ustedes,
+[10:36] si es que hay algún estudiante que no se justifica antes de la evaluación del grupo, la nota del
+[10:43] grupal se le va a sumar porque eso es grupal, pero lo individual es cuando se tuviera 0 y cuando
+[10:47] tener 0 el factor se va a reducir y va a recibir, que es justamente este caso,
+[10:54] el día de la defensa va a tener esta en el menú tica, vamos a verificar la lista integrantes,
+[11:00] vamos a hacer un sorteo de los turnos para saber qué área le va a tocar, 20 minutos para el
+[11:08] funcionamiento de la mesa, que es la primera calificación, sorteamos las áreas para las preguntas,
+[11:13] sorteamos las preguntas y empezamos cada por cada estudiante de manera de orden alfabético con las
+[11:19] dos preguntas y la tarea en vivo, yo voy a calificar ahí en vivo y después pasamos al segundo estudiante y así a todas las
+[11:25] personas del grupo, ya, reglas generales nadie puede ayudar a uno de los compañeros de grupo cuando
+[11:31] estén en su defensa individual, cuando estemos en la grupal que es el funcionamiento de la mesa y no hay
+[11:36] problema, las defensas individuales no, todas las pruebas con el robot, lo vamos a hacer conmigo en los 20
+[11:43] minutos, consejo aquí, traigan el proyecto y te aporta la abierto y listo con la pese lista para la
+[11:49] conexión, va a haber un tiempo de 8 minutos desde que sale el grupo para que se conecte ni carguen lo
+[11:54] que tengan que cargar y cosa no que tengan que coger en un punto, así que estén seguro en eso, las
+[12:00] preguntas se pueden repetir entre los diferentes grupos pero siempre se van a responder mostrando el
+[12:05] proyecto que han defendido ustedes, alguien tiene alguna consulta de cómo se va a valorar el proyecto final,
+[12:13] duda está clarísimo, 40 puntos va a ser lo grupal y se sienta va a ser la defensa individual ese
+[12:20] día aquí, ya, ahora pasando a bueno, lo del proyecto, lo hemos explicado el otro día, no hay mucho
+[12:30] donde da le vueltas, hoy día es 4 de diciembre, el proyecto que hay que ser mandado el 15 a media noche,
+[12:40] 23 a 59 en realidad, entonces tienen que estar seguros de que todavía tienen 12 días, 11 días,
+[12:52] después para poder todos estar en consenso, vamos a definir las direcciones y pese el día de hoy,
+[12:58] así va a ser más fácil igual el día que tengan que cargar para que no estén batallando en eso y algo
+[13:03] importante igual la versión del firmware a correr, súper importante para que tampoco tengan problemas ese
+[13:09] día al momento de cargar, vamos a usar el PSC que estamos usando es el CIMEN CPU 12-12 a cdc
+[13:16] relay, vamos a usar este modelo en específico igual estoy grabando la clase, la voy a subir con esta
+[13:22] versión de firmware en específico, para todos, versión 4.6 este modelo específico, ya,
+[13:28] primer tema, ahora definamos el PSC, ustedes son los que están acá, les voy a dar la oportunidad de que
+[13:34] ustedes eligen que un PSC vamos a trabajar, si es que ya han avanzado algo, o que el PSC tiene el brazo
+[13:39] a alguien me puede dar ese dato, pero ya ya está con esa 0 o 1, 0 o 1, 122,
+[13:59] así, así está, entonces este va a ser el robot, cual quieren que sea el PSC,
+[14:10] alguna en específico yo lo definí, ya 30, HMI, punto, entonces estaríamos definiendo así
+[14:30] tengan en cuenta esto, está grabado para que sus compus que corren un punto, no estén
+[14:35] sobre escribiendo esto, no estén sobre escribiendo esto a las compus que tienen un punto,
+[14:40] súper importante, y cualquier otro elemento que va a estar conectado en la red tampoco,
+[14:45] igual que ustedes que están acá quieren que trae el shooter para que habilite la red Wi-Fi en
+[14:51] todo el sistema o prefieren hacerlo todo con cable, perdón, ya, entonces todo va a ser con cable,
+[15:02] otro tema, el tema del HMI, el HMI vamos a usar, para empezar si o si tienen que haber
+[15:12] parchado, los que tienen Tia Porta al 20, o 21, si o si tienen que haber parchado su Tia Porta para
+[15:18] que pueda cargar en el HMI que está ahí, al grupo de mandado el enlace de cimes donde te enseñan
+[15:24] a parchar y tiene un instructivo y todo, si no es ese día o la persona en la cómple donde vamos a
+[15:29] correr todos, tienen que estar seguros de que esté parchado, si no es ese día vamos a tener problemas,
+[15:33] estoy aclarando hoy, ¿no? Consejo tengan dos compus por lo menos con el mismo proyecto corriendo,
+[15:41] tanto en Ubuntu como en Tia Porta, bueno Tia Porta no tanto porque bueno Ubuntu va a ser
+[15:46] lo que va a ser importante, pero Tia Porta tiene que ser en otra de las compus por si es que vamos
+[15:51] a tener que ver el programa en línea, entonces una compu va a tener que tener el Ubuntu que
+[15:56] corre el brazo con la comunicación y una segunda compu tiene que tener el proyecto de Tia Porta al
+[16:02] abierto conectado para que veamos en vivo y después hagamos las tareas en vivo también, ya.
+[16:13] Respecto al HMI, ahorita está cargado con
+[16:27] si no estoy mal, es el KTP400 Basic, este de acá, uno, dos, tres, dos, debe 0,0, vamos a usar la
+[16:41] versión 17.00, no me acuerdo si es la 0,0, la 0,1 ahorita lo confirma, esto es importante porque si
+[16:50] uno carga de manera diferente cuando el otro grupo le toque, no se carga tan rápido porque tiene que
+[16:55] cambiar la imagen del HMI o el firmware del PLEC, ya.
+[17:12] Mientras esto carga, alguien ya tiene una avance sinceramente, fuera del robot digamos que se
+[17:19] que no va a usar con Bernardo.
+[17:29] Eso lo dejo libre, podemos usar el serve, lo pueden usar el te guion bajo Cent, que es un bloque de envío
+[17:35] en Ethernet, eso ya te lo pones la dirección y perfi, a la que vas a enviar y envías ya una
+[17:42] wort o una, ahí te da la para configurar el te y el puerto, obviamente tiene que asegurarse que
+[17:47] en un punto ese puerto esté abierto para poder recibir.
+[18:00] Aquí quiero esperar en un ratito.
+[18:17] Perdón aquí importante, este va a ser el HMI que hay que usar, la versión 17, no la 14,
+[18:36] la 17, porque el enlace que les he pasado es para poder parchar, te aporta al 20 pero con la
+[18:43] versión 17, ya, por tanto, alguien tiene alguna pregunta más, duda, es cierto trabajo, no sé cómo están
+[18:56] con sus proyectos de las otras materias o si han defendido cómo está su tema, pero han visto
+[19:04] las rúricas bastante amplias, una gran cantidad de la nota va a ser la defensa aquí el día, ese día.
+[19:13] No son cosas grandes por eso el tiempo son tres minutos, son cosas como mostrame en qué parte del
+[19:21] pelea del programa se está controlando el encendido de los motores o cosas como mostrame,
+[19:27] cómo puedes ver cuáles son las direcciones y pies de los equipos que están conectados acá,
+[19:31] son cosas así, no es muy complicado, mostrame en qué parte del programa el PLC está, no sé,
+[19:37] la parada de emergencia está...

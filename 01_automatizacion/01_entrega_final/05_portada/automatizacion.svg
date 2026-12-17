@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="184" height="44" viewBox="0 0 184 44" role="img">
+<title>Automatización</title>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x=".5" y=".5" width="183" height="43" rx="10" fill="#10273c" stroke="#28465b"/>
+ <g transform="translate(15 11) scale(.92)" color="#60f6d8" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20v13H2zM7 7v11m5-11v11m5-11v11M5 3v3m14-3v3M5 19v2m14-2v2"/></g>
+ <text x="46" y="27.6" fill="#f2f9ff" font-size="16" font-weight="bold">Automatización</text>
+</svg>

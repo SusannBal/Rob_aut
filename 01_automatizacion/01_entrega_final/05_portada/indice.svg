@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="111" height="44" viewBox="0 0 111 44" role="img">
+<title>Índice</title>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x=".5" y=".5" width="110" height="43" rx="10" fill="#10273c" stroke="#28465b"/>
+ <g transform="translate(15 11) scale(.92)" color="#60f6d8" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m-1 7h1m-1 7h1M9 5h12M9 12h12M9 19h12"/></g>
+ <text x="46" y="27.6" fill="#f2f9ff" font-size="16" font-weight="bold">Índice</text>
+</svg>

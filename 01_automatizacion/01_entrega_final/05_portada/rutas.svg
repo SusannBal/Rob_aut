@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="300" viewBox="0 0 1120 300" role="img">
+<title>Después de la lectura en P6, la caja blanca se retira a mano, el ABB retira la negra y la dudosa vuelve a la cámara.</title>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#091728"/><stop offset="1" stop-color="#123345"/></linearGradient></defs>
+<style>@keyframes arrows{to{stroke-dashoffset:-36}} .move{animation:arrows 2s linear infinite}@media(prefers-reduced-motion:reduce){.move{animation:none}}</style>
+<rect width="1120" height="300" rx="22" fill="url(#bg)"/>
+<g transform="translate(114 101)" stroke="#62f7d9" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-48 -19v-24h25m46 0h25v24m0 38v24H23m-46 0h-25V19"/><path d="M0 -29l29 15v30L0 31l-29-15v-30zM0 31V1m-29-15L0 1l29-15" stroke="#d5f5ff" stroke-width="3"/>
+<path d="M-57 -2h114" stroke-width="3" stroke="#ff9151"/></g>
+<text x="114" y="200" text-anchor="middle" font-size="31" font-weight="bold" fill="#fff">Lectura</text>
+<text x="114" y="235" text-anchor="middle" class="mono" font-size="21" fill="#a4c6da">SENSOR P6</text>
+<g stroke="#507184" stroke-width="2.5" fill="none"><path d="M205 150h45V65q0-8 10-8h54m-64 93h64m-64 0v85q0 8 10 8h54"/></g><circle cx="250" cy="150" r="6" fill="#65f8d7"/><g transform="translate(0 57)">
+ <rect x="303" y="-36" width="783" height="72" fill="#0a1c2f" stroke="#345165" rx="14"/>
+ <g transform="translate(349 0)"><rect x="-15" y="-15" width="30" height="30" rx="5" fill="#f1f7ff"/></g>
+ <text x="391" y="11" font-size="33" font-weight="bold" fill="#f1f7ff">Blanca</text>
+ <path d="M558 0h125" stroke="#f1f7ff" opacity=".88" stroke-width="3" class="move" stroke-dasharray="9 9"/>
+ <path d="M681-7l10 7-10 7" stroke="#f1f7ff" stroke-width="3" fill="none"/>
+ <text x="733" y="11" font-size="33" fill="#f1f7ff">Retiro manual</text></g><g transform="translate(0 150)">
+ <rect x="303" y="-36" width="783" height="72" fill="#0a1c2f" stroke="#345165" rx="14"/>
+ <g transform="translate(349 0)"><rect x="-15" y="-15" width="30" height="30" rx="5" stroke="#ff985b" stroke-width="3" fill="#03070c"/></g>
+ <text x="391" y="11" font-size="33" font-weight="bold" fill="#f1f7ff">Negra</text>
+ <path d="M558 0h125" stroke="#ff985b" opacity=".88" stroke-width="3" class="move" stroke-dasharray="9 9"/>
+ <path d="M681-7l10 7-10 7" stroke="#ff985b" stroke-width="3" fill="none"/>
+ <text x="733" y="11" font-size="33" fill="#ff985b">Retiro con el ABB</text></g><g transform="translate(0 243)">
+ <rect x="303" y="-36" width="783" height="72" fill="#0a1c2f" stroke="#345165" rx="14"/>
+ <g transform="translate(349 0)"><path d="M15-4A16 16 0 1 0 14 9M17-16l-1 13-13-1" fill="none" stroke="#60f6d8" stroke-width="3.5" stroke-linecap="round"/></g>
+ <text x="391" y="11" font-size="33" font-weight="bold" fill="#f1f7ff">Dudosa</text>
+ <path d="M558 0h125" stroke="#60f6d8" opacity=".88" stroke-width="3" class="move" stroke-dasharray="9 9"/>
+ <path d="M681-7l10 7-10 7" stroke="#60f6d8" stroke-width="3" fill="none"/>
+ <text x="733" y="11" font-size="33" fill="#60f6d8">Nueva lectura</text></g>
+</svg>

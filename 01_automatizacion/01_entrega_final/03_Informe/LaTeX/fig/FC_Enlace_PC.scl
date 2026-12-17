@@ -1,0 +1,24 @@
+FUNCTION "FC_Enlace_PC" : Void
+TITLE = Intercambio de señales PLC-robot por TCP
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+//Adapta las señales de DB_Robot al enlace TCP. Llama a la instancia DB_Comm_PC con la solicitud de lectura, el modo cíclico, el acuse del resultado y la emergencia. Copia los estados recibidos de la PC: disponibilidad, clasificación, retiro completo y brazo fuera de zona.
+//
+//
+
+BEGIN
+  
+  
+  "DB_Comm_PC"(HW_ID := "Local~PROFINET_interface_1",
+                   CajaEnLectura := "DB_Robot".PLC_CajaEnLectura,
+                   ModoCiclico := "DB_Robot".PLC_ModoCiclico,
+                   ResultadoRecibido := "DB_Robot".PLC_ResultadoRecibido,
+                   Emergencia := "DB_Robot".PLC_Emergencia);
+      "DB_Robot".RB_Listo := "DB_Comm_PC".RB_Listo;
+      "DB_Robot".RB_ResNegro := "DB_Comm_PC".RB_ResNegro;
+      "DB_Robot".RB_ResBlanco := "DB_Comm_PC".RB_ResBlanco;
+      "DB_Robot".RB_ResNoSeguro := "DB_Comm_PC".RB_ResNoSeguro;
+      "DB_Robot".RB_RetiroCompleto := "DB_Comm_PC".RB_RetiroCompleto;
+      "DB_Robot".RB_FueraDeZona := "DB_Comm_PC".RB_FueraDeZona;
+END_FUNCTION
+

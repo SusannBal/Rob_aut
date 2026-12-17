@@ -1,0 +1,21 @@
+[16:30] Si no estoy mal, es CL-KTP400 Basic. Este de acá, uno, dos, tres, dos, debe 0, 0. Vamos
+[16:41] a usar la versión 17.00. No me acuerdo si es la 0, 0, 0, 1, ahorita lo confirmo. Esto es
+[16:49] importante porque si uno carga de manera diferente cuando al otro grupo le toque, no se
+[16:54] carga tan rápido porque tiene que cambiar la imagen del HMI o el firmware del PLC. Mientras
+[17:12] esto carga, alguien ya tiene una avance, sinceramente, fuera de robot digamos que sé que
+[17:19] ya no van a usar con Bernardo.
+[17:29] Eso lo dejo libre. Pono usar el server o lo pueden usar el TeG, un bajo SEND que es un
+[17:35] bloque de envío en Ethernet. Eso ya te lo pones la dirección y perfil a las que vas
+[17:40] a enviar y envías ya una board o una... ahí te da la para configurar el TeG y el puerto.
+[17:46] Normalmente tiene que asegurarse que en Ubuntu ese puerto esté abierto para poder recibir.
+[18:16] Perdón aquí importante, este va a ser el HMI que hay que usar. La versión 17 no la
+[18:36] 14, la 17 porque el enlace que les he pasado es para poder parchar, te aporta el 20 pero
+[18:42] con la versión 17.
+[18:47] Alguien tiene alguna pregunta más, duda, es cierto trabajo, no se cómo están con sus proyectos
+[18:57] de las otras materias o si han defendido cómo está su tema, pero han visto las rúricas
+[19:05] bastante amplias, una gran cantidad de la nota va a ser la defensa aquí el día, ese día.
+[19:11] No son cosas grandes por eso el tiempo, son tres minutos, son cosas como mostrame en qué
+[19:21] parte del programa se está controlando el encendido de los motores o cosas como mostrame,
+[19:27] cómo puedes ver cuáles son las direcciones y pés de los equipos que están conectados acá.
+[19:31] Son cosas así, no es muy complicado, mostrame en qué parte del programa el PLC está, no sé,
+[19:37] la parada de emergencia está...

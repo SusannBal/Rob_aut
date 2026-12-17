@@ -1,0 +1,10 @@
+<?xml version="1.0" standalone="no"?>
+<?xml-stylesheet type='text/xsl' href='MassDataHandlerLogFile.xsl'?>
+<LogFile titleName="HMI_tags Log.xml" projectName="C:\Users\Susann\Documents\Codex\2026-12-05\quiero-q-controles-mi-compu-y\work\HMI_tags.xlsx" typeText="Type" messageText="Message" timeText="Time">
+  <LogEntry type="Warning" dateTime="2:51:30 PM">
+    <Message>The value &lt;Internal tag&gt; of HMI tag Tema was not found in worksheet Hmi Tags, row 38, column Connection. Tema is not completely imported.</Message>
+  </LogEntry>
+  <LogEntry type="Information" dateTime="2:51:30 PM">
+    <Message>Import finished: 37 tag(s) imported.</Message>
+  </LogEntry>
+</LogFile>

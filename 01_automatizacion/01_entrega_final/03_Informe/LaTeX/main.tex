@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Consolas}[Scale=0.9]
+\usepackage[margin=22mm,headheight=16pt]{geometry}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,longtable,booktabs,array,fancyhdr,titlesec,caption,pdflscape,float,parskip,listings,needspace,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{fig/}}
+\definecolor{navy}{HTML}{10283F}\definecolor{orange}{HTML}{D18A42}\definecolor{pale}{HTML}{F9EDE0}
+% ====== DATOS QUE PUEDEN COMPLETAR ======
+\newcommand{\grupo}{VEVA'S}
+\newcommand{\videoenlace}{} % pegar aquí el enlace: la sección del video aparece sola
+% ========================================
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{6pt}{}[\color{orange}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{6pt}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy} VEVA'S Ingeniería \& Automatización S.R.L.}
+\fancyhead[R]{\small\color{navy} VVS-INDAEN-2026-003 · Rev. 01}
+\fancyfoot[L]{\footnotesize INDAEN | Informe del proyecto final}\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}\setlength{\emergencystretch}{3em}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\AtBeginEnvironment{longtable}{\small\rowcolors{2}{pale}{white}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\cab}[1]{\toprule\rowcolor{orange}#1\\\midrule\endfirsthead\toprule\rowcolor{orange}#1\\\midrule\endhead\bottomrule\endlastfoot}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\preto\section{\needspace{9\baselineskip}}
+\newcommand{\h}[1]{\textbf{#1}}
+\newcommand{\ft}[1]{\includegraphics[width=24mm,height=27mm,keepaspectratio]{#1}}
+\newcommand{\plano}[3]{\begin{landscape}\thispagestyle{fancy}\begin{figure}[p]\centering\includegraphics[page=#1,height=136mm]{planos.pdf}\caption{#2}\parbox{235mm}{\small #3}\end{figure}\end{landscape}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{orange},commentstyle=\color{teal},morecomment=[l]{//}}
+\begin{document}
+\begin{titlepage}\centering
+\includegraphics[width=4.17in]{logo.jpg}\par\vspace{6mm}
+{\large Universidad Católica Boliviana ``San Pablo'' · Sede Tarija\par IMT-343 Automatización Industrial\par}\vspace{8mm}
+{\setlength{\baselineskip}{32pt}\Huge\bfseries\color{navy} CLASIFICACIÓN DE CAJAS POR COLOR CON RECIRCULACIÓN Y ROBOT ABB\par}\vspace{3mm}
+{\color{orange}\rule{\linewidth}{1.5pt}}\par\vspace{3mm}{\Large Informe del proyecto final\par}\vspace{8mm}
+\renewcommand{\arraystretch}{1.5}\rowcolors{1}{pale}{white}
+\begin{tabular}{L{45mm}L{105mm}}
+\h{Cliente} & INDUSTRIAS ANDINAS DE ENVASADO S.R.L. (INDAEN)\\
+\h{Contratista} & VEVA'S Ingeniería \& Automatización S.R.L.\\
+\h{Integrantes} & Alejandro Bejarano · Susann Baldiviezo · Florencia Frigerio · Benjamin Soruco\\
+\h{Grupo} & \grupo\\
+\h{Docente} & Ing. Adrian Sierra Martinez\\
+\h{Código y revisión} & VVS-INDAEN-2026-003 · Rev. 01\\
+\h{Fecha y lugar} & 15 de diciembre de 2026 · Tarija, Bolivia\\
+\end{tabular}\par\vfill
+{\small INDAEN y VEVA'S son denominaciones simuladas para el ejercicio académico.}
+\end{titlepage}
+\tableofcontents\listoftables\listoffigures\clearpage
+
+\section*{Resumen}\addcontentsline{toc}{section}{Resumen}
+El sistema transporta cajas metálicas por tres cintas, pide su color a un robot ABB y decide el destino. Por diseño, el robot retira las negras, las blancas terminan en el punto de retiro manual y las dudosas recirculan hasta tener una lectura válida. Un PLC S7-1200 ejecuta la secuencia, un panel KTP400 la supervisa y una PC Ubuntu enlaza el PLC con el robot por Ethernet TCP.
+
+En la mesa se comprobaron las rutas blanca, no segura y cíclica, la parada de emergencia y la vigilancia de sensores. La lógica del programa entregado, incluidos el retiro de la caja negra y la pérdida de comunicación, se verificó con 32 casos en un simulador propio.
+
+\subsection*{Correspondencia con la rúbrica}
+\begin{longtable}{L{44mm}L{86mm}L{26mm}}
+\caption{Dónde se responde cada criterio}\\\cab{\h{Criterio}&\h{Contenido}&\h{Ubicación}}
+Estructura del programa & OB1 solo con llamadas, bloques por función, DB propios & Sección 4, plano 12\\
+Variables y comentarios & Nombres de E/S, segmentos comentados & Secciones 2 y 4\\
+Secuencia & Etapas, tres salidas de la lectura, modo cíclico, tiempos & Sección 3, plano 09\\
+Seguridad & Seta NC, rearme, enclavamientos y vigilancias & Secciones 3 y 4, plano 10\\
+HMI & Pantallas, mandos, colores, animaciones y alarmas & Sección 6\\
+Comunicación & Red, trama, señales, handshake y pérdida de enlace & Sección 5, anexo B\\
+Componentes y E/S & Fotografías y prueba funcional de 14 señales & Secciones 1 y 2\\
+Pruebas y conclusiones & Seis casos exigidos, problemas, causas y soluciones & Secciones 7 y 8\\
+\end{longtable}
+\section{Componentes de la mesa y del tablero}
+Las fotografías se tomaron en el laboratorio. Solo se anotan las referencias legibles en las placas o en el inventario de la visita técnica.
+\begin{longtable}{M{32mm}M{42mm}M{54mm}>{\centering\arraybackslash}m{26mm}}
+\caption{Componentes identificados}\\\cab{\h{Componente}&\h{Referencia y cantidad}&\h{Función}&\h{Fotografía}}
+PLC & Siemens S7-1200, CPU 1212C AC/DC/Relé, 1 & Ejecuta la secuencia, los enclavamientos y el cliente TCP & \ft{image7}\\
+Panel HMI & Siemens KTP400 Basic, 1 & Mandos, sinóptico, ajustes y alarmas & \ft{image21}\\
+Switch & Allen-Bradley, 1 & Une los equipos de la subred & \ft{image20}\\
+Fuente & Mean Well MDR-60-24, 1 & Entrega 24 VDC y 2,5 A al control & \ft{image8}\\
+Interruptor de control & SICA Limit C20, 2 polos, 1 & Protege el circuito de control & \ft{image9}\\
+Interruptor tripolar & Eaton PLSM-C10/3, 1 & Protección general de potencia, según el enunciado & \ft{image12}\\
+Guardamotores & Eaton: dos PKZM0-1 y un PKZM0-6,3 & Protegen cada motor & \ft{image14}\\
+Contactores & WEG, 3 & Conmutan MA, MB y MC & \ft{image13}\\
+Relés de interfaz & 3 Phoenix Contact 2961312 y 3 módulos verdes & Separan el PLC de las bobinas & \ft{image10}\\
+Motorreductores & SITI, 3 & Mueven las tres cintas en un solo sentido & \ft{image1}\\
+Cintas & 3 & Forman el circuito de transporte & \ft{image2}\\
+Sensores inductivos & Según el apunte de campo, P1 a P4 & Detectan la caja metálica & \ft{image4}\\
+Sensor fotoeléctrico & OMRON E3FB-TP11, P5 & Detecta la caja en la cinta 2 & \ft{ant40}\\
+Sensor reflectivo & Con reflector, PNP, P6 & Detecta la llegada a la lectura & \ft{image3}\\
+Pulsador de marcha & NA, en I0.6 & Inicia el ciclo & \ft{image5}\\
+Seta de emergencia & NC con enclavamiento, en I0.7 & Detiene la mesa & \ft{image6}\\
+Compresor & Gladiator PRO, 1 & Produce el aire comprimido & \ft{image15}\\
+Unidad FRL & MICRO, 1 & Filtra, regula y lubrica el aire & \ft{ant39}\\
+Isla de válvulas & MICRO, 3 válvulas en uso & Gobierna CW, CZ y CX & \ft{image16}\\
+Cilindro CW & 1 & Pasa la caja de la cinta 2 a la 3 & \ft{image17}\\
+Cilindro CZ & En pórtico, 1 & Devuelve la caja de la cinta 3 a la 2 & \ft{image18}\\
+Cilindro CX & 1 & Devuelve la caja de la cinta 1 a la 2 & \ft{image19}\\
+Robot & ABB IRB 120 con controlador IRC5 y pinza, 1 & Retira las cajas negras & \ft{image22}\\
+PC de la celda & Ubuntu, 1 & Servidor TCP, cámaras y mando del robot & \ft{image23}\\
+\end{longtable}
+\plano{1}{Arquitectura general del sistema.}{La potencia trifásica alimenta los motores a través de guardamotores y contactores. El PLC actúa sobre ellos y sobre las válvulas con relés de interfaz. El switch une PLC, HMI y la celda del robot.}
+\plano{2}{Disposición de la mesa y recorridos.}{La caja avanza por la cinta 2 hasta la lectura. CW la pasa a la cinta 3. Desde allí, CZ la devuelve a la cinta 2 o continúa por la cinta 1 hasta el retiro.}
+\plano{13}{Diagrama unifilar.}{Desde la red salen tres circuitos de motor, cada uno con guardamotor y contactor, y uno de control. Este último alimenta el PLC y la fuente de 24 VDC.}
+\plano{3}{Diagrama de fuerza de los motores.}{Cada motor tiene guardamotor y contactor propios. Una sobrecarga en una cinta no desconecta las protecciones de las otras dos.}
+\plano{6}{Circuito neumático de los cilindros.}{Las válvulas son monoestables: al quitar tensión, el vástago vuelve. Por eso la emergencia deja los cilindros en retorno.}
+\plano{7}{Pinza neumática del robot.}{La pinza cierra con señal y abre sin ella. Una pérdida de señal suelta la caja, y la zona bajo el brazo debe estar libre.}
+
+\section{Entradas y salidas verificadas}
+Las direcciones se comprobaron en la mesa con el docente el 11 de diciembre de 2026. La marcha está en I0.6 y la seta en I0.7, al revés que en la guía. Los rótulos de papel de la botonera conservan el dato de la guía; valen las direcciones de estas tablas.
+\begin{longtable}{L{18mm}L{32mm}L{56mm}L{46mm}}
+\caption{Entradas digitales}\\\cab{\h{Dirección}&\h{Nombre en TIA}&\h{Dispositivo}&\h{Prueba funcional}}
+I0.0 & I1\_P1 & Sensor P1, cinta 1, lado CX & Conforme\\
+I0.1 & I2\_P2 & Sensor P2, cinta 1, junto a CZ & Conforme\\
+I0.2 & I3\_P3 & Sensor P3, cinta 3 & Conforme\\
+I0.3 & I4\_P4 & Sensor P4, cinta 2, entrada & Conforme\\
+I0.4 & I5\_P5 & Sensor P5, cinta 2 & Conforme\\
+I0.5 & I6\_P6 & Sensor P6, lectura & Conforme\\
+I0.6 & I7\_Marcha & Pulsador verde NA & Conforme, arranca el ciclo\\
+I0.7 & I8\_Emergencia & Seta NC: 1 sana, 0 pulsada & Conforme, detiene y rearma\\
+\end{longtable}
+\begin{longtable}{L{18mm}L{32mm}L{56mm}L{46mm}}
+\caption{Salidas digitales}\\\cab{\h{Dirección}&\h{Nombre en TIA}&\h{Actuador}&\h{Prueba funcional}}
+Q0.0 & Q1\_MA & Motor de la cinta 1 & Conforme\\
+Q0.1 & Q3\_MC & Motor de la cinta 3 & Conforme\\
+Q0.2 & Q2\_MB & Motor de la cinta 2 & Conforme\\
+Q0.3 & Q4\_CX & Válvula de CX, cinta 1 a 2 & Conforme, ida y vuelta\\
+Q0.4 & Q5\_CZ & Válvula de CZ, cinta 3 a 2 & Conforme, ida y vuelta\\
+Q0.5 & Q6\_CW & Válvula de CW, cinta 2 a 3 & Conforme, ida y vuelta\\
+\end{longtable}
+\begin{longtable}{L{62mm}L{20mm}L{74mm}}
+\caption{Variables internas principales}\\\cab{\h{Variable}&\h{Tipo}&\h{Uso}}
+DB\_Secuencia.Etapa & Int & Etapa activa, de 0 a 99\\
+DB\_Secuencia.Resultado & Int & 0 ninguna, 1 negra, 2 blanca, 3 no segura\\
+CntNegras & DInt & Suma al completar el retiro; en cíclico, al confirmar la lectura\\
+CntBlancas & DInt & Suma al final del recorrido, en la etapa 70\\
+CntRecirc & DInt & Suma cuando CZ termina de devolver la caja\\
+DB\_Ajustes.T\_* & Time & Nueve tiempos ajustables\\
+DB\_Alarmas.Alarma* & Bool & Cuatro alarmas y un sumario\\
+\end{longtable}
+\clearpage
+\begin{longtable}{L{48mm}L{30mm}L{78mm}}
+\caption{Señales de intercambio con el robot, en DB\_Robot}\\\cab{\h{Señal}&\h{Sentido}&\h{Significado cuando vale 1}}
+PLC\_CajaEnLectura & PLC a robot & Hay una caja detenida en la lectura\\
+PLC\_ModoCiclico & PLC a robot & Modo cíclico: el robot no retira la caja\\
+PLC\_ResultadoRecibido & PLC a robot & El PLC guardó el resultado\\
+PLC\_Emergencia & PLC a robot & Parada de emergencia activa\\
+RB\_Listo & Robot a PLC & Robot en automático y sin fallas\\
+RB\_ResNegro & Robot a PLC & Caja negra\\
+RB\_ResBlanco & Robot a PLC & Caja blanca\\
+RB\_ResNoSeguro & Robot a PLC & Lectura no segura\\
+RB\_RetiroCompleto & Robot a PLC & Caja negra retirada\\
+RB\_FueraDeZona & Robot a PLC & Brazo fuera de la zona de CW y de la cinta 2\\
+\end{longtable}
+\plano{4}{Alimentación de 24 VDC y entradas del PLC.}{Los sensores PNP entregan +24 VDC a la entrada. La seta es NC: un cable cortado se ve igual que una emergencia y detiene la mesa.}
+\plano{5}{Salidas del PLC, relés y bobinas.}{Cada salida alimenta un relé, y su contacto alimenta la bobina del contactor o de la válvula.}
+
+\section{GRAFCET}
+\textbf{Arranque y lectura.} En reposo se espera un flanco de marcha con la seta sana y el robot listo. MB lleva la caja hasta P6 y se detiene al vencer T\_Lectura. El PLC pide la lectura, guarda un único resultado y espera a que el robot lo borre. Dos resultados a la vez se tratan como lectura no segura.
+
+\textbf{Negra.} En modo normal el robot la retira. El ciclo termina con retiro completo y brazo fuera de zona.
+
+\textbf{Blanca.} CW pasa la caja a la cinta 3. MC y MA giran juntas, P2 detiene MC y, tras P1, T\_Fin deja la caja en el retiro.
+
+\textbf{No segura.} Tras CW, MC lleva la caja a CZ, que la devuelve a la cinta 2. Se lee otra vez sin pulsar marcha.
+
+\textbf{Cíclico.} El robot no retira ninguna caja y CX la reingresa. El modo se fija al pedir la lectura y se consulta otra vez en la etapa 70. Si se desactiva, la caja que llega a esa etapa queda en el retiro; una lectura no segura vuelve antes a la zona de lectura.
+
+\textbf{Sensores.} P1, P2, P3 y P6 hacen avanzar la secuencia por flanco de subida, así que deben estar libres al comenzar su etapa. P4 y P5 se usan para supervisión y no cambian etapas.
+\begin{longtable}{L{44mm}L{56mm}L{24mm}L{30mm}}
+\caption{Tiempos: valor inicial y límites del PLC}\\\cab{\h{Tiempo}&\h{Uso}&\h{Inicial (ms)}&\h{Límites (ms)}}
+T\_Lectura & De P6 a la parada en lectura & 1850 & 200 a 30 000\\
+T\_CZ & De P3 a la parada frente a CZ & 2400 & 200 a 30 000\\
+T\_Fin & De P1 al punto de retiro & 4600 & 200 a 30 000\\
+T\_CW, T\_CZ\_empuje, T\_CX & Empuje de cada cilindro & 1500 & 200 a 10 000\\
+T\_Retorno & Retorno de los cilindros & 1000 & 200 a 10 000\\
+T\_Vigilancia & Espera máxima de un sensor & 25 000 & 1000 a 120 000\\
+T\_Robot & Plazo total de lectura y retiro & 60 000 & 1000 a 120 000\\
+\end{longtable}
+T\_Robot incluye el movimiento del brazo. La consola de la celda pide al menos 45 s cuando el robot retira la caja; el valor inicial de 60 s deja margen.
+\plano{9}{GRAFCET de la secuencia principal.}{La numeración coincide con el programa y con el campo PASO del HMI. Las ramas de las etapas 21, 32 y 70 son selecciones: solo se activa una.}
+\plano{10}{GRAFCET de emergencia y fallas.}{La etapa 98 tiene prioridad sobre todas. Si al salir de ella queda una falla pendiente, se pasa a 99 para no perder el aviso. Un número de etapa no previsto también lleva a 99.}
+
+\section{Programa del PLC}
+OB1 solo contiene llamadas. Cada bloque cumple una función y las señales con el robot están en un DB propio. La compilación da 0 errores y 0 advertencias en el PLC y en el HMI.
+\begin{longtable}{L{38mm}L{12mm}L{106mm}}
+\caption{Comentario por segmentos}\\\cab{\h{Bloque}&\h{Seg.}&\h{Explicación}}
+FC\_Entradas (KOP) & 1–6 & Copian los sensores P1 a P6 a las marcas M\_P1 a M\_P6\\
+ & 7 & Copia la seta sin invertir: 0 significa pulsada o cable cortado\\
+ & 8 & Une el pulsador de marcha con la marcha del HMI\\
+FC\_Seguridad (KOP) & 1 & EmergenciaOK = seta sana y sin PARO del panel\\
+ & 2–3 & Generan las órdenes de marcha y de reconocer\\
+FB\_Secuencia\_SCL & 1–2 & Flancos, conteo de resultados y temporizadores por etapa\\
+ & 3 & Transiciones globales: primero emergencia, después fallas\\
+ & 4–5 & Órdenes a cero y máquina de etapas\\
+ & 6 & Señales hacia el robot: solicitud, acuse, modo y emergencia\\
+FC\_Cintas\_SCL & – & Una cinta no se mueve con un cilindro activo\\
+FC\_Cilindros\_SCL & – & Un cilindro no empuja con una cinta en marcha; CW exige el brazo fuera de zona\\
+FC\_Alarmas (KOP) & 1–2 & Alarma de emergencia, en vivo y mantenida en la etapa 98\\
+ & 3–5 & RECONOCER borra las alarmas con la emergencia sana y el robot listo\\
+ & 6–8 & Cada falla activa su alarma; van después del borrado para que prevalezcan\\
+ & 9–12 & Calculan el sumario AlarmaActiva\\
+FC\_Salidas (KOP) & 1–6 & Llaman a FC\_Habilitar\_Salida, una vez por salida: orden y emergencia sana\\
+FC\_HMI\_Alarmas (KOP) & 1–4 & Copian las cuatro alarmas a la palabra del panel\\
+FC\_HMI\_Animaciones (KOP) & 1–6 & Datos de MA, MB y P6 para la pantalla Curvas\\
+\end{longtable}
+El Anexo A contiene el código SCL exportado. Los bloques KOP se entregan en el proyecto archivado de TIA Portal.
+
+\textbf{Enclavamientos.} Se aplican en bloques separados, después de la secuencia. Comprueban los mandos del PLC; el retorno de cada cilindro se espera con T\_Retorno:
+\begin{itemize}
+\item Ninguna cinta se mueve con un cilindro pedido o activo.
+\item Ningún cilindro empuja con una cinta en marcha.
+\item CW exige además RB\_FueraDeZona.
+\item Dos resultados del robot a la vez se tratan como lectura no segura.
+\item T\_Vigilancia y T\_Robot llevan a la etapa 99 si no llega un sensor o una respuesta.
+\item FC\_Habilitar\_Salida vuelve a comprobar la emergencia en cada una de las seis salidas.
+\end{itemize}
+\begin{longtable}{L{40mm}L{34mm}L{82mm}}
+\caption{Memoria de los bloques}\\\cab{\h{Bloque}&\h{Tipo}&\h{Motivo}}
+FB\_Principal\_SCL & FB con DB propio & Contiene la secuencia como multiinstancia\\
+FB\_Secuencia\_SCL & FB & Recuerda etapa, flancos, temporizadores y contadores\\
+FB\_Comm\_PC & FB con DB propio & Recuerda la conexión y la trama en curso\\
+FC\_Cintas, FC\_Cilindros, FC\_Salidas & FC & Solo calculan con los valores del ciclo\\
+FC\_Habilitar\_Salida & FC con parámetros & Un mismo bloque, llamado seis veces\\
+\end{longtable}
+\plano{12}{Estructura del programa.}{Las entradas se leen al principio y las salidas se escriben casi al final, ya con los enclavamientos aplicados. El segmento 3 llama primero a FC\_Enlace\_PC y después a FB\_Principal\_SCL.}
+\section{Comunicación PLC–robot}
+El enunciado pedía PROFINET. La rúbrica actualizada el 4 de diciembre lo reemplazó por Ethernet con la PC Ubuntu. El PLC es cliente TCP y usa TCON, TSEND, TRCV y TDISCON. La trama periódica permite detectar un cable desconectado en 500 ms.
+\begin{longtable}{L{52mm}L{104mm}}
+\caption{Parámetros del enlace}\\\cab{\h{Parámetro}&\h{Valor}}
+PLC, cliente TCP & 192.168.125.30, conexión con ID 1\\
+PC Ubuntu, servidor TCP & 192.168.125.50, puerto 2000\\
+HMI y PC de programación & 192.168.125.67 y 192.168.125.60\\
+Trama & 4 bytes: 5A, contador, señales y XOR de los tres anteriores\\
+Envío & Al recibir una trama o cada 100 ms\\
+Pérdida de enlace & 500 ms sin trama válida; señales RB\_ a 0\\
+Reintento de conexión & Cada 2 s mientras no haya enlace\\
+Límite del servidor & 1,5 s sin trama válida del PLC; cierra y espera otra conexión\\
+\end{longtable}
+\textbf{Handshake.}
+\begin{enumerate}
+\item Con la caja detenida, el PLC activa PLC\_CajaEnLectura.
+\item El robot activa un solo bit de resultado.
+\item El PLC lo guarda, activa PLC\_ResultadoRecibido y retira la solicitud.
+\item El robot borra su resultado y el PLC retira el acuse.
+\item La secuencia sigue. Con una negra en modo normal espera RB\_RetiroCompleto y RB\_FueraDeZona.
+\end{enumerate}
+Si se pierde el enlace en reposo, la mesa no arranca. Si ocurre en marcha, pasa a la etapa 99 con la alarma 2. Al volver el enlace hacen falta RECONOCER y una marcha nueva.
+
+\begin{figure}[H]\centering\includegraphics[height=74mm]{image23}\caption{Consola de la PC de la celda, 15 de diciembre de 2026.}\parbox{150mm}{\small La consola muestra las dos cámaras abiertas, el color tomado de la cámara 1 y la llegada del PLC (192.168.125.30) al servidor. La imagen acredita que el PLC alcanza el servidor. Este programa de la celda maneja además las cámaras, la pinza y el brazo; el nodo del Anexo B solo transporta las señales.}\end{figure}
+
+\plano{8}{Red Ethernet, trama y señales.}{Todas las direcciones pertenecen a la misma subred. Los bits de la trama corresponden a las señales de DB\_Robot.}
+\plano{11}{Intercambio de señales para una caja negra.}{El PLC baja la solicitud al guardar el resultado y mantiene el acuse hasta que el robot lo borra.}
+\section{Pantallas del HMI}
+\textbf{Mandos.} La pantalla Proceso tiene MARCHA, PARO, RECONOCER y el selector normal/cíclico. El panel escribe en bits de un bloque de datos; FC\_Entradas une la marcha del panel con la del pulsador.
+
+\textbf{Colores y animaciones.} Verde indica activo, gris detenido y rojo falla. El vástago de cada cilindro aparece con su salida. La caja cambia de lugar según la etapa y de color según el resultado.
+
+\begin{figure}[H]\centering\includegraphics[width=.7\linewidth]{image21}\caption{Pantalla Proceso en el panel real, 15 de diciembre de 2026.}\parbox{150mm}{\small El sinóptico muestra cintas, cilindros, sensores y robot. Debajo están los contadores, el paso y la última lectura.}\end{figure}
+
+Las figuras siguientes se elaboraron a partir de las pantallas exportadas de TIA Portal. Muestran la disposición y los textos del proyecto y no son capturas del panel.
+\newcommand{\vhmi}[3]{\begin{figure}[H]\centering\includegraphics[page=#1,width=.62\linewidth]{hmiv.pdf}\caption{#2}\parbox{150mm}{\small #3}\end{figure}}
+\vhmi{1}{Vista de la pantalla Inicio.}{Da acceso a las demás pantallas e indica la etapa y si el robot está listo.}
+\vhmi{2}{Vista de la pantalla Ajustes.}{Permite cambiar los tiempos en milisegundos con botones de paso y restaurar los valores. El PLC limita cualquier valor fuera de rango.}
+\vhmi{3}{Vista de la pantalla Recetas.}{Ajusta los tiempos de los cilindros y carga las recetas NORMAL y LENTA.}
+\vhmi{4}{Vista de la pantalla Pruebas.}{Simula la respuesta del robot cuando este no interviene. Sus botones se suman a las señales del robot, no mueven el brazo y se usan solo para ensayos.}
+La pantalla Alarmas lista las cuatro alarmas y tiene el botón RECONOCER. La pantalla Curvas traza MA, MB y P6 para comparar el arranque de la cinta con la detección.
+
+\begin{longtable}{L{12mm}L{56mm}L{48mm}L{38mm}}
+\caption{Alarmas del panel}\\\cab{\h{N.º}&\h{Texto}&\h{Causa}&\h{Qué revisar}}
+1 & Seta: parada de emergencia & Seta pulsada o PARO & Seta y botón PARO\\
+2 & ABB: falla de comunicación & RB\_Listo cae en marcha: enlace perdido o robot no disponible & Servidor, cable, IP y estado del robot\\
+3 & Mesa: vigilancia excedida & Vence T\_Vigilancia & Caja y sensor\\
+4 & ABB: sin respuesta a la lectura & Vence T\_Robot: falta el resultado, el acuse o el retiro & Programa del robot\\
+\end{longtable}
+\section{Protocolo de pruebas}
+Los ensayos en la mesa se realizaron el 15 de diciembre de 2026. La lógica del programa entregado se verificó por simulación. La última columna indica de dónde proviene cada resultado.
+\begin{longtable}{L{32mm}L{46mm}L{50mm}L{26mm}}
+\caption{Casos exigidos}\\\cab{\h{Caso}&\h{Esperado}&\h{Observado}&\h{Conformidad y método}}
+Caja negra & El robot la retira; CW no actúa; negras + 1 & Simulación: etapas 0-10-11-20-21-30-0 y negras + 1 & Conforme en simulación\\
+Caja blanca & Llega al retiro; blancas + 1 & Recorrido y contador correctos & Conforme en mesa\\
+No segura & CZ la devuelve y se lee otra vez & Recirculación y contador correctos & Conforme en mesa\\
+Modo cíclico & CX la reingresa sin marcha nueva & Vueltas correctas; suma una lectura por vuelta & Conforme en mesa\\
+Emergencia & Seis salidas a 0, aviso y sin rearranque & Seis salidas a 0 y texto EMERGENCIA; también a mitad del ciclo y con falla pendiente. Alcance: parada de la mesa & Conforme en mesa\\
+Falla de comunicación & La mesa se detiene o no arranca, con alarma & Simulación: corte a los 500 ms, alarma 2 y enlace recuperado & Conforme en simulación\\
+Vigilancia (adicional) & Etapa 99 si no llega la caja & Pasó a 99 y esperó RECONOCER & Conforme en mesa\\
+\end{longtable}
+El programa entregado se ejecutó en un simulador propio en Python, que interpreta los bloques exportados y reproduce la secuencia sin el equipo físico. Los 32 casos dieron el resultado esperado.
+\begin{longtable}{L{58mm}L{102mm}}
+\caption{Simulación de la lógica: casos principales}\\\cab{\h{Caso simulado}&\h{Resultado}}
+Negra en modo normal & 0-10-11-20-21-30-0, negras + 1\\
+No segura dos veces y después blanca & Dos recirculaciones y una blanca\\
+Veinte vueltas cíclicas & Sin fallas\\
+Seta en cada una de las 17 etapas activas & Salidas a 0 en el mismo ciclo y etapa 98\\
+Cable de la seta cortado & No arranca, alarma 1\\
+Sensores P1, P2, P3 y P6 sin detectar & Etapa 99 a los 25 s, alarma 3\\
+Robot que no responde & Etapa 99 al vencer T\_Robot, ajustado a 15 s en este ensayo; alarma 4\\
+Servidor que deja de enviar & Corte a los 500 ms y alarma 2; enlace recuperado 1,5 s después de restablecer el servidor\\
+Tiempos fuera de rango & El PLC los limita\\
+\end{longtable}
+\textbf{Alcance de la parada.} La parada de emergencia actúa por programa sobre las seis salidas de la mesa. El robot recibe PLC\_Emergencia y conserva la parada propia de su controlador. La pinza abre si pierde la señal, por lo que la zona bajo el brazo debe estar libre.
+
+El programa del enlace en la PC superó sus 8 pruebas automáticas.
+
+\ifdefempty{\videoenlace}{}{\section{Video de la demostración}
+Enlace: \url{\videoenlace}}
+
+\clearpage
+\section{Problemas, soluciones y conclusiones}
+\begin{longtable}{L{46mm}L{56mm}L{56mm}}
+\caption{Problemas encontrados}\\\cab{\h{Problema}&\h{Causa}&\h{Solución}}
+La tabla de E/S no coincidía con la mesa & Marcha y seta, y CW y CX, estaban intercambiadas & Se verificó cada señal con el docente y se corrigió FC\_Salidas\\
+El panel mostraba \#\#\# & El acceso PUT/GET estaba desactivado & Se activó y se descargó el hardware\\
+Ajustes mostraba 0 & Cinco variables del HMI estaban dañadas & Se crearon y enlazaron variables nuevas\\
+P1 no tenía todo el plazo de vigilancia & El temporizador no se reiniciaba entre las etapas 60 y 61 & Se guarda la etapa anterior tras usar el temporizador\\
+Una falla podía perderse tras la emergencia & La etapa 98 no comprobaba fallas & Si queda una falla, se vuelve a la etapa 99\\
+\end{longtable}
+En la mesa se observó además que la cinta 3 vibra y que la cinta 2 avanza a saltos. Se recomienda revisar su tensión y alineación.
+\subsection{Conclusiones}
+\begin{itemize}
+\item Verificar cada señal en la mesa antes de programar fue decisivo: con el mapa de la guía, la seta habría quedado asignada a la marcha.
+\item Sin finales de carrera, el programa supone por tiempo que un cilindro ha vuelto. Se recomienda instalarlos en CW, CZ y CX.
+\item La parada de emergencia es por programa. Para uso industrial se recomienda añadir un relé de seguridad cableado.
+\item Separar secuencia, enclavamientos y salidas permitió corregir la secuencia sin tocar la parada de emergencia.
+\item El acuse en ambos sentidos evita usar dos veces una lectura cuando la caja recircula.
+\item Combinar ensayos en la mesa con simulación permitió revisar también las fallas difíciles de provocar con el equipo real.
+\end{itemize}
+\clearpage\appendix
+\section{Código SCL exportado}
+El anexo reproduce el código de los bloques SCL. Los comentarios de encabezado se resumieron; las instrucciones son las del proyecto de TIA Portal.
+\newcommand{\cod}[2]{\subsection{#2}\lstinputlisting{fig/#1.scl}}
+\cod{FB_Secuencia_SCL}{FB\_Secuencia\_SCL}\cod{FB_Principal_SCL}{FB\_Principal\_SCL}\cod{FC_Cintas_SCL}{FC\_Cintas\_SCL}\cod{FC_Cilindros_SCL}{FC\_Cilindros\_SCL}\cod{FB_Comm_PC}{FB\_Comm\_PC}\cod{FC_Enlace_PC}{FC\_Enlace\_PC}
+\clearpage
+\section{Nodo de ROS 2 en Python}
+El proyecto entrega este nodo, que actúa como servidor TCP en la PC Ubuntu. Recibe la trama del PLC, publica las señales PLC\_* en tópicos de ROS 2 y devuelve las señales RB\_*. No mueve el robot: solo transporta señales.
+\newcommand{\py}[2]{\subsection{#2}\lstinputlisting[morecomment={[l]{\#}}]{fig/#1.py}}
+\py{nodo_plc}{nodo\_plc.py}\py{protocolo}{protocolo.py}\py{puente}{puente.py}
+\end{document}
