@@ -293,16 +293,9 @@
 
 ## 41 · 04_hito3_4_control_real/01_docs/08_desarrollo
 
-- **41.01** [01_AVANCES_CONTEXTO.md](../04_hito3_4_control_real/01_docs/08_desarrollo/01_AVANCES_CONTEXTO.md)
 - **41.02** [02_CONTROL_FISICO_PENDIENTE.md](../04_hito3_4_control_real/01_docs/08_desarrollo/02_CONTROL_FISICO_PENDIENTE.md)
-- **41.03** [03_ESTADO_PROTOTIPO.md](../04_hito3_4_control_real/01_docs/08_desarrollo/03_ESTADO_PROTOTIPO.md)
 - **41.04** [04_MEJORAS_EXTRAS.md](../04_hito3_4_control_real/01_docs/08_desarrollo/04_MEJORAS_EXTRAS.md)
-- **41.05** [05_MENSAJE_PARA_CLAUDE_CODE.md](../04_hito3_4_control_real/01_docs/08_desarrollo/05_MENSAJE_PARA_CLAUDE_CODE.md)
-- **41.06** [06_ORGANIZACION_ROBOTICA_01.md](../04_hito3_4_control_real/01_docs/08_desarrollo/06_ORGANIZACION_ROBOTICA_01.md)
-- **41.07** [07_PROMPT_SIGUIENTE_IA.md](../04_hito3_4_control_real/01_docs/08_desarrollo/07_PROMPT_SIGUIENTE_IA.md)
-- **41.08** [08_PROXIMOS_PROMPTS.md](../04_hito3_4_control_real/01_docs/08_desarrollo/08_PROXIMOS_PROMPTS.md)
 - **41.09** [09_README_prototipo_20NOV.md](../04_hito3_4_control_real/01_docs/08_desarrollo/09_README_prototipo_20NOV.md)
-- **41.10** [10_SUBIR_20NOV.md](../04_hito3_4_control_real/01_docs/08_desarrollo/10_SUBIR_20NOV.md)
 
 ## 42 · 04_hito3_4_control_real/01_docs/08_desarrollo/01_guias_prototipo_19nov
 
