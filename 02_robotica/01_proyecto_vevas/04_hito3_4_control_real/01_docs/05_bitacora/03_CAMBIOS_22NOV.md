@@ -18,4 +18,4 @@ La [prueba en Ubuntu](../06_operacion/04_PRUEBA_SIM_FIGURAS.md) detalla lo que s
 
 El perfil temporal y las figuras de esta revisión se prueban en SIM. El envío RWS real permanece bloqueado por C02, porque el controlador aún no acredita un límite de velocidad para cada junta. Siguen pendientes la verificación de herramienta/TCP y entorno, la comparación presencial con el FlexPendant y la ejecución de RViz en Ubuntu con lectura RWS. Se mantienen el GO manual y la confirmación del FlexPendant.
 
-El push al remoto sigue pendiente por HTTP 403. El ZIP completo se puede probar desde una carpeta nueva, sin reemplazar la copia anterior. Los [prompts de continuación](../08_desarrollo/08_PROXIMOS_PROMPTS.md) cubren la validación local y la integración.
+El push al remoto sigue pendiente por HTTP 403. El ZIP completo se puede probar desde una carpeta nueva, sin reemplazar la copia anterior.
