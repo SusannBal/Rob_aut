@@ -33,4 +33,4 @@ Un asistente de comparación puede alinear en el tiempo la postura del FlexPenda
 3. Revisar con el docente la evidencia de C02 y los requisitos del GO manual. Mantener la confirmación en el FlexPendant.
 4. Con esas condiciones satisfechas, documentar el ensayo presencial autorizado bajo supervisión y con el protocolo del laboratorio. El equipo inicia los ensayos físicos de forma deliberada.
 
-Para tareas listas para retomar en otro chat, ver [Próximos prompts](08_PROXIMOS_PROMPTS.md).
+
