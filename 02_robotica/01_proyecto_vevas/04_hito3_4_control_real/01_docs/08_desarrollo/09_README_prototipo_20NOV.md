@@ -30,9 +30,7 @@ Si ROS 2 o RViz no están disponibles, agregá `--sin-rviz` a la segunda línea 
 
 - [Conexión al robot el 23/11](../06_operacion/02_CONEXION_23NOV.md), [prueba de figuras en SIM](../06_operacion/04_PRUEBA_SIM_FIGURAS.md) y [cambios/verificación final](../05_bitacora/04_CAMBIOS_23NOV.md).
 
-- [Aplicar el parche en Ubuntu y subir la rama](10_SUBIR_20NOV.md).
-- [Cambios del 20/11](../05_bitacora/02_CAMBIOS_20NOV.md) y [contexto del proyecto](01_AVANCES_CONTEXTO.md).
+- [Cambios del 20/11](../05_bitacora/02_CAMBIOS_20NOV.md).
 - [Cambios históricos del 19/11](../05_bitacora/01_CAMBIOS_19NOV.md).
-- [Handoff para retomar el proyecto](07_PROMPT_SIGUIENTE_IA.md) y [prompts por tarea](08_PROXIMOS_PROMPTS.md).
 - [Mejoras priorizadas y evidencia pendiente](04_MEJORAS_EXTRAS.md).
 - [Créditos del modelo 3D](../../02_vevas_studio/08_web/03_modelo/CREDITOS.md).
