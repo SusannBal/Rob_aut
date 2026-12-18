@@ -5,8 +5,10 @@ Pruebas con la mesa, el PLC S7-1200 y el ABB IRB 120 reales (14 a 17 de diciembr
 | Carpeta | Archivos |
 |---|---|
 | `01_enlace_plc_pc/` | 6 |
-| `04_brazo_ensenanza_y_calibracion/` | 95 |
+| `04_brazo_ensenanza_y_calibracion/` | 1 |
 | `05_seguridad_c02_go/` | 4 |
 | `06_ciclos_con_brazo_real/` | 20 |
-| `07_regalo/` | 6 |
+| `07_regalo/` | 2 |
 | `sesiones_lanzador/` | 16 |
+
+Las capturas, poses y trayectorias reales que usa el código no se repiten aquí. Están en [`11_robot_integracion/`](../11_robot_integracion/): las fotos de la cámara en `capturas_robot/`, las trayectorias enseñadas en `trayectorias/`, y `giro_j6.json` y `poses_registro.jsonl` en la raíz de esa carpeta.
