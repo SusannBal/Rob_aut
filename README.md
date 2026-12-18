@@ -33,7 +33,6 @@
 <p align="center">
   <a href="01_automatizacion/01_entrega_final/03_Informe/Informe_Final_VEVAS_IMT343.pdf"><b>Informe de Automatización</b></a> &nbsp;·&nbsp;
   <a href="02_robotica/01_proyecto_vevas/04_hito3_4_control_real/01_docs/01_informe/01_Informe_Hito3_4.pdf"><b>Informe de Robótica</b></a> &nbsp;·&nbsp;
-  <a href="03_proyecto_final_integrador/01_informe/Informe_final_PFI.pdf"><b>Informe del Proyecto Final Integrador</b></a> &nbsp;·&nbsp;
   <a href="#indice"><b>Todos los archivos ↓</b></a>
 </p>
 
@@ -117,13 +116,13 @@ Abre [el visor local](http://127.0.0.1:8000/), selecciona un eje y mueve **Separ
 
 <a name="pfi"></a>
 
-## 03 · Proyecto Final Integrador
+## 03 · Robótica final · 04 · Visión final
 
-**IMT-342** · La cámara cenital lee cada caja en la estación de lectura, el PLC decide su ruta y el ABB IRB 120 retira las negras. La posición de la caja medida en la imagen corrige la pose de agarre, sin coordenadas pregrabadas.
+**IMT-342 · Proyecto Final Integrador** · La cámara cenital lee cada caja en la estación de lectura, el PLC decide su ruta y el ABB IRB 120 retira las negras. La posición de la caja medida en la imagen corrige la pose de agarre, sin coordenadas pregrabadas.
 
 El 16 de diciembre el brazo completó **cinco ciclos seguidos** de agarre y traslado. El ciclo más corto, desde la lectura hasta el retiro completo, fue de **29 s al 25 %** de la velocidad de ficha.
 
-[Informe final del PFI](03_proyecto_final_integrador/01_informe/Informe_final_PFI.pdf) · [Robótica e integración](03_proyecto_final_integrador/02_robotica/) · [Visión artificial](03_proyecto_final_integrador/03_vision/) · [Pruebas reales del brazo](03_proyecto_final_integrador/02_robotica/pruebas_reales/) · [Pruebas reales de visión](03_proyecto_final_integrador/03_vision/pruebas_reales/) · [Datos y scripts del informe](03_proyecto_final_integrador/01_informe/) · [Material de defensa](03_proyecto_final_integrador/04_defensa/) · [↑ Inicio](#inicio)
+[03 · Robótica final](03_final_robotica/README.md) · [Pruebas reales del brazo](03_final_robotica/pruebas_reales/) · [04 · Visión final](04_final_vision/README.md) · [Pruebas reales de visión](04_final_vision/pruebas_reales/) · [↑ Inicio](#inicio)
 
 <a name="indice"></a>
 
@@ -139,7 +138,7 @@ El 16 de diciembre el brazo completó **cinco ciclos seguidos** de agarre y tras
 | [04 · Proyecto editable de TIA Portal](01_automatizacion/04_proyecto_tia_en_trabajo/) | [04 · Control con IRC5](02_robotica/01_proyecto_vevas/04_hito3_4_control_real/README.md) · [Informe de los hitos 3 y 4](02_robotica/01_proyecto_vevas/04_hito3_4_control_real/01_docs/01_informe/01_Informe_Hito3_4.pdf) |
 | [05 · Respaldos y versiones anteriores](01_automatizacion/05_respaldos/) | [05 · Modelo del IRB 120 en ROS 2](02_robotica/01_proyecto_vevas/05_ros2_irb120_description/README.md) |
 | [06 · Guías de estudio y pruebas](01_automatizacion/06_guias/) · [Preguntas de defensa](01_automatizacion/01_entrega_final/03_Informe/GUIA_DEFENSA/09_Banco_de_Preguntas_Defensa.md) | [06 · Galería y guiones por hito](02_robotica/01_proyecto_vevas/06_videos/README.md) |
-| | [07 · Proyecto Final Integrador](03_proyecto_final_integrador/README.md) · [Informe del PFI](03_proyecto_final_integrador/01_informe/Informe_final_PFI.pdf) |
+| | [07 · Robótica final](03_final_robotica/README.md) · [Visión final](04_final_vision/README.md) |
 
 <details>
 <summary><b>Consultar versiones y créditos del modelo 3D</b></summary>

@@ -82,7 +82,7 @@ class MockIRC5:
         self.mastership = False
         self.rmmp = "NONE"
         self.rmmp_auto = True
-        self.pers = {"vvPcTarget": None, "vvPcSeq": 0, "vvPcFin": 0, "vvPcZona": 0, "vvRbSeq": 0, "vvRbCodigo": 0,
+        self.pers = {"vvPcTarget": None, "vvPcSeq": 0, "vvPcFin": 0, "vvPcZona": 0, "vvPcVel": 0.1, "vvRbSeq": 0, "vvRbCodigo": 0,
                      "vvRbActivo": 0, "vvRbTiempo": 0}
         self.ordenes = []      # objetivos recibidos y ejecutados con llegada
         self.rechazos = []     # (codigo, objetivo)
@@ -173,7 +173,9 @@ class MockIRC5:
                 from vevas.rws_cliente import T_MIN_S, limites_c02, tiempo_movimiento, tiempo_zona
                 txt = self.textos.get("VEVAS_RWS")
                 vlim, k = limites_c02(txt) if txt and "vLim{6}" in txt else limites_c02(None)
-                T = tiempo_movimiento(objetivo, ref, vlim, k, (tiempo_zona(txt) or 0.2) if zona else T_MIN_S)
+                f = p.get("vvPcVel", 1.0) if "vvPcVel" in (txt or "") else 1.0
+                f = f if 0.1 <= f <= 1 else 0.1      # igual que el RAPID: fuera de rango -> 0.1
+                T = tiempo_movimiento(objetivo, ref, tuple(v * f for v in vlim), k, (tiempo_zona(txt) or 0.2) if zona else T_MIN_S)
                 p["vvRbTiempo"] = round(T, 6)
                 Tm = T * self.escala_tiempo
             else:
@@ -489,7 +491,7 @@ class MockIRC5:
                     return self._r(200, "")
                 if p.startswith(SIMBOLOS) and a == "set":
                     n = p[len(SIMBOLOS):]
-                    if ("VEVAS_RWS" not in S.modulos or n not in ("vvPcTarget", "vvPcSeq", "vvPcFin", "vvPcZona")
+                    if ("VEVAS_RWS" not in S.modulos or n not in ("vvPcTarget", "vvPcSeq", "vvPcFin", "vvPcZona", "vvPcVel")
                             or (S.textos.get("VEVAS_RWS") and n not in S.textos["VEVAS_RWS"])):
                         return self._err(404, "símbolo")
                     if S.opmode in ("MANR", "MANF") and S.rmmp != "GRANTED":
@@ -499,6 +501,8 @@ class MockIRC5:
                         if n == "vvPcTarget":
                             j = json.loads(v)
                             S.pers[n] = None if all(x >= 8e9 for g in j for x in g) else [fmt6(x) for x in j[0]]
+                        elif n == "vvPcVel":
+                            S.pers[n] = float(v)
                         else:
                             S.pers[n] = int(float(v))
                     except (ValueError, TypeError, IndexError):

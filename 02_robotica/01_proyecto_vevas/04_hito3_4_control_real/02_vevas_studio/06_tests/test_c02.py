@@ -31,7 +31,7 @@ def test_modulo_rapid_c02():
     assert "MoveAbsJ objetivo,vPc\\T:=t,fine,tool0;" in TEXTO
     assert re.search(r"MoveAbsJ objetivo,vPc,fine", TEXTO) is None, "no debe quedar un MoveAbsJ sin \\T"
     vlim, k = limites_c02(TEXTO)
-    assert vlim == (12.5, 12.5, 12.5, 16.0, 16.0, 21.0)   # 5 % de 250,250,250,320,320,420 °/s
+    assert vlim == (125.0, 125.0, 125.0, 160.0, 160.0, 210.0)   # TOPE del modulo: 50 % de 250,250,250,320,320,420 °/s (velocidad programable: x vvPcVel 0.1..1)
     assert k == 2.5
     for nombre in ("pcTarget", "ServidorPC", "rbSeq"):   # nombres de LabJointRws: no deben repetirse
         assert re.search(rf"\b{nombre}\b", TEXTO) is None
@@ -52,16 +52,16 @@ def test_tiempo_de_zona_como_el_rapid():
     v, k = limites_c02(TEXTO)
     tz = tiempo_zona(TEXTO)
     assert tiempo_movimiento([0] * 6, [0] * 6, v, k, tz) == 0.2
-    assert abs(tiempo_movimiento([0, 0, 0, 0, 0, 2.1], [0] * 6, v, k, tz) - 0.25) < 1e-12
-    assert abs(tiempo_movimiento([10, 0, 0, 0, 0, 0], [0] * 6, v, k, tz) - 2.0) < 1e-12   # el tope no cambia
+    assert abs(tiempo_movimiento([0, 0, 0, 0, 0, 21], [0] * 6, v, k, tz) - 0.25) < 1e-12
+    assert abs(tiempo_movimiento([100, 0, 0, 0, 0, 0], [0] * 6, v, k, tz) - 2.0) < 1e-12   # el tope del modulo es 10 veces el valor efectivo por defecto
     assert tiempo_zona(TEXTO.replace("PERS num vvPcZona := 0;", "")) is None             # módulo viejo
 
 
 def test_tiempo_como_el_rapid():
     v, k = limites_c02(TEXTO)
     assert tiempo_movimiento([0] * 6, [0] * 6, v, k) == 0.5
-    assert abs(tiempo_movimiento([10, 0, 0, 0, 0, 0], [0] * 6, v, k) - 2.0) < 1e-12
-    assert abs(tiempo_movimiento([0, 0, 0, 10, 0, 21], [0] * 6, v, k) - 2.5) < 1e-12   # J6: 2.5·21/21
+    assert abs(tiempo_movimiento([100, 0, 0, 0, 0, 0], [0] * 6, v, k) - 2.0) < 1e-12
+    assert abs(tiempo_movimiento([0, 0, 0, 100, 0, 210], [0] * 6, v, k) - 2.5) < 1e-12   # J6: 2.5·210/210
 
 
 def test_velocidades_max_por_ventana():
