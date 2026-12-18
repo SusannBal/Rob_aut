@@ -179,5 +179,5 @@ Un dato importante que salió de la validación offline: **nuestra tabla D-H y e
 
 1. Bajar este repo en el Ubuntu (`git pull`).
 2. Correr la consola en modo simulación y jugar con ella 15 minutos (Guía 5, sección 2). Así todos entienden la interfaz antes de ir al robot.
-3. Pegarle a Claude Code el mensaje de `05_MENSAJE_PARA_CLAUDE_CODE.md` para que la pruebe con ROS y el hardware simulado y documente el resultado.
+3. Probar la consola con ROS y `use_fake_hardware` y anotar el resultado en la bitácora.
 4. Pedir al encargado del laboratorio un horario para los pasos 2 a 5 (los de solo lectura se pueden hacer el mismo día, antes de configurar EGM).
