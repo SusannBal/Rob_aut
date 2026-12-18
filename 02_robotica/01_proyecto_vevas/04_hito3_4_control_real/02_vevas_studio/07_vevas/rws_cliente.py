@@ -162,7 +162,10 @@ def detalle_error(txt: str) -> str:
 
 # C02 · el RAPID mueve con MoveAbsJ \T y calcula el tiempo con estas constantes (5 % de la ficha ABB del
 # IRB 120-3/0.6: 250,250,250,320,320,420 °/s). La PC las lee del mismo .mod para no duplicarlas.
-VLIM_DEG_S_DEFECTO = (12.5, 12.5, 12.5, 16.0, 16.0, 21.0)
+VLIM_DEG_S_DEFECTO = (12.5, 12.5, 12.5, 16.0, 16.0, 21.0)   # velocidad EFECTIVA por defecto (5 % de la ficha = tope 50 % del modulo x vvPcVel 0.1); el tope (50 %) vive en el modulo
+PCT_TOPE_MODULO = 50.0       # % de la ficha ABB que corresponde a vvPcVel = 1
+PCT_MIN = 5.0                # vvPcVel = 0.1
+SIMBOLO_VEL = "vvPcVel"      # factor 0.1..1 que fija la PC; el RAPID lo recorta a ese rango, asi que la PC solo puede BAJAR la velocidad respecto del tope
 K_PICO_DEFECTO = 2.5
 T_MIN_S = 0.5
 # Piso de tiempo de los tramos con zona (streaming). Con 0.5 s un recorrido de 60 puntos chicos tardaría
@@ -914,8 +917,8 @@ class Cliente:
 
     # ---- órdenes
     def _escribir(self, nombre: str, valor: str, *, cancelar=None, antes_de_enviar=None):
-        if nombre not in ("vvPcTarget", "vvPcSeq", "vvPcFin", SIMBOLO_ZONA):
-            raise Falla("Solo se escriben vvPcTarget, vvPcSeq, vvPcFin y vvPcZona.")
+        if nombre not in ("vvPcTarget", "vvPcSeq", "vvPcFin", SIMBOLO_ZONA, SIMBOLO_VEL):
+            raise Falla("Solo se escriben vvPcTarget, vvPcSeq, vvPcFin, vvPcZona y vvPcVel.")
         self.mantener_rmmp()
         est, txt = self._pedir("POST", BASE_SIMBOLO + nombre, datos={"value": valor}, params={"action": "set"},
                                cancelar=cancelar, antes_de_enviar=antes_de_enviar)
@@ -925,6 +928,26 @@ class Cliente:
                 pista = " En manual hace falta RMMP aceptado en el FlexPendant."
                 self.rmmp_concedido = False
             raise Falla(f"POST {nombre}: HTTP {est}; {detalle_error(txt)}.{pista}")
+
+    def velocidad_pct(self) -> float:
+        """Velocidad efectiva actual del servidor (en % de la ficha ABB): tope del modulo * vvPcVel."""
+        return float(self._num(SIMBOLO_VEL)) * PCT_TOPE_MODULO
+
+    def fijar_velocidad_pct(self, pct: float, *, tope_go_pct: float | None = None) -> float:
+        """Programa la velocidad efectiva (5..50 % de la ficha) escribiendo vvPcVel = pct/50 y leyendola de vuelta.
+        El RAPID ya recorta a [0.1, 1]; aqui ademas se rechaza lo que pase el tope del GO de hoy (`tope_go_pct`) o el del modulo.
+        Solo cambia la velocidad con el controlador listo; NO mueve el brazo."""
+        pct = float(pct)
+        if not PCT_MIN <= pct <= PCT_TOPE_MODULO:
+            raise Falla(f"Velocidad fuera de rango: {pct:g} % (permitido {PCT_MIN:g}..{PCT_TOPE_MODULO:g} % de la ficha).")
+        if tope_go_pct is not None and pct > float(tope_go_pct) + 1e-9:
+            raise Falla(f"El GO de hoy permite hasta {float(tope_go_pct):g} %: no se sube a {pct:g} %.")
+        frac = round(pct / PCT_TOPE_MODULO, 4)
+        self._escribir(SIMBOLO_VEL, repr(frac))
+        leido = float(self._num(SIMBOLO_VEL))
+        if abs(leido - frac) > 1e-3:
+            raise Falla(f"vvPcVel no quedo en {frac} (se leyo {leido}).")
+        return leido * PCT_TOPE_MODULO
 
     def problemas_para_enviar(self, e: dict | None = None, s: dict | None = None) -> list[str]:
         """Lo que impide enviar órdenes ahora (lista vacía = listo)."""

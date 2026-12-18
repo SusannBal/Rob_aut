@@ -1,0 +1,59 @@
+ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+Escribe AUTORIZO para continuar: PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+Escribe AUTORIZO PINZA para continuar: TRANSPORTE: el brazo pedira PERMISO en esta terminal solo dos veces: (1) antes de bajar 35 mm y (2) antes de soltar. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+[17:07:06] PLC conectado desde 192.168.125.30:51418
+[17:07:06] PLC -> PC : -
+[17:07:06] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+AVISO: la CAMARA SE MOVIO (11 px respecto a la referencia ArUco); recalibrar
+[17:07:16] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:07:26] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:07:36] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.14 s
+[17:07:46] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+[17:07:56] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+[17:08:06] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+[17:08:16] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.12 s
+[17:08:26] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:08:36] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:08:46] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[17:08:56] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+[17:09:06] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:09:16] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:09:26] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:09:36] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:09:47] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+[17:09:57] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:10:07] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:10:17] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:10:27] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:10:37] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+[17:10:47] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:10:57] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:11:07] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[17:11:17] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+la camara volvio a su sitio (referencia ArUco OK)
+[17:11:27] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+AVISO: la CAMARA SE MOVIO (8 px respecto a la referencia ArUco); recalibrar
+[17:11:37] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:11:47] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+[17:11:47] PLC -> PC : ['CajaEnLectura']
+[17:11:47] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[17:11:49] vision: NEGRO  (V=3 std=1 tipo_punto=blanco giro=-2 centro=(343,264) | votos 15/15)
+[17:11:49] LECTURA -> PLC: NEGRO (ResNegro) | giro=-2 | centro=[343, 264] | ciclico=no | brazo=ACTUA
+[17:11:49] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+[17:11:49] PLC -> PC : ['ResultadoRecibido']
+[17:11:49] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[17:11:49] PLC -> PC : -
+[SOBRE-CAJA REAL] caja con giro -2 grados -> J6 = 4.3; ~56 s de movimiento (sin contar permisos)
+[PINZA] DO7 = 0
+[SOBRE-CAJA REAL] al hover: J=[11.6, 18.2, -48.9, -0.1, 76.3, -14.3]
+[17:11:50] FALLA DEL ROBOT: el robot no llego en 'al hover' (codigo None): No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+[17:11:50] PC -> PLC : -  (estado robot: falla_robot)
+[17:11:57] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.03 s
+[17:12:07] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.13 s
+[17:12:17] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.13 s
+[17:12:27] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.12 s
+[17:12:37] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.11 s
+[17:12:47] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.11 s

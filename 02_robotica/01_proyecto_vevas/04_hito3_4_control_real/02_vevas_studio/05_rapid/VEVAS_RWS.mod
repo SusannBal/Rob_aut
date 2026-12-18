@@ -1,19 +1,19 @@
 MODULE VEVAS_RWS
   ! VEVAS (de LabJointRws V3). vvRbCodigo: 0 listo,1 mueve,2 llego,3 zona,-1 vacio,-2 lim,-3 paso,-4 modo
-  ! C02: MoveAbsJ \T, t >= kPico*|dq|/vLim por eje (vLim = 5 % ficha). Texto <4800 car.
-  ! vvPcZona=1: vienen mas puntos -> z1 sin esperar, piso tZona, dq vs objetivo previo.
+  ! C02: MoveAbsJ \T, t>=kPico*|dq|/(vLim*f). vLim=50% ficha=TOPE; f=vvPcVel 0.1..1 (PC solo baja). <4800 car.
   LOCAL CONST num maxPasoDeg := 45;
   LOCAL CONST num margenDeg := 2;
   LOCAL CONST bool permitirAuto := TRUE;
   LOCAL CONST bool confirmarEnPendant := TRUE;
   LOCAL CONST speeddata vPc := [20,5,20,5];
-  LOCAL CONST num vLim{6} := [12.5,12.5,12.5,16,16,21];
+  LOCAL CONST num vLim{6} := [125,125,125,160,160,210];
   LOCAL CONST num kPico := 2.5;
   LOCAL CONST num tZona := 0.2;
   PERS jointtarget vvPcTarget := [[9E9,9E9,9E9,9E9,9E9,9E9],[9E9,9E9,9E9,9E9,9E9,9E9]];
   PERS num vvPcSeq := 0;
   PERS num vvPcFin := 0;
   PERS num vvPcZona := 0;
+  PERS num vvPcVel := 0.1;
   PERS num vvRbSeq := 0;
   PERS num vvRbCodigo := 0;
   PERS num vvRbActivo := 0;
@@ -97,12 +97,16 @@ MODULE VEVAS_RWS
 
   LOCAL FUNC num Tiempo(robjoint q, robjoint a, num t0)
     VAR num t;
-    t := Tj(t0, q.rax_1 - a.rax_1, vLim{1});
-    t := Tj(t, q.rax_2 - a.rax_2, vLim{2});
-    t := Tj(t, q.rax_3 - a.rax_3, vLim{3});
-    t := Tj(t, q.rax_4 - a.rax_4, vLim{4});
-    t := Tj(t, q.rax_5 - a.rax_5, vLim{5});
-    t := Tj(t, q.rax_6 - a.rax_6, vLim{6});
+    VAR num f := 0.1;
+    IF vvPcVel >= 0.1 AND vvPcVel <= 1 THEN
+      f := vvPcVel;
+    ENDIF
+    t := Tj(t0, q.rax_1 - a.rax_1, vLim{1}*f);
+    t := Tj(t, q.rax_2 - a.rax_2, vLim{2}*f);
+    t := Tj(t, q.rax_3 - a.rax_3, vLim{3}*f);
+    t := Tj(t, q.rax_4 - a.rax_4, vLim{4}*f);
+    t := Tj(t, q.rax_5 - a.rax_5, vLim{5}*f);
+    t := Tj(t, q.rax_6 - a.rax_6, vLim{6}*f);
     RETURN t;
   ENDFUNC
 

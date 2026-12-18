@@ -1,0 +1,257 @@
+{
+  "_ayuda": "Posiciones ARTICULARES en grados [J1..J6] medidas con el brazo ya SINCRONIZADO (jog en el FlexPendant y lectura de juntas). null = por enseñar. Cada tramo entre poses consecutivas debe ser <= 45 grados por junta (limite del RAPID): si no, añade una pose intermedia.",
+  "poses": {
+    "home": [
+      -0.61,
+      0.93,
+      0.95,
+      -1.9,
+      1.76,
+      0.45
+    ],
+    "sobre_lectura": [
+      15.21,
+      41.1,
+      -46.63,
+      -0.09,
+      75.03,
+      5.8
+    ],
+    "agarre": [
+      16.2,
+      40.74,
+      -42.12,
+      0.31,
+      75.48,
+      19.35
+    ],
+    "sobre_destino": [
+      -73.99,
+      -7.2,
+      0.01,
+      -0.01,
+      75.01,
+      0.01
+    ],
+    "soltar": [
+      -74.0,
+      53.1,
+      -35.61,
+      -0.01,
+      75.01,
+      0.01
+    ],
+    "sync_16h02": [
+      -0.86,
+      -1.12,
+      -1.34,
+      0.17,
+      0.94,
+      0.29
+    ],
+    "sync_08h03": [
+      -0.83,
+      -1.23,
+      -0.02,
+      -0.23,
+      -0.96,
+      -2.55
+    ],
+    "inicio_retraido": [
+      -0.01,
+      -0.01,
+      0.01,
+      -0.0,
+      75.01,
+      0.0
+    ],
+    "soltar_caja": [
+      -74.0,
+      53.1,
+      -35.61,
+      -0.01,
+      75.01,
+      0.01
+    ],
+    "reposo_anterior_2026-12-14": [
+      11.61,
+      -5.54,
+      -46.63,
+      -0.1,
+      75.39,
+      -33.63
+    ],
+    "cero_alto": [
+      0.03,
+      -8.0,
+      0.01,
+      -0.0,
+      75.01,
+      0.0
+    ],
+    "regalo": [
+      -82.445,
+      18.284,
+      51.907,
+      -0.004,
+      -58.416,
+      -0.811
+    ],
+    "regalo_alzado": [
+      -82.444,
+      25.545,
+      40.525,
+      -0.004,
+      -54.295,
+      -0.811
+    ],
+    "pose_inicial_regalo": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dejado_regalo": [
+      108.94,
+      27.49,
+      7.9,
+      -0.004,
+      -36.91,
+      -0.01
+    ],
+    "retraido_regalo": [
+      0.0,
+      -58.0,
+      59.84,
+      0.0,
+      -1.84,
+      0.0
+    ]
+  },
+  "secuencia_retiro": [
+    [
+      "mover",
+      "home"
+    ],
+    [
+      "mover",
+      "sobre_lectura"
+    ],
+    [
+      "mover",
+      "agarre"
+    ],
+    [
+      "pinza",
+      "cerrar"
+    ],
+    [
+      "mover",
+      "sobre_lectura"
+    ],
+    [
+      "mover",
+      "sobre_destino"
+    ],
+    [
+      "mover",
+      "soltar"
+    ],
+    [
+      "pinza",
+      "abrir"
+    ],
+    [
+      "mover",
+      "sobre_destino"
+    ],
+    [
+      "mover",
+      "home"
+    ]
+  ],
+  "pinza": {
+    "tipo": "neumatica_paralela_doble_efecto (según fotos; confirmar)",
+    "valvula": "mono",
+    "senal_cerrar": null,
+    "senal_abrir": null,
+    "observado_en_fotos": "pinza paralela de 2 dedos impresos en 3D (azules), cuerpo blanco, tubos azules de aire por el brazo; marcas S y O junto a los racores (posibles 'cerrar'/'abrir', SIN CONFIRMAR)",
+    "nota": "valvula: 'mono' (1 señal, resorte) o 'bi' (2 señales). El RAPID VEVAS no maneja la pinza: se acciona con PinzaRWS (POST action=set) o se añade al RAPID. Sin probar.",
+    "presion_trabajo_bar": 4,
+    "prueba_manual_2026-12-11": "con el accionamiento manual de la válvula y 4 bar: abre y agarra la caja y no la suelta (reportado por el grupo)",
+    "logica": "bobina energizada = cierra; sin señal = abre (resorte). senal_cerrar pendiente (salida DO a cablear)"
+  },
+  "destino_caja_negra": "caja fuera de la cinta; el brazo ejecuta una trayectoria guardada (poses sobre_destino y soltar por enseñar)",
+  "poses_archivadas": {
+    "soltar_calculada_2026-12-14": [
+      30.0,
+      -1.39,
+      19.98,
+      -0.0,
+      50.14,
+      0.0
+    ],
+    "soltar_ensenada_2026-12-11": [
+      35.85,
+      18.19,
+      3.07,
+      0.31,
+      46.3,
+      -2.57
+    ]
+  },
+  "offset_j1_historial": [
+    {
+      "fecha": "2026-12-16T16:05:25",
+      "junta": 1,
+      "grados": 2.01,
+      "poses": [
+        "sobre_lectura",
+        "agarre",
+        "sobre_destino",
+        "soltar",
+        "soltar_caja"
+      ],
+      "motivo": "cambio en la calibracion de J1 del robot"
+    },
+    {
+      "fecha": "2026-12-16T16:05:25",
+      "junta": 2,
+      "grados": 0.8,
+      "poses": [
+        "sobre_lectura",
+        "agarre",
+        "sobre_destino",
+        "soltar",
+        "soltar_caja"
+      ],
+      "motivo": "cambio en la calibracion de J2 del robot"
+    },
+    {
+      "fecha": "2026-12-16T16:12:29",
+      "junta": 1,
+      "grados": 2.3,
+      "poses": [
+        "sobre_lectura",
+        "agarre"
+      ],
+      "motivo": "cambio en la calibracion de J1 del robot"
+    },
+    {
+      "fecha": "2026-12-17T17:56:52",
+      "junta": 1,
+      "grados": -0.5,
+      "poses": [
+        "sobre_lectura",
+        "agarre"
+      ],
+      "motivo": "cambio en la calibracion de J1 del robot"
+    }
+  ],
+  "offset_total_deg": {
+    "J1": 3.81,
+    "J2": 0.8
+  }
+}

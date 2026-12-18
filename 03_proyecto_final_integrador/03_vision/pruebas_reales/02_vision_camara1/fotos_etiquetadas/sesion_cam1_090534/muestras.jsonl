@@ -1,0 +1,11 @@
+{"n": 1, "hora": "09:06:12", "fase": "foto_negra", "foto": "0001_foto_negra.jpg", "v_tapa": 17.2, "std_tapa": 10.2, "punto_px": [355.2, 281.8], "lado_px": 86.0, "angulo": 19.4}
+{"n": 2, "hora": "09:06:13", "fase": "foto_negra", "foto": "0002_foto_negra.jpg", "v_tapa": 17.0, "std_tapa": 10.1, "punto_px": [355.2, 281.8], "lado_px": 86.0, "angulo": 19.5}
+{"n": 4, "hora": "09:07:45", "fase": "foto_blanca", "foto": "0004_foto_blanca.jpg", "v_tapa": 244.3, "std_tapa": 4.7, "punto_px": [370.6, 275.6], "lado_px": 84.0, "angulo": 0.7}
+{"n": 5, "hora": "09:07:46", "fase": "foto_blanca", "foto": "0005_foto_blanca.jpg", "v_tapa": 243.9, "std_tapa": 4.4, "punto_px": [370.6, 275.6], "lado_px": 84.0, "angulo": 1.0}
+{"n": 6, "hora": "09:07:49", "fase": "foto_blanca", "foto": "0006_foto_blanca.jpg", "v_tapa": 246.1, "std_tapa": 3.8, "punto_px": [369.0, 269.0], "lado_px": 84.0, "angulo": 20.4}
+{"n": 7, "hora": "09:07:51", "fase": "foto_blanca", "foto": "0007_foto_blanca.jpg", "v_tapa": 247.0, "std_tapa": 3.5, "punto_px": [349.0, 262.0], "lado_px": 82.0, "angulo": -38.1}
+{"n": 8, "hora": "09:07:54", "fase": "foto_blanca", "foto": "0008_foto_blanca.jpg", "v_tapa": 248.1, "std_tapa": 3.4, "punto_px": [342.5, 263.9], "lado_px": 82.0, "angulo": -32.7}
+{"n": 9, "hora": "09:07:54", "fase": "foto_blanca", "foto": "0009_foto_blanca.jpg", "v_tapa": 247.6, "std_tapa": 3.6, "punto_px": [343.0, 263.5], "lado_px": 82.0, "angulo": -30.7}
+{"n": 10, "hora": "09:07:55", "fase": "foto_blanca", "foto": "0010_foto_blanca.jpg", "v_tapa": 247.7, "std_tapa": 3.6, "punto_px": [343.0, 263.5], "lado_px": 82.0, "angulo": -31.7}
+{"n": 11, "hora": "09:08:03", "fase": "foto_blanca", "foto": "0011_foto_blanca.jpg", "v_tapa": 235.7, "std_tapa": 5.6, "punto_px": [434.5, 278.5], "lado_px": 78.0, "angulo": -7.6}
+{"n": 12, "hora": "09:08:11", "fase": "foto_blanca", "foto": "0012_foto_blanca.jpg", "v_tapa": 219.9, "std_tapa": 6.6, "punto_px": [435.5, 278.0], "lado_px": 78.0, "angulo": -1.9}

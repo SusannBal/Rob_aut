@@ -1,0 +1,32 @@
+{
+ "_nota": "Rol 'principal' = cenital PS3 Eye (/dev/video0, clasifica color y giro). Rol 'presencia' = camara LATERAL baja (/dev/video1): solo confirma HAY / NO HAY caja en el punto de agarre (ROI y referencias en presencia_lateral.json; calibrar con presencia_lateral.py). Rol 'secundaria' (opcional, no usada ahora) = segunda camara que clasifica y se fusiona de forma conservadora con la principal. Una camara con activa=false o cuyo dispositivo no exista se ignora (la principal sigue). Usa mejor una ruta estable /dev/v4l/by-id/... (python3 camaras.py --lista). exposicion null = no tocar la exposicion de esa camara. Para la principal/secundaria: lado_px, fijos, aruco, giro_offset_grados, homografia (ver camaras.py).",
+ "camaras": [
+  {
+   "id": "cam1",
+   "nombre": "Cenital principal (PS3 Eye)",
+   "dispositivo": "/dev/video0",
+   "rol": "principal",
+   "exposicion": 15,
+   "ganancia": 0,
+   "activa": true,
+   "lado_px": null,
+   "fijos": null,
+   "aruco": null,
+   "giro_offset_grados": 0,
+   "homografia": null
+  },
+  {
+   "id": "lateral",
+   "nombre": "Lateral baja (GENERAL WEBCAM): solo HAY / NO HAY caja",
+   "dispositivo": "/dev/video1",
+   "rol": "presencia",
+   "exposicion": null,
+   "ganancia": 0,
+   "activa": true
+  }
+ ],
+ "fusion": {
+  "tol_giro_grados": 15.0,
+  "tol_centro_px": 25.0
+ }
+}

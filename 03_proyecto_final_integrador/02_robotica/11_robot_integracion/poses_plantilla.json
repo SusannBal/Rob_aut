@@ -1,0 +1,61 @@
+{
+  "_ayuda": "Posiciones ARTICULARES en grados [J1..J6] medidas con el brazo ya SINCRONIZADO (jog en el FlexPendant y lectura de juntas). null = por enseñar. Cada tramo entre poses consecutivas debe ser <= 45 grados por junta (limite del RAPID): si no, añade una pose intermedia.",
+  "poses": {
+    "home": null,
+    "sobre_lectura": null,
+    "agarre": null,
+    "sobre_destino": null,
+    "soltar": null
+  },
+  "secuencia_retiro": [
+    [
+      "mover",
+      "home"
+    ],
+    [
+      "mover",
+      "sobre_lectura"
+    ],
+    [
+      "mover",
+      "agarre"
+    ],
+    [
+      "pinza",
+      "cerrar"
+    ],
+    [
+      "mover",
+      "sobre_lectura"
+    ],
+    [
+      "mover",
+      "sobre_destino"
+    ],
+    [
+      "mover",
+      "soltar"
+    ],
+    [
+      "pinza",
+      "abrir"
+    ],
+    [
+      "mover",
+      "sobre_destino"
+    ],
+    [
+      "mover",
+      "home"
+    ]
+  ],
+  "pinza": {
+    "tipo": "neumatica_paralela_doble_efecto (según fotos; confirmar)",
+    "valvula": null,
+    "senal_cerrar": null,
+    "senal_abrir": null,
+    "observado_en_fotos": "pinza paralela de 2 dedos impresos en 3D (azules), cuerpo blanco, tubos azules de aire por el brazo; marcas S y O junto a los racores (posibles 'cerrar'/'abrir', SIN CONFIRMAR)",
+    "nota": "valvula: 'mono' (1 señal, resorte) o 'bi' (2 señales). El RAPID VEVAS no maneja la pinza: se acciona con PinzaRWS (POST action=set) o se añade al RAPID. Sin probar."
+  },
+  "destino_caja_negra": "caja fuera de la cinta; el brazo ejecuta una trayectoria guardada (poses sobre_destino y soltar por enseñar)"
+}

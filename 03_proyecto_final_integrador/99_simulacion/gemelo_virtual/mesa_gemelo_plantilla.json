@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "unidad": "mm",
+  "marco": "origen = centro de la base del robot sobre su superficie; +X frente del brazo, +Y izquierda, +Z arriba",
+  "estado": "PLANTILLA: todo null = por medir. Poner \"aprox\": true donde el dato sea aproximado",
+  "mesa_cintas": {
+    "largo": null, "ancho": null, "alto": null, "altura_superficie_piso": null,
+    "esquina_referencia_respecto_base_robot": {"x": null, "y": null, "z": null},
+    "giro_respecto_marco_deg": null
+  },
+  "cintas": [
+    {"id": "MA", "nombre": "cinta 1", "largo": null, "ancho": null, "altura_banda": null,
+     "inicio": {"x": null, "y": null}, "fin": {"x": null, "y": null}, "sentido": "fin->inicio?", "velocidad_mm_s": null, "guias_altura": null},
+    {"id": "MB", "nombre": "cinta 2", "largo": null, "ancho": null, "altura_banda": null,
+     "inicio": {"x": null, "y": null}, "fin": {"x": null, "y": null}, "sentido": "inicio->fin?", "velocidad_mm_s": null, "guias_altura": null},
+    {"id": "MC", "nombre": "cinta 3", "largo": null, "ancho": null, "altura_banda": null,
+     "inicio": {"x": null, "y": null}, "fin": {"x": null, "y": null}, "sentido": "fin->inicio?", "velocidad_mm_s": null, "guias_altura": null}
+  ],
+  "cilindros": [
+    {"id": "CW", "salida_plc": null, "tipo": null, "diametro_o_perfil": null, "largo_cuerpo": null, "carrera": null,
+     "posicion": {"x": null, "y": null, "z": null}, "direccion_empuje": null, "cabezal": {"ancho": null, "alto": null},
+     "t_avance_s": null, "t_retroceso_s": null},
+    {"id": "CZ", "salida_plc": null, "tipo": "portico", "diametro_o_perfil": null, "largo_cuerpo": null, "carrera": null,
+     "posicion": {"x": null, "y": null, "z": null}, "direccion_empuje": null, "cabezal": {"ancho": null, "alto": null},
+     "portico": {"ancho": null, "alto": null}, "t_avance_s": null, "t_retroceso_s": null},
+    {"id": "CX", "salida_plc": null, "tipo": null, "diametro_o_perfil": null, "largo_cuerpo": null, "carrera": null,
+     "posicion": {"x": null, "y": null, "z": null}, "direccion_empuje": null, "cabezal": {"ancho": null, "alto": null},
+     "t_avance_s": null, "t_retroceso_s": null}
+  ],
+  "sensores": [
+    {"id": "P1", "entrada_plc": null, "tipo": null, "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null},
+    {"id": "P2", "entrada_plc": null, "tipo": null, "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null},
+    {"id": "P3", "entrada_plc": null, "tipo": null, "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null},
+    {"id": "P4", "entrada_plc": null, "tipo": null, "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null},
+    {"id": "P5", "entrada_plc": null, "tipo": "OMRON E3FB-TP11", "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null},
+    {"id": "P6", "entrada_plc": null, "tipo": "fotoelectrico con reflector", "posicion": {"x": null, "y": null, "z": null}, "direccion_haz": null, "alcance": null}
+  ],
+  "puntos_proceso": {
+    "entrada": {"x": null, "y": null},
+    "lectura_frente_CW": {"x": null, "y": null},
+    "reingreso_entre_P4_P5": {"x": null, "y": null},
+    "retiro_junto_MA": {"x": null, "y": null},
+    "recogida_robot": {"x": null, "y": null, "z": null},
+    "destino_caja_negra": {"x": null, "y": null, "z": null}
+  },
+  "cajas": {
+    "negra": {"largo": null, "ancho": null, "alto": null, "peso_g": null, "acabado": null},
+    "blanca": {"largo": null, "ancho": null, "alto": null, "peso_g": null, "acabado": null}
+  },
+  "pinza": {"tipo": null, "apertura_abierta": null, "apertura_cerrada": null, "largo_desde_brida": null, "salida_robot_DO": null},
+  "camaras": [
+    {"id": "cenital", "posicion": {"x": null, "y": null, "z": null}, "mira_hacia": null, "campo_en_banda": {"largo": null, "ancho": null}},
+    {"id": "frontal", "posicion": {"x": null, "y": null, "z": null}, "mira_hacia": null, "campo_en_banda": {"largo": null, "ancho": null}}
+  ]
+}

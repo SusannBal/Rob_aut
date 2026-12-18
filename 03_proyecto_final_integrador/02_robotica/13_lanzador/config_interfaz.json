@@ -1,0 +1,9 @@
+{
+ "camaras": "1",
+ "forzado": true,
+ "sin_probar": true,
+ "recojo": "actual",
+ "dejado": "directa",
+ "modo": "real",
+ "velocidad": 20
+}

@@ -1,0 +1,1512 @@
+Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+[09:40:55] PLC conectado desde 192.168.125.30:52329
+[09:40:55] PLC -> PC : -
+[09:40:55] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[09:41:05] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:41:15] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:41:25] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.12 s
+[09:41:35] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.13 s
+[09:41:45] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.18 s
+[09:41:55] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:42:05] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[09:42:15] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=5, hueco máx=1.15 s
+[09:42:26] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:42:36] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.22 s
+[09:42:46] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.16 s
+[09:42:56] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+[09:43:06] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.09 s
+[09:43:16] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.14 s
+[09:43:26] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.07 s
+[09:43:36] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:43:46] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.09 s
+[09:43:56] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.22 s
+[09:44:06] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:44:16] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[09:44:26] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.15 s
+[09:44:36] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.13 s
+[09:44:46] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+[09:44:56] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:45:06] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:45:16] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=1, hueco máx=1.03 s
+[09:45:26] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:45:36] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=0, hueco máx=0.17 s
+[09:45:46] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.09 s
+[09:45:56] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:46:06] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:46:17] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:46:27] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.06 s
+[09:46:29] PLC -> PC : ['Emergencia']
+[09:46:37] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[09:46:47] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.14 s
+[09:46:57] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:47:07] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:47:17] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[09:47:27] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.22 s
+[09:47:37] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.13 s
+[09:47:47] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:47:57] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.06 s
+[09:48:07] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:48:17] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.05 s
+[09:48:27] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:48:37] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.10 s
+[09:48:47] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[09:48:57] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:49:07] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:49:17] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:49:27] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[09:49:37] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:49:47] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.13 s
+[09:49:57] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[09:50:08] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.13 s
+[09:50:18] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:50:28] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:50:38] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[09:50:48] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[09:50:58] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:51:08] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.13 s
+[09:51:18] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[09:51:28] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:51:38] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=2, hueco máx=1.14 s
+[09:51:48] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=5, hueco máx=1.06 s
+[09:51:58] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.05 s
+[09:52:08] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.06 s
+[09:52:18] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[09:52:28] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.05 s
+[09:52:38] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=5, hueco máx=1.17 s
+[09:52:48] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[09:52:58] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:53:08] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=0, hueco máx=0.21 s
+[09:53:18] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:53:28] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[09:53:38] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.09 s
+[09:53:39] PLC -> PC : -
+[09:53:48] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.15 s
+[09:53:58] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:54:08] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[09:54:18] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:54:28] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.07 s
+[09:54:38] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:54:49] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.05 s
+[09:54:59] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:55:09] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=5, hueco máx=1.18 s
+[09:55:19] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:55:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:55:39] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:55:49] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.06 s
+[09:55:59] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:56:09] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.13 s
+[09:56:19] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.13 s
+[09:56:29] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:56:39] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:56:49] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[09:56:59] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=4, hueco máx=1.16 s
+[09:57:09] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=4, hueco máx=1.18 s
+[09:57:19] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.18 s
+[09:57:29] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.14 s
+[09:57:39] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:57:49] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[09:57:59] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[09:58:09] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[09:58:20] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.08 s
+[09:58:30] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+[09:58:40] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[09:58:50] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.05 s
+[09:59:00] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[09:59:10] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.07 s
+[09:59:20] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.07 s
+[09:59:30] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.07 s
+[09:59:40] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.06 s
+[09:59:50] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:00:00] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:00:10] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:00:20] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:00:30] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:00:40] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.08 s
+[10:00:50] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=0, hueco máx=0.21 s
+[10:01:00] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:01:10] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:01:20] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.06 s
+[10:01:30] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:01:40] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:01:50] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:02:00] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:02:10] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:02:20] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:02:30] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:02:41] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:02:51] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:03:01] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.18 s
+[10:03:11] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:03:21] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.16 s
+[10:03:31] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.07 s
+[10:03:41] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:03:51] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:04:01] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:04:11] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:04:21] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:04:31] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:04:41] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:04:51] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:05:01] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.20 s
+[10:05:11] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:05:21] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.16 s
+[10:05:31] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:05:42] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:05:52] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.08 s
+[10:06:02] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:06:12] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:06:22] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:06:32] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.20 s
+[10:06:42] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:06:52] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:07:02] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.10 s
+[10:07:12] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.06 s
+[10:07:22] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:07:32] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.19 s
+[10:07:34] conexión cerrada
+[10:09:08] PLC conectado desde 192.168.125.30:58558
+[10:09:08] PLC -> PC : -
+[10:09:08] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[10:09:18] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:09:28] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.22 s
+[10:09:38] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.11 s
+[10:09:48] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:09:58] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:10:08] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:10:18] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:10:28] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:10:38] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:10:49] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:10:59] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:11:09] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:11:19] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:11:29] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:11:39] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:11:49] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.08 s
+[10:11:59] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.43 s
+[10:12:09] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=4, hueco máx=1.09 s
+[10:12:19] estadística 10 s: tramas del PLC=37 (~3.7/s), huecos>0.3 s=4, hueco máx=1.18 s
+[10:12:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=4, hueco máx=1.05 s
+[10:12:39] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:12:49] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:12:59] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:13:09] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:13:19] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[10:13:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.10 s
+[10:13:39] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:13:49] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:13:59] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:14:09] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:14:19] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:14:29] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:14:39] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:14:49] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:15:00] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:15:10] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=4, hueco máx=1.16 s
+[10:15:20] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:15:23] PLC -> PC : ['Emergencia']
+[10:15:30] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:15:40] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:15:50] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:16:00] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:16:10] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:16:20] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:16:30] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:16:40] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:16:50] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.08 s
+[10:17:00] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:17:10] estadística 10 s: tramas del PLC=32 (~3.2/s), huecos>0.3 s=6, hueco máx=1.14 s
+[10:17:20] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.10 s
+[10:17:30] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.10 s
+[10:17:40] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.16 s
+[10:17:50] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:18:00] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:18:10] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:18:20] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:18:30] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:18:40] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:18:42] PLC -> PC : -
+[10:18:50] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:19:01] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:19:11] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:19:19] PLC -> PC : ['Emergencia']
+[10:19:21] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:19:31] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[10:19:41] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=4, hueco máx=1.18 s
+[10:19:51] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.07 s
+[10:20:01] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:20:11] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:20:21] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:20:31] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:20:41] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:20:51] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:21:01] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:21:11] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:21:21] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:21:31] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:21:41] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:21:51] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:22:01] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:22:11] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:22:21] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:22:32] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:22:42] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:22:52] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:23:02] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:23:12] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=6, hueco máx=1.09 s
+[10:23:22] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:23:32] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.22 s
+[10:23:42] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:23:52] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:24:02] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:24:12] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.17 s
+[10:24:22] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:24:32] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=0, hueco máx=0.22 s
+[10:24:42] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:24:52] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.19 s
+[10:25:02] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=0, hueco máx=0.26 s
+[10:25:12] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.06 s
+[10:25:22] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:25:32] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:25:42] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:25:52] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:26:02] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.20 s
+[10:26:10] PLC -> PC : -
+[10:26:12] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[10:26:23] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.11 s
+[10:26:33] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.19 s
+[10:26:33] PLC -> PC : ['CajaEnLectura']
+[10:26:33] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[10:26:33] PLC -> PC : ['Emergencia']
+[10:26:33] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[10:26:43] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:26:53] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:27:03] estadística 10 s: tramas del PLC=37 (~3.7/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:27:13] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:27:23] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.13 s
+[10:27:33] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:27:43] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:27:53] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:28:03] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:28:13] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.07 s
+[10:28:23] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:28:33] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:28:43] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:28:53] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:29:03] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:29:13] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:29:23] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:29:33] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=4, hueco máx=1.07 s
+[10:29:43] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=5, hueco máx=1.13 s
+[10:29:53] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:30:03] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:30:14] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:30:24] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=5, hueco máx=1.17 s
+[10:30:34] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:30:44] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:30:54] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:31:04] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:31:14] estadística 10 s: tramas del PLC=28 (~2.8/s), huecos>0.3 s=6, hueco máx=1.21 s
+[10:31:24] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:31:34] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=0, hueco máx=0.21 s
+[10:31:44] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:31:54] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:32:04] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:32:14] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.16 s
+[10:32:24] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:32:34] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:32:44] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:32:54] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:33:04] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:33:14] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.06 s
+[10:33:24] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:33:34] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:33:45] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:33:55] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.04 s
+[10:34:05] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:34:15] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:34:25] estadística 10 s: tramas del PLC=35 (~3.5/s), huecos>0.3 s=5, hueco máx=1.08 s
+[10:34:35] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:34:45] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:34:55] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:35:05] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.09 s
+[10:35:15] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:35:25] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:35:35] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:35:45] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:35:55] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:36:05] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:36:15] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.20 s
+[10:36:25] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:36:35] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:36:45] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.06 s
+[10:36:55] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[10:37:05] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.15 s
+[10:37:15] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:37:26] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:37:36] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.14 s
+[10:37:46] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:37:56] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:38:06] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:38:16] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.05 s
+[10:38:26] estadística 10 s: tramas del PLC=34 (~3.4/s), huecos>0.3 s=6, hueco máx=1.14 s
+[10:38:36] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:38:46] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=4, hueco máx=1.15 s
+[10:38:56] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:39:06] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:39:16] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:39:26] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=1, hueco máx=1.13 s
+[10:39:36] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=6, hueco máx=1.14 s
+[10:39:46] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:39:56] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:40:06] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:40:16] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:40:27] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:40:37] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.10 s
+[10:40:47] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:40:57] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:41:07] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:41:17] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.16 s
+[10:41:27] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.07 s
+[10:41:37] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:41:47] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:41:57] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:42:07] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[10:42:17] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:42:27] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:42:37] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.21 s
+[10:42:47] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.14 s
+[10:42:57] estadística 10 s: tramas del PLC=34 (~3.4/s), huecos>0.3 s=5, hueco máx=1.12 s
+[10:43:07] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.17 s
+[10:43:17] estadística 10 s: tramas del PLC=38 (~3.8/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:43:27] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:43:37] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:43:47] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.08 s
+[10:43:58] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:44:08] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:44:18] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:44:28] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[10:44:35] PLC -> PC : -
+[10:44:38] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:44:48] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.07 s
+[10:44:58] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.08 s
+[10:45:08] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:45:18] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:45:28] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:45:38] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.06 s
+[10:45:48] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.17 s
+[10:45:58] estadística 10 s: tramas del PLC=33 (~3.3/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:46:08] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=4, hueco máx=1.18 s
+[10:46:18] estadística 10 s: tramas del PLC=33 (~3.3/s), huecos>0.3 s=6, hueco máx=1.19 s
+[10:46:28] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:46:38] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:46:48] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.05 s
+[10:46:58] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:47:09] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=0, hueco máx=0.21 s
+[10:47:19] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.18 s
+[10:47:29] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:47:39] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:47:49] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:47:59] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.06 s
+[10:48:00] PLC -> PC : ['CajaEnLectura']
+[10:48:00] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[10:48:01] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[10:48:02] PLC -> PC : ['ResultadoRecibido']
+[10:48:02] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[10:48:03] PLC -> PC : -
+[10:48:03] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[10:48:09] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:48:19] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:48:29] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:48:39] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:48:49] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.07 s
+[10:48:59] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:49:09] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=4, hueco máx=1.24 s
+[10:49:19] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:49:29] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:49:39] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:49:49] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:49:59] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:50:09] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:50:19] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.07 s
+[10:50:29] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=3, hueco máx=1.16 s
+[10:50:40] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.14 s
+[10:50:50] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.23 s
+[10:51:00] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:51:10] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.13 s
+[10:51:20] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[10:51:21] PLC -> PC : ['CajaEnLectura']
+[10:51:21] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[10:51:22] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[10:51:22] PLC -> PC : ['ResultadoRecibido']
+[10:51:22] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[10:51:23] PLC -> PC : -
+[10:51:23] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[10:51:30] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=1, hueco máx=1.16 s
+[10:51:40] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:51:50] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.06 s
+[10:52:00] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.10 s
+[10:52:10] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:52:20] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:52:30] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.16 s
+[10:52:40] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[10:52:50] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.06 s
+[10:53:00] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:53:10] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=4, hueco máx=1.22 s
+[10:53:20] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+[10:53:30] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:53:40] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:53:51] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:54:01] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.09 s
+[10:54:11] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[10:54:21] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.16 s
+[10:54:31] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:54:41] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[10:54:51] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:55:01] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:55:11] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:55:21] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:55:31] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:55:41] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.09 s
+[10:55:51] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.15 s
+[10:55:59] PLC -> PC : ['CajaEnLectura']
+[10:55:59] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[10:56:01] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[10:56:01] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:56:01] PLC -> PC : ['ResultadoRecibido']
+[10:56:01] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[10:56:01] PLC -> PC : -
+[10:56:01] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[10:56:11] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.17 s
+[10:56:21] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:56:31] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:56:41] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.15 s
+[10:56:51] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:57:01] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[10:57:11] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.13 s
+[10:57:21] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.13 s
+[10:57:31] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.05 s
+[10:57:41] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.19 s
+[10:57:52] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.14 s
+[10:58:02] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.06 s
+[10:58:12] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.11 s
+[10:58:22] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.16 s
+[10:58:32] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.16 s
+[10:58:42] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.08 s
+[10:58:52] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[10:59:02] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.15 s
+[10:59:12] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.13 s
+[10:59:22] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[10:59:32] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[10:59:42] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.04 s
+[10:59:52] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:00:02] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.07 s
+[11:00:12] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:00:22] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:00:32] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=0, hueco máx=0.23 s
+[11:00:42] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:00:52] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.06 s
+[11:01:02] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:01:12] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.09 s
+[11:01:22] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:01:32] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:01:43] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=4, hueco máx=1.17 s
+[11:01:53] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:02:03] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:02:13] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:02:23] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:02:33] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:02:43] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:02:53] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.10 s
+[11:03:03] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:03:13] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:03:23] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:03:33] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:03:43] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:03:53] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:04:03] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.15 s
+[11:04:13] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:04:23] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.15 s
+[11:04:33] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.06 s
+[11:04:43] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:04:53] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.07 s
+[11:05:03] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:05:13] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.21 s
+[11:05:23] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:05:33] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:05:43] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:05:54] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:06:04] estadística 10 s: tramas del PLC=36 (~3.6/s), huecos>0.3 s=6, hueco máx=1.14 s
+[11:06:14] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.04 s
+[11:06:24] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:06:34] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[11:06:44] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:06:54] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:07:04] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[11:07:14] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:07:24] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:07:34] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:07:44] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.14 s
+[11:07:54] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.03 s
+[11:08:04] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:08:14] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:08:24] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.06 s
+[11:08:34] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:08:44] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.17 s
+[11:08:54] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.04 s
+[11:09:04] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:09:14] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=0, hueco máx=0.23 s
+[11:09:24] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.16 s
+[11:09:34] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.06 s
+[11:09:45] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.09 s
+[11:09:55] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:10:05] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.08 s
+[11:10:15] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:10:25] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:10:35] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:10:45] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.04 s
+[11:10:55] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:11:05] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:11:15] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:11:25] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:11:35] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:11:45] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:11:55] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:12:05] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.23 s
+[11:12:15] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:12:25] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:12:35] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:12:45] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[11:12:55] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.09 s
+[11:13:05] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:13:15] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[11:13:26] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.06 s
+[11:13:36] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:13:46] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.16 s
+[11:13:56] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.19 s
+[11:14:06] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:14:16] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.08 s
+[11:14:26] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.17 s
+[11:14:36] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=5, hueco máx=1.16 s
+[11:14:46] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:14:56] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:15:06] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:15:16] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.07 s
+[11:15:26] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:15:36] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:15:46] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.23 s
+[11:15:56] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:16:06] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:16:16] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:16:26] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.06 s
+[11:16:36] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:16:46] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.06 s
+[11:16:56] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:17:07] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.09 s
+[11:17:17] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.09 s
+[11:17:27] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.09 s
+[11:17:37] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:17:47] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:17:57] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:18:07] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=5, hueco máx=1.18 s
+[11:18:17] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:18:27] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.05 s
+[11:18:37] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:18:47] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:18:57] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.15 s
+[11:19:07] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.17 s
+[11:19:17] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:19:27] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.16 s
+[11:19:37] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:19:47] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.11 s
+[11:19:57] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:20:07] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.15 s
+[11:20:17] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:20:21] conexión cerrada
+[11:29:19] PLC conectado desde 192.168.125.30:64414
+[11:29:19] PLC -> PC : -
+[11:29:19] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[11:29:29] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:29:39] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:29:49] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=2, hueco máx=1.12 s
+[11:29:59] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:30:09] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:30:19] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.08 s
+[11:30:29] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:30:39] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=6, hueco máx=1.20 s
+[11:30:49] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:30:59] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.09 s
+[11:31:10] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:31:20] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.08 s
+[11:31:30] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:31:40] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:31:50] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.09 s
+[11:32:00] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.17 s
+[11:32:10] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:32:20] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.09 s
+[11:32:30] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:32:40] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.13 s
+[11:32:50] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:33:00] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.08 s
+[11:33:10] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:33:20] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:33:30] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.13 s
+[11:33:41] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.17 s
+[11:33:51] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.07 s
+[11:34:01] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:34:11] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:34:21] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.15 s
+[11:34:31] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.06 s
+[11:34:41] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:34:51] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:35:01] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:35:11] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.16 s
+[11:35:21] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:35:31] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.10 s
+[11:35:41] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:35:51] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:36:01] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:36:11] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.05 s
+[11:36:21] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.08 s
+[11:36:32] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:36:42] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:36:52] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:37:02] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.17 s
+[11:37:12] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:37:22] estadística 10 s: tramas del PLC=34 (~3.4/s), huecos>0.3 s=7, hueco máx=1.15 s
+[11:37:32] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.18 s
+[11:37:42] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.20 s
+[11:37:52] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:38:02] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:38:12] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:38:22] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:38:32] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:38:42] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:38:52] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:39:02] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:39:12] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+[11:39:22] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:39:32] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:39:42] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:39:52] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:40:02] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:40:12] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:40:22] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.14 s
+[11:40:33] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:40:43] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:40:53] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:41:03] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:41:13] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+[11:41:23] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:41:33] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.36 s
+[11:41:43] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:41:48] conexión cerrada
+[11:41:50] PLC conectado desde 192.168.125.30:50635
+[11:41:50] conexión cerrada
+[11:41:53] PLC conectado desde 192.168.125.30:50856
+[11:41:53] conexión cerrada
+[11:41:55] PLC conectado desde 192.168.125.30:51733
+[11:41:55] PLC -> PC : -
+[11:41:55] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[11:42:05] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.08 s
+[11:42:15] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:42:25] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.24 s
+[11:42:35] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.07 s
+[11:42:45] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:42:55] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:43:05] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:43:15] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:43:25] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:43:35] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:43:45] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:43:55] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.05 s
+[11:44:05] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.05 s
+[11:44:15] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=5, hueco máx=1.05 s
+[11:44:25] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:44:35] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:44:45] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:44:56] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:45:06] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:45:16] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.03 s
+[11:45:26] estadística 10 s: tramas del PLC=39 (~3.9/s), huecos>0.3 s=6, hueco máx=1.13 s
+[11:45:36] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:45:46] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:45:56] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:46:06] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:46:16] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:46:26] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.17 s
+[11:46:36] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:46:46] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.07 s
+[11:46:56] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=4, hueco máx=1.11 s
+[11:47:06] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:47:16] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:47:26] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.09 s
+[11:47:36] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+[11:47:46] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.13 s
+[11:47:56] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:48:06] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:48:16] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.07 s
+[11:48:26] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:48:36] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:48:47] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:48:57] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[11:49:07] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.19 s
+[11:49:17] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:49:27] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:49:37] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.17 s
+[11:49:47] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=4, hueco máx=1.13 s
+[11:49:57] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:50:07] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.10 s
+[11:50:17] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=0, hueco máx=0.17 s
+[11:50:27] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:50:37] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.06 s
+[11:50:47] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:50:57] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:51:07] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:51:17] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.07 s
+[11:51:27] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:51:37] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:51:47] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:51:57] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.14 s
+[11:52:08] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:52:18] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:52:28] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=0, hueco máx=0.21 s
+[11:52:38] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:52:48] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:52:58] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:53:08] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.06 s
+[11:53:18] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.08 s
+[11:53:28] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:53:38] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:53:48] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[11:53:58] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:54:08] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:54:18] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:54:28] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:54:38] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:54:48] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:54:59] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:55:09] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:55:19] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:55:29] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.15 s
+[11:55:39] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.18 s
+[11:55:49] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[11:55:59] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:56:09] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:56:19] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.05 s
+[11:56:29] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[11:56:39] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:56:49] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.10 s
+[11:56:59] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.04 s
+[11:57:09] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.06 s
+[11:57:19] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.14 s
+[11:57:29] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.05 s
+[11:57:39] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:57:49] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.14 s
+[11:57:59] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[11:58:09] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:58:14] PLC -> PC : ['CajaEnLectura']
+[11:58:14] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[11:58:16] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[11:58:16] PLC -> PC : ['ResultadoRecibido']
+[11:58:16] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[11:58:17] PLC -> PC : -
+[11:58:17] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[11:58:19] estadística 10 s: tramas del PLC=52 (~5.2/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:58:29] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[11:58:39] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+[11:58:50] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.09 s
+[11:59:00] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[11:59:10] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.06 s
+[11:59:20] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.15 s
+[11:59:30] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[11:59:40] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.05 s
+[11:59:50] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:00:00] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:00:10] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.08 s
+[12:00:20] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.07 s
+[12:00:30] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:00:40] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[12:00:50] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:01:00] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:01:10] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:01:20] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:01:30] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:01:40] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:01:50] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:02:01] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:02:11] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:02:21] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=0, hueco máx=0.20 s
+[12:02:31] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:02:41] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:02:51] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:03:01] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:03:11] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:03:21] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:03:31] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:03:41] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:03:51] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:04:01] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:04:11] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.15 s
+[12:04:21] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.08 s
+[12:04:31] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:04:41] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:04:51] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.14 s
+[12:05:01] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:05:11] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:05:21] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:05:32] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=2, hueco máx=1.18 s
+[12:05:42] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:05:52] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:06:02] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.19 s
+[12:06:12] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:06:22] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:06:29] PLC -> PC : ['CajaEnLectura']
+[12:06:29] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:06:31] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:06:32] PLC -> PC : ['ResultadoRecibido']
+[12:06:32] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:06:32] PLC -> PC : -
+[12:06:32] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:06:32] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:06:42] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.20 s
+[12:06:52] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:07:02] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:07:12] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:07:22] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:07:32] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:07:42] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=0, hueco máx=0.19 s
+[12:07:52] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:08:02] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:08:12] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.10 s
+[12:08:22] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:08:32] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:08:42] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:08:53] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[12:09:03] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[12:09:13] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:09:23] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:09:33] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:09:43] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:09:53] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=0, hueco máx=0.22 s
+[12:10:03] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:10:13] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.17 s
+[12:10:23] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:10:33] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:10:43] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.10 s
+[12:10:53] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:11:03] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:11:13] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.14 s
+[12:11:23] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:11:33] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:11:43] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+[12:11:53] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.17 s
+[12:12:03] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.10 s
+[12:12:13] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.15 s
+[12:12:23] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:12:33] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.14 s
+[12:12:43] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.21 s
+[12:12:52] PC -> PLC : ['FueraDeZona']  (estado robot: idle)
+[12:12:53] estadística 10 s: tramas del PLC=21 (~2.1/s), huecos>0.3 s=5, hueco máx=1.08 s
+[12:12:58] conexión cerrada
+[12:13:00] PLC conectado desde 192.168.125.30:55000
+[12:13:00] conexión cerrada
+[12:13:02] PLC conectado desde 192.168.125.30:49245
+[12:13:02] conexión cerrada
+[12:13:05] PLC conectado desde 192.168.125.30:62301
+[12:13:05] conexión cerrada
+[12:13:07] PLC conectado desde 192.168.125.30:51002
+[12:13:07] conexión cerrada
+[12:13:09] PLC conectado desde 192.168.125.30:63253
+[12:13:09] conexión cerrada
+[12:13:11] PLC conectado desde 192.168.125.30:52165
+[12:13:11] conexión cerrada
+[12:13:13] PLC conectado desde 192.168.125.30:61214
+[12:13:13] conexión cerrada
+[12:13:15] PLC conectado desde 192.168.125.30:63542
+[12:13:15] conexión cerrada
+[12:13:17] PLC conectado desde 192.168.125.30:59001
+[12:13:17] conexión cerrada
+[12:13:19] PLC conectado desde 192.168.125.30:52335
+[12:13:19] conexión cerrada
+[12:13:22] PLC conectado desde 192.168.125.30:50841
+[12:13:22] conexión cerrada
+[12:13:24] PLC conectado desde 192.168.125.30:59481
+[12:13:24] PLC -> PC : -
+[12:13:24] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:13:34] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+[12:13:44] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.24 s
+[12:13:54] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:14:04] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:14:14] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=4, hueco máx=1.04 s
+[12:14:24] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:14:34] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.35 s
+[12:14:44] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=4, hueco máx=1.29 s
+[12:14:54] estadística 10 s: tramas del PLC=45 (~4.5/s), huecos>0.3 s=4, hueco máx=1.17 s
+[12:15:04] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:15:14] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:15:24] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:15:34] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:15:44] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:15:54] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.10 s
+[12:16:04] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:16:14] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:16:24] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:16:34] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:16:45] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:16:55] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:17:05] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=0, hueco máx=0.22 s
+[12:17:15] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:17:25] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.06 s
+[12:17:35] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:17:45] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:17:50] PLC -> PC : ['CajaEnLectura']
+[12:17:50] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:17:52] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:17:52] PLC -> PC : ['ResultadoRecibido']
+[12:17:52] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:17:52] PLC -> PC : -
+[12:17:52] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:17:55] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.13 s
+[12:18:05] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:18:15] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:18:25] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.12 s
+[12:18:35] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:18:45] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:18:55] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:19:05] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:19:15] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:19:25] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.04 s
+[12:19:35] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:19:45] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:19:55] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.09 s
+[12:20:05] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.13 s
+[12:20:15] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:20:25] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:20:35] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:20:45] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:20:56] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:21:06] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:21:16] estadística 10 s: tramas del PLC=42 (~4.2/s), huecos>0.3 s=5, hueco máx=1.13 s
+[12:21:26] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:21:36] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:21:46] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:21:56] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:22:06] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:22:16] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.22 s
+[12:22:26] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:22:34] PLC -> PC : ['CajaEnLectura']
+[12:22:34] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:22:35] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:22:36] PLC -> PC : ['ResultadoRecibido']
+[12:22:36] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:22:36] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:22:36] PLC -> PC : -
+[12:22:36] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:22:46] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+[12:22:56] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.04 s
+[12:23:06] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.06 s
+[12:23:16] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:23:26] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:23:36] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:23:46] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.16 s
+[12:23:56] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:24:06] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:24:16] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.07 s
+[12:24:27] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:24:37] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:24:47] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:24:57] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:25:07] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:25:17] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:25:27] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.07 s
+[12:25:37] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:25:41] PLC -> PC : ['CajaEnLectura']
+[12:25:41] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:25:42] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:25:42] PLC -> PC : ['ResultadoRecibido']
+[12:25:42] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:25:43] PLC -> PC : -
+[12:25:43] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:25:47] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:25:57] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:26:07] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.14 s
+[12:26:17] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.08 s
+[12:26:27] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:26:37] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:26:47] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.07 s
+[12:26:57] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.09 s
+[12:27:07] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:27:17] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:27:27] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:27:37] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.10 s
+[12:27:48] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:27:58] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:28:08] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:28:18] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.08 s
+[12:28:24] PLC -> PC : ['ModoCiclico']
+[12:28:28] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.06 s
+[12:28:38] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=5, hueco máx=1.04 s
+[12:28:48] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:28:58] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:29:08] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:29:18] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:29:28] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:29:34] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:29:34] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:29:36] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:29:36] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:29:36] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:29:36] PLC -> PC : ['ModoCiclico']
+[12:29:36] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:29:38] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:29:48] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.16 s
+[12:29:58] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:30:05] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:30:05] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:30:06] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:30:06] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:30:06] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:30:07] PLC -> PC : ['ModoCiclico']
+[12:30:07] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:30:08] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:30:18] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.15 s
+[12:30:28] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:30:38] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:30:48] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:30:56] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:30:56] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:30:57] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:30:58] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:30:58] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:30:58] PLC -> PC : ['ModoCiclico']
+[12:30:58] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:30:58] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:31:08] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.07 s
+[12:31:18] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:31:28] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.20 s
+[12:31:34] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:31:34] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:31:36] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:31:36] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:31:36] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:31:36] PLC -> PC : ['ModoCiclico']
+[12:31:36] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:31:38] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.13 s
+[12:31:48] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:31:59] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.08 s
+[12:32:09] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:32:19] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:32:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:32:39] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:32:49] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:32:59] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:33:09] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:33:19] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:33:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:33:39] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:33:49] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:33:59] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:34:09] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:34:19] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:34:25] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:34:25] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:34:27] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:34:27] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:34:27] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:34:27] PLC -> PC : ['ModoCiclico']
+[12:34:28] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:34:29] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:34:39] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:34:49] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:34:59] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.05 s
+[12:35:09] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.04 s
+[12:35:19] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:35:29] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.06 s
+[12:35:39] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:35:50] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:36:00] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:36:10] estadística 10 s: tramas del PLC=35 (~3.5/s), huecos>0.3 s=6, hueco máx=1.17 s
+[12:36:20] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:36:27] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:36:27] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:36:28] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:36:28] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:36:28] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:36:28] PLC -> PC : ['ModoCiclico']
+[12:36:29] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:36:30] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.16 s
+[12:36:40] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.06 s
+[12:36:50] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.22 s
+[12:37:00] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.08 s
+[12:37:10] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:37:20] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=4, hueco máx=1.07 s
+[12:37:30] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=4, hueco máx=1.05 s
+[12:37:40] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.10 s
+[12:37:50] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:38:00] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:38:10] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:38:20] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:38:30] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:38:41] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.12 s
+[12:38:51] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.15 s
+[12:39:01] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=0, hueco máx=0.22 s
+[12:39:11] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:39:21] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:39:31] estadística 10 s: tramas del PLC=33 (~3.3/s), huecos>0.3 s=5, hueco máx=1.17 s
+[12:39:34] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:39:34] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:39:36] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:39:36] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:39:36] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:39:37] PLC -> PC : ['ModoCiclico']
+[12:39:37] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:39:41] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:39:51] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:40:01] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:40:11] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:40:21] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.11 s
+[12:40:21] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:40:21] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:40:23] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:40:23] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:40:23] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:40:23] PLC -> PC : ['ModoCiclico']
+[12:40:23] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:40:31] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:40:41] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:40:51] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.07 s
+[12:41:01] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:41:03] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:41:03] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:41:04] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:41:04] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:41:04] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:41:05] PLC -> PC : ['ModoCiclico']
+[12:41:05] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:41:11] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:41:21] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:41:31] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:41:42] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:41:52] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:42:02] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:42:12] estadística 10 s: tramas del PLC=43 (~4.3/s), huecos>0.3 s=5, hueco máx=1.05 s
+[12:42:22] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:42:32] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:42:42] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:42:52] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:42:58] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:42:58] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:43:00] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:43:01] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:43:01] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:43:02] PLC -> PC : ['ModoCiclico']
+[12:43:02] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:43:02] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:43:12] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:43:22] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.16 s
+[12:43:32] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:43:42] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:43:52] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:44:02] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.06 s
+[12:44:12] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.13 s
+[12:44:22] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:44:32] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:44:42] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:44:52] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:45:02] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.07 s
+[12:45:08] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:45:08] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:45:09] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:45:10] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:45:10] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:45:10] PLC -> PC : ['ModoCiclico']
+[12:45:10] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:45:12] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.14 s
+[12:45:22] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:45:32] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:45:42] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.07 s
+[12:45:52] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:46:02] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:46:12] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.06 s
+[12:46:23] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:46:33] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:46:43] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:46:53] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:47:03] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.08 s
+[12:47:13] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:47:23] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:47:33] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:47:43] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:47:46] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+[12:47:46] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:47:47] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:47:48] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+[12:47:48] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:47:48] PLC -> PC : ['ModoCiclico']
+[12:47:48] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:47:53] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:48:03] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:48:13] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+[12:48:23] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:48:33] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.13 s
+[12:48:43] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.08 s
+[12:48:53] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.03 s
+[12:49:03] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:49:09] PLC -> PC : -
+[12:49:13] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:49:23] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:49:33] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:49:43] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:49:53] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:50:03] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.20 s
+[12:50:13] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.15 s
+[12:50:24] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:50:32] PLC -> PC : ['CajaEnLectura']
+[12:50:32] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:50:33] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:50:34] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:50:34] PLC -> PC : ['ResultadoRecibido']
+[12:50:34] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:50:34] PLC -> PC : -
+[12:50:34] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:50:44] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:50:54] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:51:04] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:51:14] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:51:24] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:51:34] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:51:44] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:51:54] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:52:04] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:52:14] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:52:24] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.15 s
+[12:52:34] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.05 s
+[12:52:44] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=2, hueco máx=1.14 s
+[12:52:54] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:53:04] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:53:14] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:53:24] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:53:34] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.04 s
+[12:53:44] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.15 s
+[12:53:54] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:54:05] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:54:15] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=3, hueco máx=1.10 s
+[12:54:25] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[12:54:29] PLC -> PC : ['CajaEnLectura']
+[12:54:29] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:54:30] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:54:30] PLC -> PC : ['ResultadoRecibido']
+[12:54:30] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:54:31] PLC -> PC : -
+[12:54:31] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:54:35] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.07 s
+[12:54:45] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:54:55] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:55:05] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[12:55:15] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=3, hueco máx=1.13 s
+[12:55:25] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=4, hueco máx=1.08 s
+[12:55:35] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:55:45] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.06 s
+[12:55:55] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.16 s
+[12:56:05] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[12:56:15] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:56:25] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:56:35] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:56:45] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.04 s
+[12:56:55] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:57:05] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[12:57:15] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.15 s
+[12:57:21] PLC -> PC : ['CajaEnLectura']
+[12:57:21] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:57:23] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:57:23] PLC -> PC : ['ResultadoRecibido']
+[12:57:23] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:57:23] PLC -> PC : -
+[12:57:23] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:57:26] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.13 s
+[12:57:36] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:57:46] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:57:56] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.15 s
+[12:58:06] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[12:58:16] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.21 s
+[12:58:26] estadística 10 s: tramas del PLC=41 (~4.1/s), huecos>0.3 s=5, hueco máx=1.14 s
+[12:58:36] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:58:46] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+[12:58:56] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[12:59:06] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.12 s
+[12:59:07] PLC -> PC : ['CajaEnLectura']
+[12:59:07] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[12:59:08] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[12:59:09] PLC -> PC : ['ResultadoRecibido']
+[12:59:09] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[12:59:09] PLC -> PC : -
+[12:59:09] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[12:59:16] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.09 s
+[12:59:26] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.08 s
+[12:59:36] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.19 s
+[12:59:46] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=3, hueco máx=1.14 s
+[12:59:56] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=5, hueco máx=1.16 s
+[13:00:06] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.07 s
+[13:00:16] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:00:27] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.05 s
+[13:00:37] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.13 s
+[13:00:47] estadística 10 s: tramas del PLC=51 (~5.1/s), huecos>0.3 s=4, hueco máx=1.06 s
+[13:00:57] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:01:03] PLC -> PC : ['CajaEnLectura']
+[13:01:03] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[13:01:04] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[13:01:04] PLC -> PC : ['ResultadoRecibido']
+[13:01:04] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[13:01:05] PLC -> PC : -
+[13:01:05] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[13:01:07] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:01:17] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=3, hueco máx=1.14 s
+[13:01:27] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=1, hueco máx=1.03 s
+[13:01:37] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[13:01:47] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.16 s
+[13:01:57] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=0, hueco máx=0.22 s
+[13:02:07] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:02:17] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:02:27] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:02:37] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:02:47] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:02:57] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:03:07] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:03:17] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:03:27] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.14 s
+[13:03:37] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:03:47] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:03:57] estadística 10 s: tramas del PLC=49 (~4.9/s), huecos>0.3 s=4, hueco máx=1.14 s
+[13:04:08] estadística 10 s: tramas del PLC=59 (~5.9/s), huecos>0.3 s=3, hueco máx=1.05 s
+[13:04:15] PC -> PLC : ['FueraDeZona']  (estado robot: idle)
+[13:04:18] estadística 10 s: tramas del PLC=23 (~2.3/s), huecos>0.3 s=2, hueco máx=1.35 s
+[13:04:22] conexión cerrada
+[13:04:24] PLC conectado desde 192.168.125.30:51504
+[13:04:24] conexión cerrada
+[13:04:26] PLC conectado desde 192.168.125.30:63509
+[13:04:26] conexión cerrada
+[13:04:28] PLC conectado desde 192.168.125.30:53818
+[13:04:28] conexión cerrada
+[13:04:30] PLC conectado desde 192.168.125.30:60236
+[13:04:31] conexión cerrada
+[13:04:33] PLC conectado desde 192.168.125.30:60814
+[13:04:33] conexión cerrada
+[13:04:35] PLC conectado desde 192.168.125.30:61585
+[13:04:35] conexión cerrada
+[13:04:37] PLC conectado desde 192.168.125.30:63417
+[13:04:37] conexión cerrada
+[13:04:39] PLC conectado desde 192.168.125.30:62051
+[13:04:39] conexión cerrada
+[13:04:41] PLC conectado desde 192.168.125.30:57080
+[13:04:41] PLC -> PC : -
+[13:04:41] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[13:04:51] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.14 s
+[13:05:01] estadística 10 s: tramas del PLC=46 (~4.6/s), huecos>0.3 s=5, hueco máx=1.06 s
+[13:05:11] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=3, hueco máx=1.09 s
+[13:05:21] estadística 10 s: tramas del PLC=44 (~4.4/s), huecos>0.3 s=4, hueco máx=1.06 s
+[13:05:31] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:05:41] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=5, hueco máx=1.23 s
+[13:05:52] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[13:06:02] estadística 10 s: tramas del PLC=50 (~5.0/s), huecos>0.3 s=4, hueco máx=1.13 s
+[13:06:12] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.14 s
+[13:06:22] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:06:32] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[13:06:42] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.10 s
+[13:06:52] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=2, hueco máx=1.08 s
+[13:07:02] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.07 s
+[13:07:12] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:07:22] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:07:32] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+[13:07:42] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.05 s
+[13:07:52] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.04 s
+[13:08:02] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:08:12] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[13:08:22] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:08:32] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.13 s
+[13:08:42] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.10 s
+[13:08:52] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:09:02] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=3, hueco máx=1.04 s
+[13:09:12] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[13:09:20] PLC -> PC : ['CajaEnLectura']
+[13:09:20] PC -> PLC : ['Listo']  (estado robot: leyendo)
+[13:09:21] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+[13:09:22] PLC -> PC : ['ResultadoRecibido']
+[13:09:22] PC -> PLC : ['Listo']  (estado robot: limpiando)
+[13:09:22] PLC -> PC : -
+[13:09:22] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[13:09:22] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.07 s
+[13:09:32] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:09:42] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=1, hueco máx=1.06 s
+[13:09:52] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+[13:10:03] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:10:13] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:10:23] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.05 s
+[13:10:33] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=0, hueco máx=0.21 s
+[13:10:43] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=0, hueco máx=0.20 s
+[13:10:53] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.05 s
+[13:11:03] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=1, hueco máx=1.05 s
+[13:11:13] estadística 10 s: tramas del PLC=48 (~4.8/s), huecos>0.3 s=4, hueco máx=1.14 s
+[13:11:23] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:11:33] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.04 s
+[13:11:43] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.05 s
+[13:11:53] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.06 s
+[13:12:03] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:12:13] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=2, hueco máx=1.17 s
+[13:12:23] estadística 10 s: tramas del PLC=58 (~5.8/s), huecos>0.3 s=3, hueco máx=1.05 s
+[13:12:33] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=3, hueco máx=1.14 s
+[13:12:43] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s
+[13:12:53] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:13:03] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=0, hueco máx=0.19 s
+[13:13:13] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:13:23] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+[13:13:33] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[13:13:43] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=0, hueco máx=0.21 s
+[13:13:53] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.04 s
+[13:14:03] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+[13:14:09] PLC -> PC : ['ModoCiclico']
+[13:14:13] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.15 s
+[13:16:24] estadística 10 s: tramas del PLC=40 (~4.0/s), huecos>0.3 s=2, hueco máx=94.53 s
+[13:16:24] PLC conectado desde 192.168.125.30:54404
+[13:16:28] conexión cerrada
+[13:16:28] conexión cerrada
+[13:16:28] PLC conectado desde 192.168.125.30:54391
+[13:16:28] PLC conectado desde 192.168.125.30:57250
+[13:16:28] conexión cerrada
+[13:16:28] conexión cerrada
+[13:16:29] PLC conectado desde 192.168.125.30:54161
+[13:16:29] conexión cerrada
+[13:16:31] PLC conectado desde 192.168.125.30:60086
+[13:16:31] conexión cerrada
+[13:16:33] PLC conectado desde 192.168.125.30:54755
+[13:16:33] conexión cerrada
+[13:16:35] PLC conectado desde 192.168.125.30:53560
+[13:16:35] conexión cerrada
+[13:16:37] PLC conectado desde 192.168.125.30:62276
+[13:16:37] conexión cerrada
+[13:16:39] PLC conectado desde 192.168.125.30:62695
+[13:16:39] conexión cerrada
+[13:16:41] PLC conectado desde 192.168.125.30:57167
+[13:16:42] conexión cerrada
+[13:16:44] PLC conectado desde 192.168.125.30:57053
+[13:16:44] conexión cerrada
+[13:16:46] PLC conectado desde 192.168.125.30:53370
+[13:16:46] conexión cerrada
+[13:16:48] PLC conectado desde 192.168.125.30:55368
+[13:16:48] conexión cerrada
+[13:16:50] PLC conectado desde 192.168.125.30:51062
+[13:16:50] conexión cerrada
+[13:16:58] PLC conectado desde 192.168.125.30:64895
+[13:16:58] conexión cerrada
+[13:17:00] PLC conectado desde 192.168.125.30:65251
+[13:17:00] conexión cerrada
+[13:17:03] PLC conectado desde 192.168.125.30:56023
+[13:17:03] conexión cerrada
+[13:17:05] PLC conectado desde 192.168.125.30:65317
+[13:17:05] PLC -> PC : -
+[13:17:05] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[13:17:05] PLC -> PC : ['ModoCiclico']
+[13:17:15] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:17:25] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+[13:17:35] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=2, hueco máx=1.14 s
+[13:17:45] estadística 10 s: tramas del PLC=56 (~5.6/s), huecos>0.3 s=3, hueco máx=1.13 s

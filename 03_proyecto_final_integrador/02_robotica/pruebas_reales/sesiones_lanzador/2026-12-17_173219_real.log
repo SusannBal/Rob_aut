@@ -1,0 +1,10 @@
+17:32:19 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/16_regalo/regalo_web.py --puerto 9200 --no-abrir --real --velocidad 10
+17:32:20 ATENCION: SECUENCIA REGALO con el BRAZO REAL. Docente presente, zona libre (J1 gira hasta 109 grados hacia la izquierda), aire a 4 bar y una mano en la seta. Sin camara ni PLC.
+17:32:20 VELOCIDAD programada: 10 % de la ficha
+17:32:20 PANEL REGALO (REAL) en http://127.0.0.1:9200
+17:32:20 [17:32:20] panel listo · modo real · brazo en inicio_retraido · pinza abierta
+17:32:35 [17:32:35] Volver a pose inicial · desde inicio_retraido: gira J5 · 3 ordenes
+17:33:05 [17:33:05] Volver a pose inicial: listo en 30.1 s (pose_inicial_regalo)
+17:34:26 [lanzador] enviando SIGINT (Ctrl+C) al grupo 15983
+17:34:27 panel regalo cerrado
+17:34:27 [lanzador] termino con codigo 0 (detenido desde el lanzador)

@@ -1,0 +1,6 @@
+23:36:50 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 25 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+23:36:50 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+23:36:50 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+23:36:50 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+23:36:50 NO se pudo programar la velocidad 25 %: POST vvPcVel: HTTP 403; código -1073445862: rws_resource_rapid_symbol_data.cpp[895] ERROR: rws_component_rapid.cpp[406]: org_code: -2 new_code: 0xc004841a;  code:-1073445862 icode:-1. En manual hace falta RMMP aceptado en el FlexPendant.
+23:36:50 [lanzador] termino con codigo 1 (inesperado)

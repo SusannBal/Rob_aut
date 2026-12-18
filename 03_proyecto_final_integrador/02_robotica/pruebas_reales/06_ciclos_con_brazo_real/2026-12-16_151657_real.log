@@ -1,0 +1,165 @@
+15:16:57 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 20 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+15:16:57 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+15:16:57 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+15:16:57 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+15:16:57 VELOCIDAD programada: 20.0 % de la ficha ABB (tope del GO de hoy: 50.0).
+15:16:57 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+15:16:57 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+15:16:57 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+15:16:57 camaras: abiertas ['cam1']
+15:16:57 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+15:16:57 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+15:16:57 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+15:16:57 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+15:16:57 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+15:16:58 [15:16:58] PLC conectado desde 192.168.125.30:62382
+15:16:58 [15:16:58] PLC -> PC : -
+15:16:58 [15:16:58] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:17:07 [15:17:07] POSE INICIAL (interfaz): el brazo ya esta en la pose inicial
+15:17:07 [15:17:07] robot REARMADO por el operador
+15:17:08 [15:17:08] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:17:18 [15:17:18] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+15:17:28 [15:17:28] estadística 10 s: tramas del PLC=95 (~9.5/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:17:29 [15:17:29] PLC -> PC : ['Emergencia']
+15:17:33 [15:17:33] PLC -> PC : -
+15:17:38 [15:17:38] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:17:45 [15:17:45] PLC -> PC : ['ModoCiclico']
+15:17:48 [15:17:48] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:17:52 [15:17:52] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:17:52 [15:17:52] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:17:53 [15:17:53] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:17:53 [15:17:53] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:17:54 [15:17:54] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:17:54 [15:17:54] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:17:54 [15:17:54] PLC -> PC : ['ModoCiclico']
+15:17:54 [15:17:54] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:17:58 [15:17:58] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+15:18:08 [15:18:08] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.14 s
+15:18:17 [15:18:17] PLC -> PC : ['ModoCiclico', 'Emergencia']
+15:18:18 [15:18:18] PLC -> PC : ['ModoCiclico']
+15:18:18 [15:18:18] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.14 s
+15:18:26 [15:18:26] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:18:26 [15:18:26] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:18:27 [15:18:27] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:18:27 [15:18:27] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:18:28 [15:18:28] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:18:28 [15:18:28] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:18:28 [15:18:28] PLC -> PC : ['ModoCiclico']
+15:18:28 [15:18:28] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:18:28 [15:18:28] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:18:38 [15:18:38] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:18:48 [15:18:48] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:18:58 [15:18:58] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:19:08 [15:19:08] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.01 s
+15:19:18 [15:19:18] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.01 s
+15:19:19 [15:19:19] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:19:19 [15:19:19] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:19:20 [15:19:20] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:19:20 [15:19:20] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:19:21 [15:19:21] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:19:21 [15:19:21] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:19:21 [15:19:21] PLC -> PC : ['ModoCiclico']
+15:19:21 [15:19:21] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:19:28 [15:19:28] estadística 10 s: tramas del PLC=95 (~9.5/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:19:37 [15:19:37] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:19:37 [15:19:37] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:19:38 [15:19:38] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:19:38 [15:19:38] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:19:38 [15:19:38] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+15:19:38 [15:19:38] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:19:38 [15:19:38] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:19:38 [15:19:38] PLC -> PC : ['ModoCiclico']
+15:19:38 [15:19:38] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:19:48 [15:19:48] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:19:55 [15:19:55] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:19:55 [15:19:55] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:19:56 [15:19:56] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:19:56 [15:19:56] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:19:56 [15:19:56] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:19:56 [15:19:56] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:19:56 [15:19:56] PLC -> PC : ['ModoCiclico']
+15:19:57 [15:19:57] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:19:58 [15:19:58] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:20:08 [15:20:08] estadística 10 s: tramas del PLC=85 (~8.5/s), huecos>0.3 s=1, hueco máx=1.02 s
+15:20:14 [15:20:14] PLC -> PC : ['CajaEnLectura', 'ModoCiclico']
+15:20:14 [15:20:14] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:20:16 [15:20:16] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=si | brazo=no actua
+15:20:16 [15:20:16] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:20:16 [15:20:16] PLC -> PC : ['ModoCiclico', 'ResultadoRecibido']
+15:20:16 [15:20:16] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:20:16 [15:20:16] PLC -> PC : ['ModoCiclico']
+15:20:16 [15:20:16] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:20:19 [15:20:19] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:20:29 [15:20:29] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+15:20:34 [15:20:34] PLC -> PC : ['ModoCiclico', 'Emergencia']
+15:20:35 [15:20:35] PLC -> PC : ['ModoCiclico']
+15:20:36 [15:20:36] PLC -> PC : -
+15:20:39 [15:20:39] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:20:46 [15:20:46] PLC -> PC : ['CajaEnLectura']
+15:20:46 [15:20:46] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:20:48 [15:20:48] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=- | ciclico=no | brazo=no actua
+15:20:48 [15:20:48] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+15:20:48 [15:20:48] PLC -> PC : ['ResultadoRecibido']
+15:20:48 [15:20:48] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:20:48 [15:20:48] PLC -> PC : -
+15:20:48 [15:20:48] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:20:49 [15:20:49] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:20:59 [15:20:59] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:21:09 [15:21:09] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:21:16 [15:21:16] PLC -> PC : ['CajaEnLectura']
+15:21:16 [15:21:16] PC -> PLC : ['Listo']  (estado robot: leyendo)
+15:21:17 [15:21:17] LECTURA -> PLC: NEGRO (ResNegro) | giro=-3 | centro=[312, 243] | ciclico=no | brazo=ACTUA
+15:21:17 [15:21:17] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+15:21:17 [15:21:17] PLC -> PC : ['ResultadoRecibido']
+15:21:17 [15:21:17] PC -> PLC : ['Listo']  (estado robot: limpiando)
+15:21:18 [15:21:18] PLC -> PC : -
+15:21:19 [15:21:19] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:21:20 [SOBRE-CAJA REAL] caja con giro -3 grados -> J6 = 2.8; ~17 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+15:21:20 [SOBRE-CAJA REAL] centrado por camara: caja en pixel (312, 243) -> hover desplazado dx=+15.5 mm, dy=+0.1 mm
+15:21:20 [PINZA] DO7 = 0
+15:21:21 [SOBRE-CAJA REAL] al hover: recorrido continuo, 2 puntos sin paradas
+15:21:22 [SOBRE-CAJA REAL] al hover: J=[5.5, 25.8, -33.8, 0.0, 79.9, 1.4]
+15:21:25 [SOBRE-CAJA REAL] al hover: J=[11.0, 51.6, -67.6, 0.0, 84.8, 2.8]
+15:21:25 [SOBRE-CAJA REAL] sobre la caja: espero 3 s antes de bajar 35 mm
+15:21:28 [SOBRE-CAJA REAL] bajada vertical 35 mm: J=[11.0, 43.1, -46.4, 0.0, 71.9, 2.8]
+15:21:29 [15:21:29] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+15:21:29 [SOBRE-CAJA REAL] abajo: CERRAR la pinza
+15:21:29 [PINZA] DO7 = 1
+15:21:31 [SOBRE-CAJA REAL] levantar y llevar a un costado: recorrido continuo, 6 puntos sin paradas
+15:21:32 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[11.4, 52.8, -75.5, -0.1, 91.3, 2.8]
+15:21:33 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-17.7, 32.6, -50.3, -0.1, 85.9, 1.9]
+15:21:35 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-46.9, 12.3, -25.1, -0.0, 80.4, 0.9]
+15:21:36 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-76.0, -8.0, 0.0, -0.0, 75.0, 0.0]
+15:21:38 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-76.0, 22.2, -17.8, -0.0, 75.0, 0.0]
+15:21:39 [15:21:39] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:21:40 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-76.0, 52.3, -35.6, -0.0, 75.0, 0.0]
+15:21:40 [SOBRE-CAJA REAL] en la pose de soltar: espero 2 s
+15:21:41 [15:21:41] FALLA DEL ROBOT: enlace perdido o emergencia durante el retiro
+15:21:41 [15:21:41] PLC -> PC : ['Emergencia']
+15:21:41 [15:21:41] PC -> PLC : -  (estado robot: falla_robot)
+15:21:41 [15:21:41] PARO: esperando a que se libere el paro/emergencia del PLC…
+15:21:43 [15:21:43] PLC -> PC : -
+15:21:46 [15:21:46] PARO liberado | caja negra a la vista: no | lleva la caja: continua al destino, la suelta y vuelve
+15:21:49 [15:21:49] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:21:59 [15:21:59] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:22:09 [15:22:09] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:22:19 [15:22:19] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:22:29 [15:22:29] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:22:39 [15:22:39] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.01 s
+15:22:49 [15:22:49] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:22:59 [15:22:59] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:23:09 [15:23:09] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:23:19 [15:23:19] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+15:23:29 [15:23:29] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:23:39 [15:23:39] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.01 s
+15:23:49 [15:23:49] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=2, hueco máx=1.11 s
+15:24:00 [15:24:00] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:24:10 [15:24:10] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.01 s
+15:24:20 [15:24:20] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+15:24:30 [15:24:30] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.14 s
+15:24:40 [15:24:40] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:24:50 [15:24:50] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:24:53 [lanzador] enviando SIGINT (Ctrl+C) al grupo 170308
+15:25:00 [15:25:00] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:25:01 [lanzador] enviando SIGTERM al grupo 170308
+15:25:01 [lanzador] termino con codigo -15 (detenido desde el lanzador)

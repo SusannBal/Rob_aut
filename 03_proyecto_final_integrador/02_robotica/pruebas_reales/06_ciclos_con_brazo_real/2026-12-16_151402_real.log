@@ -1,0 +1,38 @@
+15:14:02 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+15:14:03 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+15:14:03 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+15:14:03 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+15:14:03 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+15:14:03 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+15:14:03 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+15:14:03 camaras: abiertas ['cam1']
+15:14:03 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+15:14:03 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+15:14:03 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+15:14:03 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+15:14:03 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+15:14:04 [15:14:04] PLC conectado desde 192.168.125.30:62734
+15:14:04 [15:14:04] PLC -> PC : -
+15:14:04 [15:14:04] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+15:14:14 [15:14:14] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:14:24 [15:14:24] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:14:34 [15:14:34] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:14:44 [15:14:44] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+15:14:45 [15:14:45] PLC -> PC : ['Emergencia']
+15:14:50 [15:14:50] PLC -> PC : -
+15:14:54 [15:14:54] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.02 s
+15:15:04 [15:15:04] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=2, hueco máx=1.04 s
+15:15:14 [15:15:14] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+15:15:24 [15:15:24] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+15:15:34 [15:15:34] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:15:44 [15:15:44] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+15:15:47 [15:15:47] PLC -> PC : ['Emergencia']
+15:15:52 [15:15:52] PLC -> PC : -
+15:15:54 [15:15:54] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.14 s
+15:16:04 [15:16:04] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:16:14 [15:16:14] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:16:24 [15:16:24] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:16:34 [15:16:34] estadística 10 s: tramas del PLC=93 (~9.3/s), huecos>0.3 s=0, hueco máx=0.12 s
+15:16:35 [lanzador] enviando SIGINT (Ctrl+C) al grupo 167327
+15:16:43 [lanzador] enviando SIGTERM al grupo 167327
+15:16:43 [lanzador] termino con codigo -15 (detenido desde el lanzador)

@@ -1,0 +1,5 @@
+Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+[17:26:34] PLC conectado desde 192.168.125.30:51396
+[17:26:34] PLC -> PC : -
+[17:26:34] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[17:27:12] PC -> PLC : ['FueraDeZona']  (estado robot: idle)

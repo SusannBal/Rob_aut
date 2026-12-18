@@ -1,0 +1,110 @@
+// REEMPLAZADO por la versión completa en GUIA_WINDOWS_TIA_ENLACE_TCP.md (sección 4). Este archivo queda solo como borrador antiguo.
+// =====================================================================
+// BORRADOR SIN COMPILAR NI PROBAR. Revisar nombres y parámetros en TIA Portal.
+// FB_Comm_PC: enlace TCP con la PC (cliente activo) para las 10 señales del robot.
+// Trama de 4 bytes [0x5A, seq, bits, chk], chk = 0x5A XOR seq XOR bits.
+// Ver 10_puente_tcp/README.md para el protocolo y las pruebas del lado PC.
+// Instrucciones Open User Communication: TCON, TSEND, TRCV (comprobar versión/parámetros
+// en TIA V20 con FW V4.6 de la CPU 1212C).
+// =====================================================================
+FUNCTION_BLOCK "FB_Comm_PC"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      HW_ID : HW_ANY;                // ID de hardware de la interfaz PROFINET de la CPU
+      IP_PC : Array[1..4] of Byte := [192, 168, 125, 50];   // IP de la laptop Ubuntu en la red del PLC (medido 2026-12-09)
+      PuertoPC : UInt := 2000;
+      CajaEnLectura : Bool;          // PLC_CajaEnLectura
+      ModoCiclico : Bool;            // PLC_ModoCiclico
+      ResultadoRecibido : Bool;      // PLC_ResultadoRecibido
+      Emergencia : Bool;             // PLC_Emergencia
+      T_Latido : Time := T#100ms;
+      T_Enlace : Time := T#500ms;
+   END_VAR
+   VAR_OUTPUT
+      EnlaceOK : Bool;
+      RB_Listo : Bool;
+      RB_ResNegro : Bool;
+      RB_ResBlanco : Bool;
+      RB_ResNoSeguro : Bool;
+      RB_RetiroCompleto : Bool;
+      RB_FueraDeZona : Bool;
+      ErrChecksum : Bool;
+   END_VAR
+   VAR
+      Con : TCON_IP_v4;              // estructura de conexión (llenar en el primer ciclo)
+      iTCON : TCON;
+      iTSEND : TSEND;
+      iTRCV : TRCV;
+      tTx : TON_TIME;
+      tRx : TON_TIME;
+      txBuf : Array[0..3] of Byte;
+      rxBuf : Array[0..3] of Byte;
+      seq : Byte;
+      conectar : Bool := TRUE;
+      conectado : Bool;
+      enviar : Bool;
+      init : Bool;
+      bits : Byte;
+      fallosChk : USInt;
+   END_VAR
+
+BEGIN
+// 1) Parámetros de la conexión (una vez)
+IF NOT #init THEN
+    #Con.InterfaceId := #HW_ID;
+    #Con.ID := W#16#1;
+    #Con.ConnectionType := B#16#0B;      // TCP
+    #Con.ActiveEstablished := TRUE;      // el PLC inicia la conexión
+    #Con.RemoteAddress.ADDR[1] := #IP_PC[1]; #Con.RemoteAddress.ADDR[2] := #IP_PC[2];
+    #Con.RemoteAddress.ADDR[3] := #IP_PC[3]; #Con.RemoteAddress.ADDR[4] := #IP_PC[4];
+    #Con.RemotePort := #PuertoPC;
+    #Con.LocalPort := 0;
+    #init := TRUE;
+END_IF;
+
+// 2) Conexión: reintenta mientras no esté conectado
+#iTCON(REQ := #conectar AND NOT #conectado, ID := W#16#1, CONNECT := #Con);
+IF #iTCON.DONE THEN #conectado := TRUE; END_IF;
+IF #iTCON.ERROR THEN #conectado := FALSE; END_IF;
+
+// 3) Latido de envío cada T_Latido (si hay conexión)
+#tTx(IN := #conectado AND NOT #tTx.Q, PT := #T_Latido);
+IF #tTx.Q THEN
+    #bits := 0;
+    IF #CajaEnLectura THEN #bits := #bits OR 16#01; END_IF;
+    IF #ModoCiclico THEN #bits := #bits OR 16#02; END_IF;
+    IF #ResultadoRecibido THEN #bits := #bits OR 16#04; END_IF;
+    IF #Emergencia THEN #bits := #bits OR 16#08; END_IF;
+    #seq := #seq + 1;
+    #txBuf[0] := 16#5A; #txBuf[1] := #seq; #txBuf[2] := #bits;
+    #txBuf[3] := #txBuf[0] XOR #txBuf[1] XOR #txBuf[2];
+    #enviar := TRUE;
+END_IF;
+// TSEND: enlazar #txBuf (4 bytes) en DATA/LEN := 4 al armar la llamada en TIA
+// #iTSEND(REQ := #enviar, ID := W#16#1, LEN := 4, DATA := #txBuf);
+// IF #iTSEND.DONE OR #iTSEND.ERROR THEN #enviar := FALSE; END_IF;
+
+// 4) Recepción de 4 bytes (longitud fija). Si la trama no cuadra, contar fallos y reconectar.
+// #iTRCV(EN_R := #conectado, ID := W#16#1, LEN := 4, DATA := #rxBuf);
+// IF #iTRCV.NDR THEN
+//    IF #rxBuf[0] = 16#5A AND (#rxBuf[3] = (#rxBuf[0] XOR #rxBuf[1] XOR #rxBuf[2])) THEN
+//        #bits := #rxBuf[2];
+//        #RB_Listo := (#bits AND 16#01) <> 0;          #RB_ResNegro := (#bits AND 16#02) <> 0;
+//        #RB_ResBlanco := (#bits AND 16#04) <> 0;      #RB_ResNoSeguro := (#bits AND 16#08) <> 0;
+//        #RB_RetiroCompleto := (#bits AND 16#10) <> 0; #RB_FueraDeZona := (#bits AND 16#20) <> 0;
+//        #fallosChk := 0; #tRx(IN := FALSE, PT := #T_Enlace);   // reinicia el vigilante
+//    ELSE
+//        #fallosChk := #fallosChk + 1; #ErrChecksum := TRUE;
+//        IF #fallosChk >= 3 THEN #conectado := FALSE; /* desconectar con TDISCON y reintentar */ END_IF;
+//    END_IF;
+// END_IF;
+
+// 5) Vigilante: sin trama válida en T_Enlace = enlace perdido; las señales RB_* se ponen a FALSE
+#tRx(IN := #conectado, PT := #T_Enlace);
+#EnlaceOK := #conectado AND NOT #tRx.Q;
+IF NOT #EnlaceOK THEN
+    #RB_Listo := FALSE; #RB_ResNegro := FALSE; #RB_ResBlanco := FALSE; #RB_ResNoSeguro := FALSE;
+    #RB_RetiroCompleto := FALSE; #RB_FueraDeZona := FALSE;
+END_IF;
+END_FUNCTION_BLOCK

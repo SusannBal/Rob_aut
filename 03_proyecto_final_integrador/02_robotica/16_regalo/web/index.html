@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secuencia regalo · ABB IRB 120</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><strong>Secuencia regalo</strong><span class="sub">solo brazo · sin cámara ni PLC</span></div>
+    <div class="chips">
+      <span class="chip" id="chModo"><i></i>—</span>
+      <span class="chip" id="chLugar"><i></i>—</span>
+      <span class="chip" id="chPinza"><i></i>—</span>
+      <span class="chip" id="chHoriz"><i></i>—</span>
+    </div>
+    <div class="acciones">
+      <button class="btn parar" id="bParar" title="Tecla Esc">PARAR</button>
+    </div>
+  </header>
+  <div id="franja" class="franja" hidden></div>
+
+  <main class="pantalla">
+    <div class="col">
+      <section class="tarjeta">
+        <div class="titulo"><h2>Secuencia</h2><span class="nota" id="nProg"></span></div>
+        <button class="btn sugerido" id="bSiguiente" disabled>—</button>
+        <div class="barraprog" id="prog" hidden><div id="progIn"></div></div>
+        <ol class="pasos" id="pasos"></ol>
+        <p class="nota">Cada paso comprueba desde dónde sale el brazo; los que no se pueden hacer ahora están apagados y dicen por qué.
+          PARAR detiene entre órdenes (la orden en curso termina). La seta cableada sigue siendo la parada de seguridad.</p>
+      </section>
+      <section class="tarjeta">
+        <div class="titulo"><h2>Eventos</h2></div>
+        <ul class="eventos" id="eventos"></ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="tarjeta">
+        <div class="titulo"><h2>Brazo</h2><span class="nota" id="nDonde"></span></div>
+        <div class="vistas">
+          <figure><canvas id="cvArriba" width="320" height="320" aria-label="Vista desde arriba del brazo"></canvas><figcaption>desde arriba (x hacia arriba)</figcaption></figure>
+          <figure><canvas id="cvLado" width="320" height="320" aria-label="Vista lateral del brazo"></canvas><figcaption>de costado (radio · altura)</figcaption></figure>
+        </div>
+        <table class="juntas"><thead><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th></tr></thead>
+          <tbody><tr><th>°</th><td id="j0"></td><td id="j1"></td><td id="j2"></td><td id="j3"></td><td id="j4"></td><td id="j5"></td></tr></tbody></table>
+        <dl class="datos">
+          <div><dt>Punta (mm)</dt><dd id="dPunta">—</dd></div>
+          <div><dt>Pinza respecto a la horizontal</dt><dd id="dHoriz">—</dd></div>
+          <div><dt>σ<sub>min</sub></dt><dd id="dSigma">—</dd></div>
+          <div><dt>Velocidad</dt><dd id="dVel">—</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <form method="dialog">
+      <h2 id="dlgTit"></h2>
+      <p id="dlgTxt"></p>
+      <ul class="checks" id="dlgChecks"></ul>
+      <div class="dlgbtns"><button class="btn" value="no">Cancelar</button><button class="btn ir" value="si" id="dlgSi">Ejecutar</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

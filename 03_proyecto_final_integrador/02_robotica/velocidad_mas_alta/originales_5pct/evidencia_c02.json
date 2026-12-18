@@ -1,0 +1,579 @@
+{
+  "version": 2,
+  "ok": true,
+  "fecha_utc": "2026-12-14T17:59:31.482943+00:00",
+  "ip": "192.168.125.1",
+  "modos": [
+    "AUTO"
+  ],
+  "huella_modulo": "5f0feff6545497197264a5856529b2fe3b9da02f4240f40a337e8f632cbc9ad6",
+  "vlim_deg_s": [
+    12.5,
+    12.5,
+    12.5,
+    16.0,
+    16.0,
+    21.0
+  ],
+  "k_pico": 2.5,
+  "delta_deg": 3.0,
+  "ventana_s": 0.1,
+  "metodo": "posiciones RWS /rw/motionsystem/mechunits/ROB_1/jointtarget, diferencia finita",
+  "movimientos": [
+    {
+      "junta": 1,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "junta": 2,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "junta": 3,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "junta": 4,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "junta": 5,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "junta": 6,
+      "ok": true,
+      "resumen": true
+    },
+    {
+      "desde_deg": [
+        11.6097,
+        -5.5386,
+        -46.6325,
+        -0.0923,
+        75.3959,
+        -33.6187
+      ],
+      "hasta_deg": [
+        14.6097,
+        -5.5386,
+        -46.6325,
+        -0.0923,
+        75.3959,
+        -33.6187
+      ],
+      "t_esperado_s": 0.6,
+      "t_rapid_s": 0.600061,
+      "duracion_observada_s": 0.639,
+      "vmax_deg_s": [
+        5.18,
+        0.002,
+        0.003,
+        0.005,
+        0.0,
+        0.0
+      ],
+      "muestras": 56,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.036,
+      "periodo_max_s": 0.0475,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 1,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        14.6105,
+        -5.5389,
+        -46.6321,
+        -0.0918,
+        75.3959,
+        -33.6187
+      ],
+      "hasta_deg": [
+        11.6097,
+        -5.5386,
+        -46.6325,
+        -0.0923,
+        75.3959,
+        -33.6187
+      ],
+      "t_esperado_s": 0.6002,
+      "t_rapid_s": 0.600028,
+      "duracion_observada_s": 0.64,
+      "vmax_deg_s": [
+        5.109,
+        0.002,
+        0.002,
+        0.005,
+        0.003,
+        0.004
+      ],
+      "muestras": 56,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.036,
+      "periodo_max_s": 0.0511,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 1,
+      "tramo": "vuelta"
+    },
+    {
+      "desde_deg": [
+        11.6095,
+        -5.539,
+        -46.6319,
+        -0.0923,
+        75.3962,
+        -33.6189
+      ],
+      "hasta_deg": [
+        11.6095,
+        -2.539,
+        -46.6319,
+        -0.0918,
+        75.3962,
+        -33.6192
+      ],
+      "t_esperado_s": 0.6,
+      "t_rapid_s": 0.600002,
+      "duracion_observada_s": 0.648,
+      "vmax_deg_s": [
+        0.002,
+        5.088,
+        0.009,
+        0.005,
+        0.003,
+        0.004
+      ],
+      "muestras": 56,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0363,
+      "periodo_max_s": 0.0514,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 2,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -2.5383,
+        -46.6317,
+        -0.0923,
+        75.3962,
+        -33.6189
+      ],
+      "hasta_deg": [
+        11.6095,
+        -5.539,
+        -46.6319,
+        -0.0918,
+        75.3962,
+        -33.6192
+      ],
+      "t_esperado_s": 0.6001,
+      "t_rapid_s": 0.600015,
+      "duracion_observada_s": 0.619,
+      "vmax_deg_s": [
+        0.003,
+        5.119,
+        0.009,
+        0.005,
+        0.003,
+        0.004
+      ],
+      "muestras": 56,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0362,
+      "periodo_max_s": 0.0496,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 2,
+      "tramo": "vuelta"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.5398,
+        -46.6321,
+        -0.0918,
+        75.3959,
+        -33.6192
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.5398,
+        -43.6321,
+        -0.0923,
+        75.3962,
+        -33.6189
+      ],
+      "t_esperado_s": 0.6,
+      "t_rapid_s": 0.600017,
+      "duracion_observada_s": 0.614,
+      "vmax_deg_s": [
+        0.002,
+        0.012,
+        5.257,
+        0.005,
+        0.003,
+        0.004
+      ],
+      "muestras": 55,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0364,
+      "periodo_max_s": 0.0584,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 3,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.5401,
+        -43.63,
+        -0.0918,
+        75.3959,
+        -33.6192
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.5398,
+        -46.6321,
+        -0.0923,
+        75.3962,
+        -33.6189
+      ],
+      "t_esperado_s": 0.6004,
+      "t_rapid_s": 0.600086,
+      "duracion_observada_s": 0.625,
+      "vmax_deg_s": [
+        0.002,
+        0.011,
+        5.183,
+        0.005,
+        0.003,
+        0.004
+      ],
+      "muestras": 56,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0365,
+      "periodo_max_s": 0.0502,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 3,
+      "tramo": "vuelta"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.5398,
+        -46.6339,
+        -0.0918,
+        75.3959,
+        -33.6192
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.5398,
+        -46.6339,
+        2.9077,
+        75.3962,
+        -33.6192
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.496,
+      "vmax_deg_s": [
+        0.003,
+        0.002,
+        0.004,
+        6.445,
+        0.003,
+        0.004
+      ],
+      "muestras": 47,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0367,
+      "periodo_max_s": 0.0708,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 4,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.54,
+        -46.6334,
+        2.9151,
+        75.3959,
+        -33.6189
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.5398,
+        -46.6339,
+        -0.0923,
+        75.3962,
+        -33.6192
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.53,
+      "vmax_deg_s": [
+        0.003,
+        0.0,
+        0.002,
+        6.257,
+        0.003,
+        0.004
+      ],
+      "muestras": 48,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0363,
+      "periodo_max_s": 0.0511,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 4,
+      "tramo": "vuelta"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        75.3959,
+        -33.6192
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        78.3962,
+        -33.6189
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.527,
+      "vmax_deg_s": [
+        0.002,
+        0.0,
+        0.003,
+        0.013,
+        6.251,
+        0.004
+      ],
+      "muestras": 48,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0361,
+      "periodo_max_s": 0.0498,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 5,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.54,
+        -46.6343,
+        -0.0963,
+        78.4031,
+        -33.6192
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        75.3962,
+        -33.6189
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.51,
+      "vmax_deg_s": [
+        0.002,
+        0.0,
+        0.003,
+        0.005,
+        6.278,
+        0.004
+      ],
+      "muestras": 47,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0367,
+      "periodo_max_s": 0.0569,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 5,
+      "tramo": "vuelta"
+    },
+    {
+      "desde_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        75.3891,
+        -33.6189
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        75.3891,
+        -30.6189
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.498,
+      "vmax_deg_s": [
+        0.002,
+        0.0,
+        0.0,
+        0.005,
+        0.008,
+        6.295
+      ],
+      "muestras": 48,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0365,
+      "periodo_max_s": 0.0485,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 6,
+      "tramo": "ida"
+    },
+    {
+      "desde_deg": [
+        11.6099,
+        -5.54,
+        -46.634,
+        -0.0993,
+        75.3912,
+        -30.6127
+      ],
+      "hasta_deg": [
+        11.6101,
+        -5.54,
+        -46.634,
+        -0.0988,
+        75.3891,
+        -33.6189
+      ],
+      "t_esperado_s": 0.5,
+      "t_rapid_s": 0.5,
+      "duracion_observada_s": 0.514,
+      "vmax_deg_s": [
+        0.002,
+        0.0,
+        0.003,
+        0.005,
+        0.005,
+        6.286
+      ],
+      "muestras": 47,
+      "errores_lectura": 0,
+      "periodo_medio_s": 0.0366,
+      "periodo_max_s": 0.0542,
+      "ok_velocidad": true,
+      "ok_tiempo_rapid": true,
+      "ok": true,
+      "junta": 6,
+      "tramo": "vuelta"
+    }
+  ],
+  "juntas": [
+    {
+      "junta": 1,
+      "ok": true
+    },
+    {
+      "junta": 2,
+      "ok": true
+    },
+    {
+      "junta": 3,
+      "ok": true
+    },
+    {
+      "junta": 4,
+      "ok": true
+    },
+    {
+      "junta": 5,
+      "ok": true
+    },
+    {
+      "junta": 6,
+      "ok": true
+    }
+  ],
+  "t_zona_s": 0.2,
+  "streaming": {
+    "junta": 6,
+    "delta_deg": 3.0,
+    "puntos": 8,
+    "desde_deg": [
+      11.6099,
+      -5.54,
+      -46.634,
+      -0.0993,
+      75.3894,
+      -33.6246
+    ],
+    "t_esperado_total_s": 2.0576,
+    "duracion_observada_s": 2.113,
+    "codigos": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "espera_acuse_max_s": 1.099,
+    "mensaje": "recorrido continuo de 8 puntos: llegada confirmada (falta 0.024°, espera máx. de acuse 1.10 s)",
+    "vmax_deg_s": [
+      0.002,
+      0.0,
+      0.003,
+      0.005,
+      0.003,
+      8.81
+    ],
+    "muestras": 90,
+    "errores_lectura": 0,
+    "ok_envio": true,
+    "ok_velocidad": true,
+    "ok_tiempo": true,
+    "ok_zonas": true,
+    "ok": true
+  }
+}

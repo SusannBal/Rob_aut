@@ -1,0 +1,125 @@
+17:46:22 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/lanzar_par.py --puerto 2000 -- /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 127.0.0.1 --puerto 2000 --robot transporte-seco --actuar-con negro --pinza seco --pinza-senal DO7 --pinza-tipo mono --clasificador camara --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+17:46:22 Brazo AUTONOMO en SECO: la vision dispara el recorrido pero NO se mueve nada.
+17:46:22 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+17:46:22 camaras: abiertas ['cam1']
+17:46:22 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+17:46:22 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+17:46:22 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+17:46:22 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+17:46:22 Escuchando en 127.0.0.1:2000 (PLC = cliente). Ctrl+C para salir.
+17:46:22 [17:46:22] PLC conectado desde 127.0.0.1:33052
+17:46:22 [17:46:22] conexión cerrada
+17:46:22 [17:46:22] PLC conectado desde 127.0.0.1:33058
+17:46:22 [plc simulado] conectado a 127.0.0.1:2000
+17:46:22 [17:46:22] PLC -> PC : -
+17:46:22 [17:46:22] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:46:26 [17:46:26] PLC -> PC : ['CajaEnLectura']
+17:46:26 [17:46:26] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:46:28 [17:46:28] LECTURA FORZADA -> PLC: NEGRO (modo forzado, sin camara) | ciclico=no | brazo=ACTUA
+17:46:28 [17:46:28] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+17:46:28 [17:46:28] PLC -> PC : ['ResultadoRecibido']
+17:46:28 [17:46:28] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:46:28 [plc simulado] lectura -> negro
+17:46:28 [17:46:28] PLC -> PC : -
+17:46:31 [SOBRE-CAJA SECO] caja con giro +0 grados -> J6 = 6.3; ~66 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+17:46:31 [SOBRE-CAJA SECO] sin centro de la caja de la camara: hover en la pose enseñada (sin centrar)
+17:46:31 [PINZA SECO] DO7 = 0
+17:46:31 [SOBRE-CAJA SECO] al hover: J=[7.9, 21.3, -25.5, -0.0, 76.5, 3.2]
+17:46:31 [SOBRE-CAJA SECO] al hover: J=[15.7, 42.6, -51.1, -0.1, 78.0, 6.3]
+17:46:31 [SOBRE-CAJA SECO] sobre la caja: espero 3 s antes de bajar 50 mm
+17:46:31 [SOBRE-CAJA SECO] (en seco: permiso concedido automaticamente) BAJAR la herramienta 50 mm sobre la caja
+17:46:31 [SOBRE-CAJA SECO] bajada vertical 50 mm: J=[15.7, 37.7, -33.7, -0.1, 65.5, 6.4]
+17:46:31 [SOBRE-CAJA SECO] abajo: CERRAR la pinza
+17:46:31 [PINZA SECO] DO7 = 1
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 6.3]
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-14.2, 32.3, -48.3, -0.1, 85.0, 4.2]
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-44.1, 12.5, -24.1, -0.0, 80.0, 2.1]
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, -7.2, 0.0, -0.0, 75.0, 0.0]
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 23.0, -17.8, -0.0, 75.0, 0.0]
+17:46:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 53.1, -35.6, -0.0, 75.0, 0.0]
+17:46:32 [SOBRE-CAJA SECO] en la pose de soltar: espero 2 s
+17:46:32 [SOBRE-CAJA SECO] SOLTAR: abrir la pinza
+17:46:32 [PINZA SECO] DO7 = 0
+17:46:32 [SOBRE-CAJA SECO] volver al reposo: J=[-49.3, 35.4, -23.7, -0.0, 75.0, 0.0]
+17:46:32 [SOBRE-CAJA SECO] volver al reposo: J=[-24.7, 17.7, -11.9, -0.0, 75.0, 0.0]
+17:46:32 [SOBRE-CAJA SECO] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+17:46:32 [17:46:32] retiro OK: ciclo de transporte completado (en seco)
+17:46:32 [17:46:32] PC -> PLC : ['Listo', 'RetiroCompleto', 'FueraDeZona']  (estado robot: hecho)
+17:46:32 [plc simulado] retiro completo
+17:46:32 [17:46:32] camara 1: 8.2 cuadros/s clasificados, 188 ms por cuadro (ventana de votos 0.8 s)
+17:46:32 [17:46:32] estadística 10 s: tramas del PLC=98 (~9.8/s), huecos>0.3 s=0, hueco máx=0.11 s
+17:46:33 [17:46:33] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:46:36 [17:46:36] PLC -> PC : ['CajaEnLectura']
+17:46:36 [17:46:36] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:46:38 [17:46:38] LECTURA FORZADA -> PLC: NEGRO (modo forzado, sin camara) | ciclico=no | brazo=ACTUA
+17:46:38 [17:46:38] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+17:46:38 [17:46:38] PLC -> PC : ['ResultadoRecibido']
+17:46:38 [17:46:38] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:46:38 [plc simulado] lectura -> negro
+17:46:38 [17:46:38] PLC -> PC : -
+17:46:38 [SOBRE-CAJA SECO] caja con giro +0 grados -> J6 = 6.3; ~66 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+17:46:38 [SOBRE-CAJA SECO] sin centro de la caja de la camara: hover en la pose enseñada (sin centrar)
+17:46:38 [PINZA SECO] DO7 = 0
+17:46:38 [SOBRE-CAJA SECO] al hover: J=[7.9, 21.3, -25.5, -0.0, 76.5, 3.2]
+17:46:38 [SOBRE-CAJA SECO] al hover: J=[15.7, 42.6, -51.1, -0.1, 78.0, 6.3]
+17:46:38 [SOBRE-CAJA SECO] sobre la caja: espero 3 s antes de bajar 50 mm
+17:46:38 [SOBRE-CAJA SECO] (en seco: permiso concedido automaticamente) BAJAR la herramienta 50 mm sobre la caja
+17:46:38 [SOBRE-CAJA SECO] bajada vertical 50 mm: J=[15.7, 37.7, -33.7, -0.1, 65.5, 6.4]
+17:46:38 [SOBRE-CAJA SECO] abajo: CERRAR la pinza
+17:46:38 [PINZA SECO] DO7 = 1
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 6.3]
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-14.2, 32.3, -48.3, -0.1, 85.0, 4.2]
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-44.1, 12.5, -24.1, -0.0, 80.0, 2.1]
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, -7.2, 0.0, -0.0, 75.0, 0.0]
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 23.0, -17.8, -0.0, 75.0, 0.0]
+17:46:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 53.1, -35.6, -0.0, 75.0, 0.0]
+17:46:39 [SOBRE-CAJA SECO] en la pose de soltar: espero 2 s
+17:46:39 [SOBRE-CAJA SECO] SOLTAR: abrir la pinza
+17:46:39 [PINZA SECO] DO7 = 0
+17:46:39 [SOBRE-CAJA SECO] volver al reposo: J=[-49.3, 35.4, -23.7, -0.0, 75.0, 0.0]
+17:46:39 [SOBRE-CAJA SECO] volver al reposo: J=[-24.7, 17.7, -11.9, -0.0, 75.0, 0.0]
+17:46:39 [SOBRE-CAJA SECO] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+17:46:39 [17:46:39] retiro OK: ciclo de transporte completado (en seco)
+17:46:39 [17:46:39] PC -> PLC : ['Listo', 'RetiroCompleto', 'FueraDeZona']  (estado robot: hecho)
+17:46:39 [plc simulado] retiro completo
+17:46:40 [17:46:40] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:46:42 [17:46:42] camara 1: 8.8 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+17:46:42 [17:46:42] estadística 10 s: tramas del PLC=100 (~10.0/s), huecos>0.3 s=0, hueco máx=0.10 s
+17:46:43 [17:46:43] PLC -> PC : ['CajaEnLectura']
+17:46:43 [17:46:43] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:46:44 [17:46:44] LECTURA FORZADA -> PLC: NEGRO (modo forzado, sin camara) | ciclico=no | brazo=ACTUA
+17:46:44 [17:46:44] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+17:46:45 [17:46:45] PLC -> PC : ['ResultadoRecibido']
+17:46:45 [17:46:45] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:46:45 [plc simulado] lectura -> negro
+17:46:45 [17:46:45] PLC -> PC : -
+17:46:45 [SOBRE-CAJA SECO] caja con giro +0 grados -> J6 = 6.3; ~66 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+17:46:45 [SOBRE-CAJA SECO] sin centro de la caja de la camara: hover en la pose enseñada (sin centrar)
+17:46:45 [PINZA SECO] DO7 = 0
+17:46:45 [SOBRE-CAJA SECO] al hover: J=[7.9, 21.3, -25.5, -0.0, 76.5, 3.2]
+17:46:45 [SOBRE-CAJA SECO] al hover: J=[15.7, 42.6, -51.1, -0.1, 78.0, 6.3]
+17:46:45 [SOBRE-CAJA SECO] sobre la caja: espero 3 s antes de bajar 50 mm
+17:46:45 [SOBRE-CAJA SECO] (en seco: permiso concedido automaticamente) BAJAR la herramienta 50 mm sobre la caja
+17:46:45 [SOBRE-CAJA SECO] bajada vertical 50 mm: J=[15.7, 37.7, -33.7, -0.1, 65.5, 6.4]
+17:46:45 [SOBRE-CAJA SECO] abajo: CERRAR la pinza
+17:46:45 [PINZA SECO] DO7 = 1
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 6.3]
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-14.2, 32.3, -48.3, -0.1, 85.0, 4.2]
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-44.1, 12.5, -24.1, -0.0, 80.0, 2.1]
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, -7.2, 0.0, -0.0, 75.0, 0.0]
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 23.0, -17.8, -0.0, 75.0, 0.0]
+17:46:45 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-74.0, 53.1, -35.6, -0.0, 75.0, 0.0]
+17:46:45 [SOBRE-CAJA SECO] en la pose de soltar: espero 2 s
+17:46:45 [SOBRE-CAJA SECO] SOLTAR: abrir la pinza
+17:46:45 [PINZA SECO] DO7 = 0
+17:46:45 [SOBRE-CAJA SECO] volver al reposo: J=[-49.3, 35.4, -23.7, -0.0, 75.0, 0.0]
+17:46:45 [SOBRE-CAJA SECO] volver al reposo: J=[-24.7, 17.7, -11.9, -0.0, 75.0, 0.0]
+17:46:45 [SOBRE-CAJA SECO] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+17:46:45 [17:46:45] retiro OK: ciclo de transporte completado (en seco)
+17:46:45 [17:46:45] PC -> PLC : ['Listo', 'RetiroCompleto', 'FueraDeZona']  (estado robot: hecho)
+17:46:45 [plc simulado] retiro completo
+17:46:46 [17:46:46] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:46:50 [17:46:50] PLC -> PC : ['CajaEnLectura']
+17:46:50 [17:46:50] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:46:50 [lanzador] enviando SIGINT (Ctrl+C) al grupo 27338
+17:46:50 [lanzador] termino con codigo 0 (detenido desde el lanzador)

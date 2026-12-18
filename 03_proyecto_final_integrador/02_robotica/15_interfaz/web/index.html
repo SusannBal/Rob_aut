@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clasificador de cajas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <strong>Clasificador de cajas</strong>
+      <span class="sub">PLC S7-1200 · ABB IRB 120 · visión</span>
+    </div>
+    <div class="chips" aria-live="polite">
+      <span class="chip" id="chPlc"><i></i>PLC</span>
+      <span class="chip" id="chModo"><i></i>Modo</span>
+      <span class="chip" id="chRobot"><i></i>Robot</span>
+      <span class="chip" id="chPinza"><i></i>Pinza</span>
+      <span class="chip" id="chCam"><i></i>Cámara 2</span>
+    </div>
+    <div class="contadores" aria-label="Contadores">
+      <div><b id="cNegra">0</b><span>negras</span></div>
+      <div><b id="cBlanca">0</b><span>blancas</span></div>
+      <div><b id="cNosafe">0</b><span>no seguras</span></div>
+      <div><b id="cCiclos">0</b><span>ciclos brazo</span></div>
+    </div>
+    <div class="acciones">
+      <button id="bCero" class="btn cero" title="Lleva el brazo a la pose inicial (detiene el movimiento en curso primero)">Volver a cero</button>
+      <button id="bParar" class="btn parar" title="Detiene el brazo al terminar la orden en curso. No reemplaza la seta">PARAR</button>
+    </div>
+  </header>
+  <div id="franja" class="franja" hidden></div>
+
+  <main class="pantalla">
+    <div class="col izq">
+      <section class="tarjeta planta">
+        <div class="titulo"><h2>Planta</h2><span class="nota">cintas, pistones y sensores: animación estimada</span>
+          <label class="mini"><input type="checkbox" id="etiquetas" checked> etiquetas</label></div>
+        <div id="mesa"></div>
+        <div id="faseTxt" class="fase">En espera</div>
+      </section>
+      <div class="fila">
+        <section class="tarjeta brazo">
+          <div class="titulo"><h2>Brazo</h2><span class="nota" id="movTxt">quieto</span>
+            <div class="seg" id="segBrazo" role="tablist" aria-label="Vistas del brazo">
+              <button data-t="vel" aria-pressed="true">Velocidades</button>
+              <button data-t="graf" aria-pressed="false">Gráficas</button>
+              <button data-t="calc" aria-pressed="false">Cálculos</button>
+              <button data-t="rutas" aria-pressed="false">Rutas</button>
+            </div>
+          </div>
+          <div class="ctl forz"><span class="etq">Prueba del brazo</span>
+            <div class="seg" id="segForz" role="group" aria-label="Origen de la lectura para el brazo">
+              <button data-m="camara" aria-pressed="true">Cámara</button><button data-m="negro" aria-pressed="false">Forzar negra</button>
+              <button data-m="blanco" aria-pressed="false">Forzar blanca</button><button data-m="nosafe" aria-pressed="false">Forzar no segura</button></div>
+            <span class="badge alerta" id="badgeForz" hidden>FORZADO</span>
+            <span class="nota">sin cámara; el color forzado también se envía al PLC</span></div>
+          <div class="panelb" id="tabVel">
+            <table class="ejes" aria-label="Articulaciones">
+              <thead><tr><th>Eje</th><th>Ángulo</th><th class="barra-col"></th><th>Velocidad</th></tr></thead>
+              <tbody id="ejes"></tbody>
+            </table>
+            <dl class="datos">
+              <div><dt>Punta x, y, z</dt><dd id="punta">—</dd></div>
+              <div><dt>Movimiento</dt><dd id="tMov">—</dd></div>
+              <div><dt>Ciclo en curso</dt><dd id="tCiclo">—</dd></div>
+              <div><dt>Último / prom.</dt><dd id="tUlt">—</dd></div>
+            </dl>
+          </div>
+          <div class="panelb" id="tabGraf" hidden>
+            <div class="barra-graf"><div class="seg" id="segGraf"><button data-g="q" aria-pressed="true">Ángulos (°)</button><button data-g="v" aria-pressed="false">Velocidades (°/s)</button></div>
+              <span class="leyenda" id="leyenda"></span></div>
+            <canvas id="grafica" role="img" aria-label="Gráfica de las juntas en los últimos 30 segundos"></canvas>
+          </div>
+          <div class="panelb" id="tabCalc" hidden>
+            <div class="calc">
+              <div><h3>Matriz T₀₆ (m)</h3><table class="mat" id="matT"></table>
+                <p class="mini2" id="calcTxt">—</p></div>
+              <div><h3>Valores singulares σ</h3><div id="sigmas" class="sigmas"></div>
+                <p class="mini2" id="sigTxt">—</p>
+                <details><summary>Jacobiano 6×6</summary><table class="mat peq" id="matJ"></table></details></div>
+            </div>
+          </div>
+          <div class="panelb" id="tabRutas" hidden>
+            <div class="rutas">
+              <div><h3>Recojo <span class="nota">(inicio → sobre la caja)</span></h3><div id="opRecojo" class="ops"></div></div>
+              <div><h3>Dejado <span class="nota">(caja → recipiente → inicio)</span></h3><div id="opDejado" class="ops"></div></div>
+            </div>
+            <canvas id="grafRuta" role="img" aria-label="Juntas a lo largo de la ruta elegida"></canvas>
+            <p class="mini2" id="rutaTxt">Se aplica en el próximo ciclo. Las opciones sin «probada» no se han movido en el robot real: prueba a baja velocidad.</p>
+          </div>
+        </section>
+        <section class="tarjeta registro">
+          <div class="titulo"><h2>Eventos</h2></div>
+          <ol id="eventos" class="eventos"></ol>
+        </section>
+      </div>
+    </div>
+
+    <div class="col der">
+      <section class="tarjeta plc">
+        <div class="titulo"><h2>PLC y cinta</h2><span class="badge" id="badgeModo">MODO NORMAL</span></div>
+        <ol class="pasos" id="pasos" aria-label="Secuencia del enlace con el PLC"></ol>
+        <div class="estado-txt" id="estadoTxt">—</div>
+        <div class="bits" id="bits"></div>
+        <p class="nota">Solo lectura: se ve lo que el PLC y el PC se intercambian (4 bits del PLC, 6 del PC). Cintas, pistones y sensores no se miden.</p>
+      </section>
+
+      <section class="tarjeta camaras">
+        <div class="titulo"><h2>Cámaras</h2>
+          <div class="seg" id="segCam" role="group" aria-label="Cámaras a mostrar">
+            <button data-v="1" aria-pressed="true">Cámara 1</button>
+            <button data-v="2" aria-pressed="false">Cámara 2</button>
+            <button data-v="12" aria-pressed="false">Las dos</button>
+          </div>
+        </div>
+        <div id="vistas" class="vistas uno">
+          <figure id="fig1"><img id="img1" alt="Cámara 1, cenital" width="640" height="480"><figcaption>Cámara 1 · cenital (color y giro)</figcaption></figure>
+          <figure id="fig2" hidden><img id="img2" alt="Cámara 2, frontal" width="640" height="480"><figcaption id="cap2">Cámara 2 · frontal (paros y caja negra que desaparece)</figcaption></figure>
+        </div>
+        <div class="lectura" id="lectura">
+          <div class="muestra" id="muestra"></div>
+          <div><b id="lColor">Sin lectura</b><div class="sub" id="lDetalle">Esperando una caja en la estación de lectura</div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="visor/recursos/abb.js"></script>
+  <script src="visor/brazo.js"></script>
+  <script src="visor/visor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

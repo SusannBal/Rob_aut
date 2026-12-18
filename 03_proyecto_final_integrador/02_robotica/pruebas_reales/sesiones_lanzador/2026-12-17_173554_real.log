@@ -1,0 +1,34 @@
+17:35:54 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 15 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+17:35:55 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+17:35:55 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+17:35:55 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+17:35:55 VELOCIDAD programada: 15.0 % de la ficha ABB (tope del GO de hoy: 26.0).
+17:35:55 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+17:35:55 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+17:35:55 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+17:35:55 camaras: abiertas ['cam1']
+17:35:55 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+17:35:55 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+17:35:55 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+17:35:55 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+17:35:55 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+17:36:05 [17:36:05] camara 1: 9.6 cuadros/s clasificados, 95 ms por cuadro (ventana de votos 0.8 s)
+17:36:15 [17:36:15] camara 1: 9.4 cuadros/s clasificados, 97 ms por cuadro (ventana de votos 0.8 s)
+17:36:25 [17:36:25] camara 1: 9.7 cuadros/s clasificados, 96 ms por cuadro (ventana de votos 0.8 s)
+17:36:35 [17:36:35] camara 1: 9.9 cuadros/s clasificados, 95 ms por cuadro (ventana de votos 0.8 s)
+17:36:45 [17:36:45] camara 1: 9.4 cuadros/s clasificados, 99 ms por cuadro (ventana de votos 0.8 s)
+17:36:55 [17:36:55] camara 1: 9.7 cuadros/s clasificados, 79 ms por cuadro (ventana de votos 0.8 s)
+17:37:05 [17:37:05] camara 1: 9.3 cuadros/s clasificados, 84 ms por cuadro (ventana de votos 0.8 s)
+17:37:15 [17:37:15] camara 1: 9.6 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+17:37:25 [17:37:25] camara 1: 9.8 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+17:37:35 [17:37:35] camara 1: 9.4 cuadros/s clasificados, 93 ms por cuadro (ventana de votos 0.8 s)
+17:37:45 [17:37:45] camara 1: 9.1 cuadros/s clasificados, 85 ms por cuadro (ventana de votos 0.8 s)
+17:37:55 [17:37:55] camara 1: 9.4 cuadros/s clasificados, 82 ms por cuadro (ventana de votos 0.8 s)
+17:38:05 [17:38:05] camara 1: 9.6 cuadros/s clasificados, 79 ms por cuadro (ventana de votos 0.8 s)
+17:38:15 [17:38:15] camara 1: 9.3 cuadros/s clasificados, 83 ms por cuadro (ventana de votos 0.8 s)
+17:38:25 [17:38:25] camara 1: 9.3 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+17:38:35 [17:38:35] camara 1: 9.8 cuadros/s clasificados, 79 ms por cuadro (ventana de votos 0.8 s)
+17:38:45 [17:38:45] camara 1: 9.5 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+17:38:55 [17:38:55] camara 1: 9.5 cuadros/s clasificados, 82 ms por cuadro (ventana de votos 0.8 s)
+17:38:56 [lanzador] enviando SIGINT (Ctrl+C) al grupo 18562
+17:38:56 [lanzador] termino con codigo 0 (detenido desde el lanzador)

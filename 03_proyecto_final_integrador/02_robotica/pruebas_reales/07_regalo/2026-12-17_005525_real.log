@@ -1,0 +1,19 @@
+00:55:25 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/16_regalo/regalo_web.py --puerto 9200 --no-abrir --real --velocidad 10
+00:55:25 ATENCION: SECUENCIA REGALO con el BRAZO REAL. Docente presente, zona libre (J1 gira hasta 109 grados hacia la izquierda), aire a 4 bar y una mano en la seta. Sin camara ni PLC.
+00:55:25 VELOCIDAD programada: 10 % de la ficha
+00:55:25 PANEL REGALO (REAL) en http://127.0.0.1:9200
+00:55:25 [00:55:25] panel listo · modo real · brazo en pose_inicial_regalo · pinza CERRADA
+00:57:13 [00:57:13] Abrir pinza (soltar) · abre la pinza (DO7 = 0): el regalo se suelta
+00:57:13 [PINZA] DO7 = 0
+00:57:14 [00:57:14] pinza abierta
+00:57:18 [00:57:18] Ir al regalo · pose inicial -> 5 cm antes (juntas) -> ultimos 5 cm en recta · 9 ordenes
+00:57:34 [00:57:34] Ir al regalo: listo en 15.9 s (regalo)
+00:57:47 [00:57:47] Cerrar pinza · cierra la pinza (DO7 = 1)
+00:57:47 [PINZA] DO7 = 1
+00:57:48 [00:57:48] pinza CERRADA
+00:57:51 [00:57:51] Alzar 5 cm · avanza 5 cm hacia donde apunta la pinza a la misma altura · 5 ordenes
+00:57:56 [00:57:56] Alzar 5 cm: listo en 4.7 s (alzado)
+00:58:25 [00:58:25] Volver a pose inicial · desde el alzado: levanta J3 (J5 sincronizado) y gira a la pose inicial · 14 ordenes
+00:58:46 [00:58:46] Volver a pose inicial: listo en 20.2 s (pose_inicial_regalo)
+00:58:58 [00:58:58] Llevar a la pose de dejado · retrae J2/J3, gira J1, extiende; pinza horizontal todo el camino · 23 ordenes
+00:59:35 [00:59:35] Llevar a la pose de dejado: listo en 36.9 s (dejado)

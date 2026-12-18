@@ -1,0 +1,4 @@
+{"n": 1, "hora": "09:16:32", "fase": "foto_negra", "foto": "0001_foto_negra.jpg", "v_tapa": 19.3, "std_tapa": 10.8, "punto_px": [218.0, 289.0], "lado_px": 82.0, "angulo": -21.4}
+{"n": 2, "hora": "09:17:07", "fase": "foto_blanca", "foto": "0002_foto_blanca.jpg", "v_tapa": 241.8, "std_tapa": 4.2, "punto_px": [296.0, 271.0], "lado_px": 82.0, "angulo": 0.8}
+{"n": 3, "hora": "09:17:11", "fase": "foto_blanca", "foto": "0003_foto_blanca.jpg", "v_tapa": 241.4, "std_tapa": 5.9, "punto_px": [174.5, 294.3], "lado_px": 72.0, "angulo": 45.0}
+{"n": 4, "hora": "09:17:16", "fase": "foto_blanca", "foto": "0004_foto_blanca.jpg", "v_tapa": 236.3, "std_tapa": 3.3, "punto_px": [159.5, 298.0], "lado_px": 82.0, "angulo": 10.2}

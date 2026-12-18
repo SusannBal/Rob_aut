@@ -1,0 +1,29 @@
+Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+[18:02:43] PLC conectado desde 192.168.125.30:65029
+[18:02:43] PLC -> PC : -
+[18:02:43] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+[18:02:43] PLC -> PC : ['Emergencia']
+[18:02:53] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.06 s
+[18:03:03] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.13 s
+[18:03:13] estadística 10 s: tramas del PLC=47 (~4.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+[18:03:23] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=3, hueco máx=1.13 s
+[18:03:33] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.03 s
+[18:03:43] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=1, hueco máx=1.12 s
+[18:03:53] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=1, hueco máx=1.13 s
+[18:04:03] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=3, hueco máx=1.14 s
+[18:04:13] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=3, hueco máx=1.14 s
+[18:04:23] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.13 s
+[18:04:33] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.14 s
+[18:04:43] estadística 10 s: tramas del PLC=69 (~6.9/s), huecos>0.3 s=2, hueco máx=1.13 s
+[18:04:53] estadística 10 s: tramas del PLC=53 (~5.3/s), huecos>0.3 s=4, hueco máx=1.13 s
+[18:05:03] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=2, hueco máx=1.11 s
+[18:05:13] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=1, hueco máx=1.11 s
+[18:05:24] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.14 s
+[18:05:34] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.06 s
+[18:05:44] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=0, hueco máx=0.16 s
+[18:05:54] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+[18:06:04] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=2, hueco máx=1.06 s
+[18:06:14] estadística 10 s: tramas del PLC=54 (~5.4/s), huecos>0.3 s=4, hueco máx=1.15 s
+[18:06:24] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+[18:06:34] estadística 10 s: tramas del PLC=94 (~9.4/s), huecos>0.3 s=0, hueco máx=0.12 s
+[18:06:44] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s

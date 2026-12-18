@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lanzador · Clasificador de cajas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><strong>Lanzador</strong><span class="sub">admin de la interfaz · clasificador de cajas</span></div>
+    <div class="chips" aria-live="polite">
+      <span class="chip" id="chEstado"><i></i>Detenido</span>
+      <span class="chip" id="chModo"><i></i>Modo</span>
+      <span class="chip" id="chReq"><i></i>Requisitos</span>
+    </div>
+    <div class="acciones">
+      <button id="bIniciar" class="btn primario">Iniciar</button>
+      <button id="bDetener" class="btn" hidden>Detener</button>
+      <button id="bAbrir" class="btn cero" disabled title="Abre la interfaz en una pestaña">Abrir interfaz</button>
+      <button id="bCero" class="btn cero2" disabled title="Lleva el brazo a la pose inicial (con la interfaz en marcha)">Volver a cero</button>
+      <button id="bParar" class="btn parar" disabled title="Detiene el brazo al terminar la orden en curso">PARAR</button>
+    </div>
+  </header>
+  <div id="franja" class="franja" hidden></div>
+
+  <main class="pantalla">
+    <div class="col izq">
+      <section class="tarjeta">
+        <div class="titulo"><h2>Secuencia</h2><span class="nota" id="secDesc"></span></div>
+        <div class="seg grande" id="segSec" role="group" aria-label="Secuencia" style="margin-bottom:12px">
+          <button data-v="cajas" aria-pressed="true">Cajas (cámara + PLC + brazo)</button>
+          <button data-v="regalo" aria-pressed="false">Regalo (solo brazo)</button>
+        </div>
+        <div class="titulo"><h2>Modo</h2><span class="nota" id="modoDesc"></span></div>
+        <div class="seg grande" id="segModo" role="group" aria-label="Modo de ejecución">
+          <button data-v="real" aria-pressed="false">Brazo real</button>
+          <button data-v="seco" aria-pressed="true">Prueba en seco</button>
+          <button data-v="simulado" aria-pressed="false">Solo simulado</button>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <div class="titulo"><h2>Componentes</h2></div>
+        <div class="campos" id="campos">
+          <div class="campo" data-c="plc"><span class="etq">PLC</span><div class="seg" id="segPlc"><button data-v="real">Real</button><button data-v="simulado">Simulado</button></div></div>
+          <div class="campo" data-c="cam1"><span class="etq">Cámara 1</span><div class="seg" id="segCam1"><button data-v="true">Con cámara</button><button data-v="false">Sin cámara</button></div></div>
+          <div class="campo" data-c="cam2"><span class="etq">Cámara 2</span><div class="seg" id="segCam2"><button data-v="true">Activa</button><button data-v="false">No</button></div></div>
+          <div class="campo" data-c="vel"><span class="etq">Velocidad</span><label class="num"><input id="inVel" type="number" min="5" max="50" step="1" placeholder="módulo"> %</label></div>
+          <div class="campo" data-c="xsim"><span class="etq">Simulación</span><select id="selX"><option value="1">tiempo real</option><option value="2">x2</option><option value="4">x4</option><option value="8">x8</option></select></div>
+          <div class="campo" data-c="recojo"><span class="etq">Recojo</span><select id="selRecojo"><option value="actual">Actual (todas las juntas)</option><option value="giro_primero">Giro primero</option><option value="suave">Suave</option></select></div>
+          <div class="campo" data-c="dejado"><span class="etq">Dejado</span><select id="selDejado"><option value="ensenada">Enseñada</option><option value="directa">Directa</option><option value="alta_segura">Alta segura</option></select></div>
+          <div class="campo"><span class="etq">Puerto interfaz</span><label class="num"><input id="inPuerto" type="number" min="1024" max="65535" step="1"></label></div>
+        </div>
+        <div class="titulo sub-t" id="tPermite"><h3>Lo que la interfaz permitirá</h3></div>
+        <div class="campos" id="cPermite">
+          <div class="campo"><span class="etq">Cámaras</span><div class="seg" id="segVis"><button data-v="1">1</button><button data-v="2">2</button><button data-v="12">1 y 2</button></div></div>
+          <label class="chk"><input type="checkbox" id="ckForzado"> Modo forzado</label>
+          <label class="chk"><input type="checkbox" id="ckSinProbar"> Rutas sin probar</label>
+          <label class="chk"><input type="checkbox" id="ckAbrir"> Abrir la interfaz sola</label>
+        </div>
+      </section>
+
+      <section class="tarjeta registro">
+        <div class="titulo"><h2>Registros</h2><span class="nota" id="regInfo"></span>
+          <label class="mini"><input type="checkbox" id="ckAuto" checked> auto-desplazar</label>
+          <button class="btn mini-b" id="bLimpiar">Limpiar</button><a class="btn mini-b" href="/api/descargar" download="registro.txt">Descargar</a></div>
+        <pre id="log" class="log" tabindex="0" aria-label="Registros del servidor"></pre>
+      </section>
+    </div>
+
+    <div class="col der">
+      <section class="tarjeta">
+        <div class="titulo"><h2>Detección</h2><span class="nota" id="detInfo">comprobando…</span></div>
+        <ul class="deteccion" id="deteccion"></ul>
+      </section>
+
+      <section class="tarjeta camara">
+        <div class="titulo"><h2>Cámara 1 · ArUco</h2><span class="nota" id="camNota">naranja = donde deberían estar · celeste = lo que ve</span></div>
+        <div class="visor"><img id="imgCam" alt="Vista de la cámara 1 con los marcadores ArUco" width="640" height="480" hidden><div class="vacio" id="camVacia">Cámara cerrada</div></div>
+        <div class="camfila">
+          <div class="camestado" id="camEstado">—</div>
+          <button class="btn mini-b" id="bCam">Ver cámara</button>
+          <button class="btn mini-b" id="bRecal" disabled>Recalibrar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="velo" id="velo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+      <h2 id="mTitulo">Confirmar inicio</h2>
+      <table class="resumen" id="mFilas"></table>
+      <div id="mReal" class="aviso-real" hidden></div>
+      <div id="mAlertas" class="alertas" hidden></div>
+      <div class="m-acc"><button class="btn" id="mCancelar">Cancelar</button><button class="btn primario" id="mOk">Iniciar</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

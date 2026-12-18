@@ -1,0 +1,37 @@
+23:42:10 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 25 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+23:42:11 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+23:42:11 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+23:42:11 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+23:42:11 VELOCIDAD programada: 25.0 % de la ficha ABB (tope del GO de hoy: 50.0).
+23:42:11 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+23:42:11 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+23:42:11 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+23:42:11 camaras: abiertas ['cam1']
+23:42:11 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+23:42:11 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+23:42:11 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+23:42:11 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+23:42:11 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+23:42:13 [23:42:13] PLC conectado desde 192.168.125.30:64111
+23:42:13 [23:42:13] PLC -> PC : -
+23:42:13 [23:42:13] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:42:16 AVISO: la CAMARA CAM1 SE MOVIO (7 px respecto a la referencia ArUco); recalibrar
+23:42:21 [23:42:21] camara 1: 5.5 cuadros/s clasificados, 176 ms por cuadro (ventana de votos 1.2 s)
+23:42:23 [23:42:23] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:42:24 pose inicial: 3 ordenes, ~2 s
+23:42:24 [23:42:24] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:42:31 [23:42:31] camara 1: 5.5 cuadros/s clasificados, 184 ms por cuadro (ventana de votos 1.2 s)
+23:42:33 [23:42:33] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:42:37 pose inicial: 3 ordenes, ~2 s
+23:42:37 [23:42:37] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:42:41 [23:42:41] camara 1: 5.4 cuadros/s clasificados, 182 ms por cuadro (ventana de votos 1.2 s)
+23:42:43 [23:42:43] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:42:51 [23:42:51] camara 1: 5.3 cuadros/s clasificados, 182 ms por cuadro (ventana de votos 1.2 s)
+23:42:53 pose inicial: 3 ordenes, ~2 s
+23:42:53 [23:42:53] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:42:53 [23:42:53] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.03 s
+23:43:01 [23:43:01] camara 1: 5.5 cuadros/s clasificados, 178 ms por cuadro (ventana de votos 1.2 s)
+23:43:03 [23:43:03] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+23:43:08 [lanzador] enviando SIGINT (Ctrl+C) al grupo 30956
+23:43:09 [23:43:09] conexión cerrada
+23:43:09 [lanzador] termino con codigo 0 (detenido desde el lanzador)

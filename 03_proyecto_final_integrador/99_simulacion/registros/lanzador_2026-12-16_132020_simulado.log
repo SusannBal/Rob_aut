@@ -1,0 +1,34 @@
+13:20:20 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/15_interfaz/interfaz.py --sim 9200 --x 4 --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+13:20:21 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+13:20:25 [SOBRE-CAJA SECO] caja con giro +12 grados -> J6 = 18.8; ~92 s de movimiento (sin contar permisos); ruta: ensenada; recojo: actual
+13:20:25 [SOBRE-CAJA SECO] centrado por camara: caja en pixel (341, 243) -> hover desplazado dx=+0.0 mm, dy=+0.0 mm
+13:20:25 [PINZA SECO] DO7 = 0
+13:20:25 [SOBRE-CAJA SECO] al hover: J=[5.7, 20.9, -25.6, -0.0, 76.5, 9.4]
+13:20:27 [SOBRE-CAJA SECO] al hover: J=[11.4, 41.9, -51.2, -0.1, 78.0, 18.8]
+13:20:28 [SOBRE-CAJA SECO] sobre la caja: espero 3 s antes de bajar 35 mm
+13:20:29 [SOBRE-CAJA SECO] (en seco: permiso concedido automaticamente) BAJAR la herramienta 35 mm sobre la caja
+13:20:29 [SOBRE-CAJA SECO] bajada vertical 35 mm: J=[11.4, 37.7, -37.7, -0.1, 68.7, 18.8]
+13:20:30 [SOBRE-CAJA SECO] abajo: CERRAR la pinza
+13:20:30 [PINZA SECO] DO7 = 1
+13:20:30 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[11.4, 52.8, -75.5, -0.1, 91.3, 18.8]
+13:20:32 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[7.6, 32.6, -50.3, -0.1, 85.9, 12.5]
+13:20:33 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[3.8, 12.3, -25.1, -0.0, 80.4, 6.3]
+13:20:34 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[0.0, -8.0, 0.0, 0.0, 75.0, 0.0]
+13:20:35 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-25.3, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:37 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-50.7, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:38 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-76.0, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:39 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-76.0, 22.2, -17.8, -0.0, 75.0, 0.0]
+13:20:41 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[-76.0, 52.3, -35.6, -0.0, 75.0, 0.0]
+13:20:43 [SOBRE-CAJA SECO] en la pose de soltar: espero 2 s
+13:20:43 [SOBRE-CAJA SECO] SOLTAR: abrir la pinza
+13:20:43 [PINZA SECO] DO7 = 0
+13:20:43 [SOBRE-CAJA SECO] retiren la caja y las MANOS: el brazo se movera en 1 s
+13:20:43 [SOBRE-CAJA SECO] volver al reposo: J=[-76.0, 22.2, -17.8, -0.0, 75.0, 0.0]
+13:20:45 [SOBRE-CAJA SECO] volver al reposo: J=[-76.0, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:46 [SOBRE-CAJA SECO] volver al reposo: J=[-50.7, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:47 [SOBRE-CAJA SECO] volver al reposo: J=[-25.3, -8.0, 0.0, -0.0, 75.0, 0.0]
+13:20:49 [SOBRE-CAJA SECO] volver al reposo: J=[0.0, -8.0, 0.0, 0.0, 75.0, 0.0]
+13:20:50 [SOBRE-CAJA SECO] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+13:20:51 [x] retiro OK: simulacion
+13:20:55 [lanzador] enviando SIGINT (Ctrl+C) al grupo 145067
+13:20:55 [lanzador] termino con codigo 0 (detenido desde el lanzador)

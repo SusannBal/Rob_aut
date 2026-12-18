@@ -1,0 +1,126 @@
+17:53:05 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 25 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+17:53:06 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+17:53:06 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+17:53:06 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+17:53:06 VELOCIDAD programada: 25.0 % de la ficha ABB (tope del GO de hoy: 26.0).
+17:53:06 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+17:53:06 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+17:53:06 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+17:53:06 camaras: abiertas ['cam1']
+17:53:06 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+17:53:06 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+17:53:06 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+17:53:06 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+17:53:06 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+17:53:08 [17:53:08] PLC conectado desde 192.168.125.30:63045
+17:53:08 [17:53:08] conexión cerrada
+17:53:10 [17:53:10] PLC conectado desde 192.168.125.30:59312
+17:53:10 [17:53:10] conexión cerrada
+17:53:12 [17:53:12] PLC conectado desde 192.168.125.30:57715
+17:53:12 [17:53:12] PLC -> PC : -
+17:53:12 [17:53:12] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:53:16 [17:53:16] camara 1: 7.7 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+17:53:19 [17:53:19] PLC -> PC : ['CajaEnLectura']
+17:53:19 [17:53:19] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:53:21 [17:53:21] CAJA FUERA DE ALCANCE del brazo (centro=(293, 228), giro=-9.3): no hay solucion vertical para la bajada vertical de -10 mm desde esa pose (fuera de alcance o cerca de una singularidad) -> se manda NO SEGURO para recircularla; acomoda la caja cerca del centro de lectura
+17:53:21 [17:53:21] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=-9 | centro=[293, 228] | ciclico=no | brazo=no actua
+17:53:21 [17:53:21] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+17:53:21 [17:53:21] PLC -> PC : ['ResultadoRecibido']
+17:53:21 [17:53:21] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:53:21 [17:53:21] PLC -> PC : -
+17:53:21 [17:53:21] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:53:22 [17:53:22] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=1, hueco máx=1.08 s
+17:53:26 [17:53:26] camara 1: 9.4 cuadros/s clasificados, 93 ms por cuadro (ventana de votos 0.8 s)
+17:53:32 [17:53:32] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=1, hueco máx=1.01 s
+17:53:36 [17:53:36] camara 1: 9.8 cuadros/s clasificados, 76 ms por cuadro (ventana de votos 0.8 s)
+17:53:42 [17:53:42] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:53:46 [17:53:46] camara 1: 9.5 cuadros/s clasificados, 74 ms por cuadro (ventana de votos 0.8 s)
+17:53:48 [17:53:48] PLC -> PC : ['Emergencia']
+17:53:49 [17:53:49] PLC -> PC : -
+17:53:52 [17:53:52] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.12 s
+17:53:53 [17:53:53] PLC -> PC : ['CajaEnLectura']
+17:53:53 [17:53:53] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:53:54 [17:53:54] LECTURA -> PLC: BLANCO (ResBlanco) | giro=+7 | centro=[298, 234] | ciclico=no | brazo=no actua
+17:53:54 [17:53:54] PC -> PLC : ['Listo', 'ResBlanco']  (estado robot: publicado)
+17:53:54 [17:53:54] PLC -> PC : ['ResultadoRecibido']
+17:53:54 [17:53:54] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:53:55 [17:53:55] PLC -> PC : -
+17:53:55 [17:53:55] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:53:56 [17:53:56] camara 1: 8.5 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+17:54:02 [17:54:02] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:54:06 [17:54:06] camara 1: 6.9 cuadros/s clasificados, 129 ms por cuadro (ventana de votos 0.9 s)
+17:54:06 [17:54:06] PLC -> PC : ['Emergencia']
+17:54:06 [17:54:06] PLC -> PC : -
+17:54:12 [17:54:12] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.02 s
+17:54:16 [17:54:16] camara 1: 9.6 cuadros/s clasificados, 81 ms por cuadro (ventana de votos 0.8 s)
+17:54:21 [17:54:21] PLC -> PC : ['CajaEnLectura']
+17:54:21 [17:54:21] PC -> PLC : ['Listo']  (estado robot: leyendo)
+17:54:22 [17:54:22] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=2, hueco máx=1.12 s
+17:54:23 [17:54:23] LECTURA -> PLC: NEGRO (ResNegro) | giro=-0 | centro=[318, 252] | ciclico=no | brazo=ACTUA
+17:54:23 [17:54:23] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+17:54:23 [17:54:23] PLC -> PC : ['ResultadoRecibido']
+17:54:23 [17:54:23] PC -> PLC : ['Listo']  (estado robot: limpiando)
+17:54:23 [17:54:23] PLC -> PC : -
+17:54:26 [17:54:26] camara 1: 4.7 cuadros/s clasificados, 290 ms por cuadro (ventana de votos 1.4 s)
+17:54:26 [SOBRE-CAJA REAL] caja con giro -0 grados -> J6 = 6.0; ~14 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+17:54:26 [SOBRE-CAJA REAL] centrado por camara: caja en pixel (318, 252) -> hover desplazado dx=+13.7 mm, dy=+4.2 mm
+17:54:26 [PINZA] DO7 = 0
+17:54:27 [SOBRE-CAJA REAL] al hover: recorrido continuo, 2 puntos sin paradas
+17:54:32 [17:54:32] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=2, hueco máx=1.05 s
+17:54:33 [SOBRE-CAJA REAL] al hover: J=[7.9, 25.7, -33.0, -0.1, 79.6, 3.0]
+17:54:36 [17:54:36] camara 1: 8.9 cuadros/s clasificados, 107 ms por cuadro (ventana de votos 0.8 s)
+17:54:41 [SOBRE-CAJA REAL] al hover: J=[15.8, 51.4, -66.1, -0.1, 84.1, 6.0]
+17:54:41 [SOBRE-CAJA REAL] sobre la caja: espero 3 s antes de bajar 50 mm
+17:54:42 [17:54:42] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:54:44 [SOBRE-CAJA REAL] bajada vertical 50 mm: J=[15.8, 42.4, -41.1, -0.1, 68.2, 6.1]
+17:54:46 [17:54:46] camara 1: 9.6 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+17:54:49 [SOBRE-CAJA REAL] abajo: CERRAR la pinza
+17:54:49 [PINZA] DO7 = 1
+17:54:51 [SOBRE-CAJA REAL] levantar y llevar a un costado: recorrido continuo, 6 puntos sin paradas
+17:54:52 [17:54:52] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.02 s
+17:54:56 [17:54:56] camara 1: 8.8 cuadros/s clasificados, 108 ms por cuadro (ventana de votos 0.8 s)
+17:54:57 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 6.0]
+17:55:02 [17:55:02] estadística 10 s: tramas del PLC=60 (~6.0/s), huecos>0.3 s=4, hueco máx=1.03 s
+17:55:03 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-14.2, 32.3, -48.3, -0.1, 85.0, 4.0]
+17:55:06 [17:55:06] camara 1: 9.3 cuadros/s clasificados, 97 ms por cuadro (ventana de votos 0.8 s)
+17:55:09 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-44.1, 12.5, -24.1, -0.0, 80.0, 2.0]
+17:55:12 [17:55:12] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:55:15 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, -7.2, 0.0, -0.0, 75.0, 0.0]
+17:55:16 [17:55:16] camara 1: 9.8 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+17:55:21 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, 23.0, -17.8, -0.0, 75.0, 0.0]
+17:55:22 [17:55:22] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:55:26 [17:55:26] camara 1: 8.9 cuadros/s clasificados, 103 ms por cuadro (ventana de votos 0.8 s)
+17:55:28 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, 53.1, -35.6, -0.0, 75.0, 0.0]
+17:55:28 [SOBRE-CAJA REAL] en la pose de soltar: espero 2 s
+17:55:30 [SOBRE-CAJA REAL] SOLTAR: abrir la pinza
+17:55:30 [PINZA] DO7 = 0
+17:55:31 [SOBRE-CAJA REAL] volver al reposo: recorrido continuo, 3 puntos sin paradas
+17:55:32 [17:55:32] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=3, hueco máx=1.03 s
+17:55:35 [SOBRE-CAJA REAL] volver al reposo: J=[-49.3, 35.4, -23.7, -0.0, 75.0, 0.0]
+17:55:36 [17:55:36] camara 1: 9.0 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+17:55:40 [SOBRE-CAJA REAL] volver al reposo: J=[-24.7, 17.7, -11.9, -0.0, 75.0, 0.0]
+17:55:43 [17:55:43] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+17:55:46 [SOBRE-CAJA REAL] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+17:55:46 [17:55:46] retiro OK: ciclo de transporte completado
+17:55:46 [17:55:46] PC -> PLC : ['Listo', 'RetiroCompleto', 'FueraDeZona']  (estado robot: hecho)
+17:55:46 [17:55:46] camara 1: 9.4 cuadros/s clasificados, 82 ms por cuadro (ventana de votos 0.8 s)
+17:55:47 [17:55:47] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+17:55:53 [17:55:53] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=3, hueco máx=1.12 s
+17:55:56 [17:55:56] camara 1: 9.1 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+17:56:03 [17:56:03] estadística 10 s: tramas del PLC=85 (~8.5/s), huecos>0.3 s=1, hueco máx=1.13 s
+17:56:06 [17:56:06] camara 1: 9.1 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+17:56:13 [17:56:13] estadística 10 s: tramas del PLC=85 (~8.5/s), huecos>0.3 s=1, hueco máx=1.11 s
+17:56:16 [17:56:16] camara 1: 9.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+17:56:23 [17:56:23] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=2, hueco máx=1.02 s
+17:56:26 [17:56:26] camara 1: 9.3 cuadros/s clasificados, 83 ms por cuadro (ventana de votos 0.8 s)
+17:56:33 [17:56:33] estadística 10 s: tramas del PLC=86 (~8.6/s), huecos>0.3 s=1, hueco máx=1.02 s
+17:56:36 [17:56:36] camara 1: 9.2 cuadros/s clasificados, 92 ms por cuadro (ventana de votos 0.8 s)
+17:56:43 [17:56:43] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+17:56:46 [17:56:46] camara 1: 9.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+17:56:53 [17:56:53] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.02 s
+17:56:56 [17:56:56] camara 1: 9.7 cuadros/s clasificados, 83 ms por cuadro (ventana de votos 0.8 s)
+17:57:03 [17:57:03] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=1, hueco máx=1.02 s
+17:57:06 [17:57:06] camara 1: 8.6 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+17:57:10 [lanzador] enviando SIGINT (Ctrl+C) al grupo 34014
+17:57:10 [17:57:10] conexión cerrada
+17:57:10 [lanzador] termino con codigo 0 (detenido desde el lanzador)

@@ -1,0 +1,13 @@
+--- VEVAS_RWS.mod (5 %)
++++ VEVAS_RWS.mod
+@@ -3 +3 @@
+-  ! C02: MoveAbsJ \T, t >= kPico*|dq|/vLim por eje (vLim = 5 % ficha). Texto <4800 car.
++  ! C02: MoveAbsJ \T, t >= kPico*|dq|/vLim por eje (vLim = 50 % ficha). Texto <4800 car.
+@@ -10 +10 @@
+-  LOCAL CONST num vLim{6} := [12.5,12.5,12.5,16,16,21];
++  LOCAL CONST num vLim{6} := [125,125,125,160,160,210];
+--- rws_cliente.py (5 %)
++++ rws_cliente.py
+@@ -165 +165 @@
+-VLIM_DEG_S_DEFECTO = (12.5, 12.5, 12.5, 16.0, 16.0, 21.0)
++VLIM_DEG_S_DEFECTO = (125.0, 125.0, 125.0, 160.0, 160.0, 210.0)

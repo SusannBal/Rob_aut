@@ -1,0 +1,983 @@
+23:43:21 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/10_puente_tcp/servidor_pc.py --host 192.168.125.50 --puerto 2000 --robot transporte-real --actuar-con negro --pinza real --pinza-senal DO7 --pinza-tipo mono --clasificador camara --velocidad 25 --interfaz 9200 --no-abrir --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+23:43:22 ATENCION: con este modo el BRAZO REAL SE MUEVE SOLO cuando la vision detecta una caja (negro). Condiciones: AUTO con motores ON y servidor VEVAS activo, docente presente, zona libre y una persona con la mano en el paro de emergencia.
+23:43:22 OJO: el PLC espera T_Robot = 15 s y el recorrido dura ~30 s: ampliar T_Robot (>= 45 s) antes, o el PLC declarara falla mientras el brazo se mueve.
+23:43:22 INTERFAZ: sin confirmaciones por terminal (decision del operador). Siguen vigentes C02 verificado y el GO de hoy, el docente y la seta.
+23:43:22 VELOCIDAD programada: 25.0 % de la ficha ABB (tope del GO de hoy: 50.0).
+23:43:22 PINZA REAL: la DO DO7 cerrara la pinza. Valvula monoestable: si se pierde la señal la pinza ABRE y la caja cae. Necesita aire a 4 bar y la salida cableada a la bobina (con el docente).
+23:43:22 TRANSPORTE: el brazo pedira UN solo PERMISO en esta terminal: antes de bajar 35 mm (centrado por la camara); despues agarra, lleva, suelta y vuelve solo. Mientras espera, el servidor sigue hablando con el PLC: Windows debe haber ampliado T_Robot (los permisos suman tiempo).
+23:43:22 camaras: lateral no se usa: dispositivo /dev/video1 no existe (camara desconectada)
+23:43:22 camaras: abiertas ['cam1']
+23:43:22 AVISO camaras: {'lateral': 'dispositivo /dev/video1 no existe (camara desconectada)'}
+23:43:22 Clasificador: CAMARA 1 (el color ya NO sale de resultado.txt; 'resultado negro/blanco' no tiene efecto)
+23:43:22 AVISO: SIN vigilancia de intrusos (--sin-vigilancia o --interfaz: sin pausas de verificacion): solo protege la seta.
+23:43:22 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+23:43:22 Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.
+23:43:23 [23:43:23] PLC conectado desde 192.168.125.30:56529
+23:43:23 [23:43:23] conexión cerrada
+23:43:24 pose inicial: 3 ordenes, ~2 s
+23:43:24 [23:43:24] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:25 [23:43:25] PLC conectado desde 192.168.125.30:59876
+23:43:25 [23:43:25] PLC -> PC : -
+23:43:25 [23:43:25] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:43:26 pose inicial: 3 ordenes, ~2 s
+23:43:26 [23:43:26] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:27 AVISO: la CAMARA CAM1 SE MOVIO (7 px respecto a la referencia ArUco); recalibrar
+23:43:28 pose inicial: 3 ordenes, ~2 s
+23:43:28 [23:43:28] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:28 pose inicial: 3 ordenes, ~2 s
+23:43:29 [23:43:29] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:29 pose inicial: 3 ordenes, ~2 s
+23:43:29 [23:43:29] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:29 pose inicial: 3 ordenes, ~2 s
+23:43:29 [23:43:29] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:32 [23:43:32] camara 1: 5.6 cuadros/s clasificados, 177 ms por cuadro (ventana de votos 1.2 s)
+23:43:34 pose inicial: 3 ordenes, ~2 s
+23:43:34 [23:43:34] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:35 [23:43:35] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+23:43:36 pose inicial: 3 ordenes, ~2 s
+23:43:36 [23:43:36] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:36 pose inicial: 3 ordenes, ~2 s
+23:43:36 [23:43:36] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:36 pose inicial: 3 ordenes, ~2 s
+23:43:36 [23:43:36] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:37 pose inicial: 3 ordenes, ~2 s
+23:43:37 [23:43:37] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:37 pose inicial: 3 ordenes, ~2 s
+23:43:37 [23:43:37] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:39 pose inicial: 3 ordenes, ~2 s
+23:43:39 [23:43:39] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:39 pose inicial: 3 ordenes, ~2 s
+23:43:39 [23:43:39] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:39 pose inicial: 3 ordenes, ~2 s
+23:43:39 [23:43:39] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:40 pose inicial: 3 ordenes, ~2 s
+23:43:40 [23:43:40] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:43:42 [23:43:42] camara 1: 5.9 cuadros/s clasificados, 170 ms por cuadro (ventana de votos 1.1 s)
+23:43:43 [23:43:43] PLC -> PC : ['CajaEnLectura']
+23:43:43 [23:43:43] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:43:45 [23:43:45] CAJA FUERA DE ALCANCE del brazo (centro=(296, 238), giro=-7.1): no hay solucion vertical para la bajada vertical de -10 mm desde esa pose (fuera de alcance o cerca de una singularidad) -> se manda NO SEGURO para recircularla; acomoda la caja cerca del centro de lectura
+23:43:45 [23:43:45] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=-7 | centro=[296, 238] | ciclico=no | brazo=no actua
+23:43:45 [23:43:45] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+23:43:45 [23:43:45] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:43:45 [23:43:45] PLC -> PC : ['ResultadoRecibido']
+23:43:45 [23:43:45] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:43:45 [23:43:45] PLC -> PC : -
+23:43:46 [23:43:46] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:43:52 [23:43:52] camara 1: 5.4 cuadros/s clasificados, 183 ms por cuadro (ventana de votos 1.2 s)
+23:43:55 [23:43:55] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:44:02 [23:44:02] camara 1: 6.8 cuadros/s clasificados, 149 ms por cuadro (ventana de votos 1.0 s)
+23:44:04 [23:44:04] PLC -> PC : ['CajaEnLectura']
+23:44:04 [23:44:04] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:44:05 pose inicial: 3 ordenes, ~2 s
+23:44:05 [23:44:05] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:05 [23:44:05] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.13 s
+23:44:05 [23:44:05] CAJA FUERA DE ALCANCE del brazo (centro=(292, 231), giro=12.0): no hay solucion vertical para la bajada vertical de -10 mm desde esa pose (fuera de alcance o cerca de una singularidad) -> se manda NO SEGURO para recircularla; acomoda la caja cerca del centro de lectura
+23:44:05 [23:44:05] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=+12 | centro=[292, 231] | ciclico=no | brazo=no actua
+23:44:05 [23:44:05] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+23:44:06 [23:44:06] PLC -> PC : ['ResultadoRecibido']
+23:44:06 [23:44:06] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:44:06 [23:44:06] PLC -> PC : -
+23:44:06 [23:44:06] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:44:12 [23:44:12] camara 1: 6.3 cuadros/s clasificados, 160 ms por cuadro (ventana de votos 1.0 s)
+23:44:15 [23:44:15] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.06 s
+23:44:21 pose inicial: 3 ordenes, ~2 s
+23:44:21 [23:44:21] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:22 pose inicial: 3 ordenes, ~2 s
+23:44:22 [23:44:22] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:22 pose inicial: 3 ordenes, ~2 s
+23:44:22 [23:44:22] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:22 [23:44:22] camara 1: 3.8 cuadros/s clasificados, 256 ms por cuadro (ventana de votos 1.7 s)
+23:44:22 pose inicial: 3 ordenes, ~2 s
+23:44:22 [23:44:22] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:22 pose inicial: 3 ordenes, ~2 s
+23:44:22 [23:44:22] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:22 pose inicial: 3 ordenes, ~2 s
+23:44:22 [23:44:22] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:44:25 [23:44:25] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:44:32 [23:44:32] camara 1: 6.1 cuadros/s clasificados, 166 ms por cuadro (ventana de votos 1.1 s)
+23:44:35 [23:44:35] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:44:42 [23:44:42] camara 1: 6.3 cuadros/s clasificados, 157 ms por cuadro (ventana de votos 1.0 s)
+23:44:45 [23:44:45] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:44:52 [23:44:52] camara 1: 6.1 cuadros/s clasificados, 161 ms por cuadro (ventana de votos 1.1 s)
+23:44:55 [23:44:55] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:45:02 [23:45:02] camara 1: 5.8 cuadros/s clasificados, 168 ms por cuadro (ventana de votos 1.1 s)
+23:45:05 [23:45:05] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+23:45:12 [23:45:12] camara 1: 6.2 cuadros/s clasificados, 159 ms por cuadro (ventana de votos 1.0 s)
+23:45:15 [23:45:15] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.14 s
+23:45:22 [23:45:22] camara 1: 6.1 cuadros/s clasificados, 162 ms por cuadro (ventana de votos 1.1 s)
+23:45:26 [23:45:26] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:45:32 [23:45:32] camara 1: 6.1 cuadros/s clasificados, 165 ms por cuadro (ventana de votos 1.1 s)
+23:45:36 [23:45:36] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:45:42 [23:45:42] camara 1: 6.4 cuadros/s clasificados, 157 ms por cuadro (ventana de votos 1.0 s)
+23:45:46 [23:45:46] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:45:52 [23:45:52] camara 1: 6.5 cuadros/s clasificados, 155 ms por cuadro (ventana de votos 1.0 s)
+23:45:56 [23:45:56] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:46:02 [23:46:02] camara 1: 6.3 cuadros/s clasificados, 154 ms por cuadro (ventana de votos 1.0 s)
+23:46:06 [23:46:06] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:46:12 [23:46:12] camara 1: 6.8 cuadros/s clasificados, 145 ms por cuadro (ventana de votos 0.9 s)
+23:46:16 [23:46:16] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:46:22 [23:46:22] camara 1: 6.9 cuadros/s clasificados, 142 ms por cuadro (ventana de votos 0.9 s)
+23:46:26 [23:46:26] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:46:32 [23:46:32] camara 1: 6.9 cuadros/s clasificados, 141 ms por cuadro (ventana de votos 0.9 s)
+23:46:36 [23:46:36] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:46:42 [23:46:42] camara 1: 7.0 cuadros/s clasificados, 139 ms por cuadro (ventana de votos 0.9 s)
+23:46:46 [23:46:46] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:46:52 [23:46:52] camara 1: 6.7 cuadros/s clasificados, 147 ms por cuadro (ventana de votos 1.0 s)
+23:46:56 [23:46:56] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:47:02 [23:47:02] camara 1: 7.0 cuadros/s clasificados, 140 ms por cuadro (ventana de votos 0.9 s)
+23:47:06 [23:47:06] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:47:12 [23:47:12] camara 1: 7.3 cuadros/s clasificados, 136 ms por cuadro (ventana de votos 0.9 s)
+23:47:16 [23:47:16] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:47:22 [23:47:22] camara 1: 6.8 cuadros/s clasificados, 144 ms por cuadro (ventana de votos 1.0 s)
+23:47:26 [23:47:26] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:47:30 pose inicial: 3 ordenes, ~2 s
+23:47:30 [23:47:30] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:47:32 [23:47:32] camara 1: 4.9 cuadros/s clasificados, 202 ms por cuadro (ventana de votos 1.3 s)
+23:47:33 pose inicial: 3 ordenes, ~2 s
+23:47:33 [23:47:33] POSE INICIAL (interfaz): el robot no llego en 'pose inicial': No listo: RAPID detenido; el puntero de programa no está confirmado en VEVAS_RWS/VevasServidor
+23:47:36 [23:47:36] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.15 s
+23:47:42 [23:47:42] camara 1: 5.0 cuadros/s clasificados, 198 ms por cuadro (ventana de votos 1.3 s)
+23:47:46 [23:47:46] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.13 s
+23:47:52 [23:47:52] camara 1: 4.7 cuadros/s clasificados, 207 ms por cuadro (ventana de votos 1.4 s)
+23:47:56 [23:47:56] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.02 s
+23:48:02 [23:48:02] camara 1: 4.7 cuadros/s clasificados, 207 ms por cuadro (ventana de votos 1.4 s)
+23:48:06 [23:48:06] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+23:48:12 [23:48:12] camara 1: 4.8 cuadros/s clasificados, 210 ms por cuadro (ventana de votos 1.4 s)
+23:48:16 [23:48:16] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:48:22 [23:48:22] camara 1: 7.8 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+23:48:26 [23:48:26] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:48:32 [23:48:32] camara 1: 8.0 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+23:48:36 [23:48:36] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:48:42 [23:48:42] camara 1: 7.5 cuadros/s clasificados, 129 ms por cuadro (ventana de votos 0.9 s)
+23:48:46 [23:48:46] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:48:52 [23:48:52] camara 1: 7.6 cuadros/s clasificados, 129 ms por cuadro (ventana de votos 0.9 s)
+23:48:56 [23:48:56] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.11 s
+23:49:02 [23:49:02] camara 1: 7.9 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+23:49:06 [23:49:06] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+23:49:12 [23:49:12] camara 1: 8.0 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+23:49:16 [23:49:16] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.01 s
+23:49:22 [23:49:22] camara 1: 7.5 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.9 s)
+23:49:27 [23:49:27] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:49:32 [23:49:32] camara 1: 7.8 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:49:37 [23:49:37] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:49:42 [23:49:42] camara 1: 7.6 cuadros/s clasificados, 128 ms por cuadro (ventana de votos 0.9 s)
+23:49:47 [23:49:47] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+23:49:52 [23:49:52] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:49:57 [23:49:57] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+23:50:02 [23:50:02] camara 1: 7.2 cuadros/s clasificados, 136 ms por cuadro (ventana de votos 0.9 s)
+23:50:07 [23:50:07] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:50:12 [23:50:12] camara 1: 7.5 cuadros/s clasificados, 131 ms por cuadro (ventana de votos 0.9 s)
+23:50:17 [23:50:17] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:50:22 [23:50:22] camara 1: 7.3 cuadros/s clasificados, 135 ms por cuadro (ventana de votos 0.9 s)
+23:50:27 [23:50:27] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:50:32 [23:50:32] camara 1: 8.3 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:50:37 [23:50:37] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:50:42 [23:50:42] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+23:50:47 [23:50:47] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:50:52 [23:50:52] camara 1: 8.3 cuadros/s clasificados, 116 ms por cuadro (ventana de votos 0.8 s)
+23:50:57 [23:50:57] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.13 s
+23:51:02 [23:51:02] camara 1: 8.8 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+23:51:07 [23:51:07] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:51:12 [23:51:12] camara 1: 7.9 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+23:51:17 [23:51:17] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:51:22 [23:51:22] camara 1: 8.5 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+23:51:27 [23:51:27] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:51:32 [23:51:32] camara 1: 7.6 cuadros/s clasificados, 128 ms por cuadro (ventana de votos 0.9 s)
+23:51:37 [23:51:37] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.04 s
+23:51:42 [23:51:42] camara 1: 7.8 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+23:51:47 [23:51:47] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:51:52 [23:51:52] camara 1: 8.1 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:51:57 [23:51:57] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+23:52:02 [23:52:02] camara 1: 7.8 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+23:52:07 [23:52:07] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:52:12 [23:52:12] camara 1: 8.1 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:52:17 [23:52:17] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:52:22 [23:52:22] camara 1: 7.9 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+23:52:25 pose inicial: 3 ordenes, ~2 s
+23:52:27 [23:52:27] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:52:29 [23:52:29] POSE INICIAL (interfaz): el brazo llego a la pose inicial (diferencia maxima 0.019 grados)
+23:52:29 [23:52:29] robot REARMADO por el operador
+23:52:32 [23:52:32] camara 1: 4.4 cuadros/s clasificados, 226 ms por cuadro (ventana de votos 1.5 s)
+23:52:37 [23:52:37] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+23:52:42 [23:52:42] camara 1: 4.2 cuadros/s clasificados, 234 ms por cuadro (ventana de votos 1.6 s)
+23:52:47 [23:52:47] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:52:52 [23:52:52] camara 1: 5.1 cuadros/s clasificados, 198 ms por cuadro (ventana de votos 1.3 s)
+23:52:53 [23:52:53] PLC -> PC : ['CajaEnLectura']
+23:52:53 [23:52:53] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:52:55 [23:52:55] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=[34, 452] | ciclico=no | brazo=no actua
+23:52:55 [23:52:55] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+23:52:55 [23:52:55] PLC -> PC : ['ResultadoRecibido']
+23:52:55 [23:52:55] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:52:55 [23:52:55] PLC -> PC : -
+23:52:55 [23:52:55] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:52:57 [23:52:57] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:53:02 [23:53:02] camara 1: 4.8 cuadros/s clasificados, 206 ms por cuadro (ventana de votos 1.4 s)
+23:53:07 [23:53:07] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:53:12 [23:53:12] camara 1: 5.4 cuadros/s clasificados, 182 ms por cuadro (ventana de votos 1.2 s)
+23:53:17 [23:53:17] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.12 s
+23:53:22 [23:53:22] camara 1: 5.6 cuadros/s clasificados, 177 ms por cuadro (ventana de votos 1.2 s)
+23:53:27 [23:53:27] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:53:28 [23:53:28] PLC -> PC : ['CajaEnLectura']
+23:53:28 [23:53:28] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:53:30 [23:53:30] LECTURA -> PLC: NEGRO (ResNegro) | giro=+13 | centro=[312, 233] | ciclico=no | brazo=ACTUA
+23:53:30 [23:53:30] PC -> PLC : ['Listo', 'ResNegro']  (estado robot: publicado)
+23:53:30 [23:53:30] PLC -> PC : ['ResultadoRecibido']
+23:53:30 [23:53:30] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:53:30 [23:53:30] PLC -> PC : -
+23:53:32 [23:53:32] camara 1: 4.0 cuadros/s clasificados, 275 ms por cuadro (ventana de votos 1.6 s)
+23:53:33 [SOBRE-CAJA REAL] caja con giro +13 grados -> J6 = 19.5; ~14 s de movimiento (sin contar permisos); ruta: directa; recojo: actual
+23:53:33 [SOBRE-CAJA REAL] centrado por camara: caja en pixel (312, 233) -> hover desplazado dx=+13.9 mm, dy=-4.6 mm
+23:53:33 [PINZA] DO7 = 0
+23:53:34 [SOBRE-CAJA REAL] al hover: recorrido continuo, 2 puntos sin paradas
+23:53:35 [SOBRE-CAJA REAL] al hover: J=[7.4, 24.8, -31.3, 0.1, 78.8, 9.8]
+23:53:37 [SOBRE-CAJA REAL] al hover: J=[14.7, 49.5, -62.7, 0.3, 82.7, 19.6]
+23:53:37 [SOBRE-CAJA REAL] sobre la caja: espero 3 s antes de bajar 50 mm
+23:53:37 [23:53:37] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.05 s
+23:53:40 [SOBRE-CAJA REAL] bajada vertical 50 mm: J=[14.7, 41.7, -39.9, 0.3, 67.7, 19.5]
+23:53:42 [SOBRE-CAJA REAL] abajo: CERRAR la pinza
+23:53:42 [PINZA] DO7 = 1
+23:53:42 [23:53:42] camara 1: 6.2 cuadros/s clasificados, 168 ms por cuadro (ventana de votos 1.0 s)
+23:53:43 [SOBRE-CAJA REAL] levantar y llevar a un costado: recorrido continuo, 6 puntos sin paradas
+23:53:44 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 19.5]
+23:53:45 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-14.2, 32.3, -48.3, -0.1, 85.0, 13.0]
+23:53:47 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-44.1, 12.5, -24.1, -0.0, 80.0, 6.5]
+23:53:48 [23:53:48] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:53:48 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, -7.2, 0.0, -0.0, 75.0, 0.0]
+23:53:49 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, 23.0, -17.8, -0.0, 75.0, 0.0]
+23:53:51 [SOBRE-CAJA REAL] levantar y llevar a un costado: J=[-74.0, 53.1, -35.6, -0.0, 75.0, 0.0]
+23:53:51 [SOBRE-CAJA REAL] en la pose de soltar: espero 2 s
+23:53:52 [23:53:52] camara 1: 6.6 cuadros/s clasificados, 150 ms por cuadro (ventana de votos 1.0 s)
+23:53:53 [SOBRE-CAJA REAL] SOLTAR: abrir la pinza
+23:53:53 [PINZA] DO7 = 0
+23:53:54 [SOBRE-CAJA REAL] volver al reposo: recorrido continuo, 3 puntos sin paradas
+23:53:55 [SOBRE-CAJA REAL] volver al reposo: J=[-49.3, 35.4, -23.7, -0.0, 75.0, 0.0]
+23:53:55 [SOBRE-CAJA REAL] volver al reposo: J=[-24.7, 17.7, -11.9, -0.0, 75.0, 0.0]
+23:53:57 [SOBRE-CAJA REAL] volver al reposo: J=[-0.0, -0.0, 0.0, 0.0, 75.0, 0.0]
+23:53:57 [23:53:57] retiro OK: ciclo de transporte completado
+23:53:57 [23:53:57] PC -> PLC : ['Listo', 'RetiroCompleto', 'FueraDeZona']  (estado robot: hecho)
+23:53:58 [23:53:58] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:53:58 [23:53:58] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:54:02 [23:54:02] camara 1: 5.5 cuadros/s clasificados, 177 ms por cuadro (ventana de votos 1.2 s)
+23:54:08 [23:54:08] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+23:54:12 [23:54:12] camara 1: 5.5 cuadros/s clasificados, 179 ms por cuadro (ventana de votos 1.2 s)
+23:54:18 [23:54:18] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+23:54:22 [23:54:22] camara 1: 5.3 cuadros/s clasificados, 183 ms por cuadro (ventana de votos 1.2 s)
+23:54:28 [23:54:28] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:54:32 [23:54:32] camara 1: 5.6 cuadros/s clasificados, 177 ms por cuadro (ventana de votos 1.2 s)
+23:54:38 [23:54:38] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:54:42 [23:54:42] camara 1: 5.2 cuadros/s clasificados, 189 ms por cuadro (ventana de votos 1.3 s)
+23:54:48 [23:54:48] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:54:52 [23:54:52] camara 1: 5.4 cuadros/s clasificados, 182 ms por cuadro (ventana de votos 1.2 s)
+23:54:55 [23:54:55] PLC -> PC : ['CajaEnLectura']
+23:54:55 [23:54:55] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:54:56 [23:54:56] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=[34, 451] | ciclico=no | brazo=no actua
+23:54:56 [23:54:56] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+23:54:56 [23:54:56] PLC -> PC : ['ResultadoRecibido']
+23:54:56 [23:54:56] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:54:57 [23:54:57] PLC -> PC : -
+23:54:57 [23:54:57] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:54:58 [23:54:58] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:55:02 [23:55:02] camara 1: 5.3 cuadros/s clasificados, 190 ms por cuadro (ventana de votos 1.2 s)
+23:55:08 [23:55:08] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+23:55:12 [23:55:12] camara 1: 7.8 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.8 s)
+23:55:18 [23:55:18] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:55:22 [23:55:22] camara 1: 8.5 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+23:55:28 [23:55:28] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:55:31 [23:55:31] PLC -> PC : ['CajaEnLectura']
+23:55:31 [23:55:31] PC -> PLC : ['Listo']  (estado robot: leyendo)
+23:55:32 [23:55:32] camara 1: 6.4 cuadros/s clasificados, 150 ms por cuadro (ventana de votos 1.0 s)
+23:55:33 [23:55:33] LECTURA -> PLC: NOSAFE (ResNoSeguro) | giro=- | centro=[34, 451] | ciclico=no | brazo=no actua
+23:55:33 [23:55:33] PC -> PLC : ['Listo', 'ResNoSeguro']  (estado robot: publicado)
+23:55:33 [23:55:33] PLC -> PC : ['ResultadoRecibido']
+23:55:33 [23:55:33] PC -> PLC : ['Listo']  (estado robot: limpiando)
+23:55:33 [23:55:33] PLC -> PC : -
+23:55:33 [23:55:33] PC -> PLC : ['Listo', 'FueraDeZona']  (estado robot: idle)
+23:55:38 [23:55:38] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:55:42 [23:55:42] camara 1: 5.1 cuadros/s clasificados, 189 ms por cuadro (ventana de votos 1.3 s)
+23:55:48 [23:55:48] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+23:55:52 [23:55:52] camara 1: 5.4 cuadros/s clasificados, 181 ms por cuadro (ventana de votos 1.2 s)
+23:55:58 [23:55:58] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:56:02 [23:56:02] camara 1: 5.0 cuadros/s clasificados, 192 ms por cuadro (ventana de votos 1.3 s)
+23:56:08 [23:56:08] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=3, hueco máx=1.12 s
+23:56:12 [23:56:12] camara 1: 4.9 cuadros/s clasificados, 198 ms por cuadro (ventana de votos 1.3 s)
+23:56:18 [23:56:18] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:56:22 [23:56:22] camara 1: 6.0 cuadros/s clasificados, 172 ms por cuadro (ventana de votos 1.1 s)
+23:56:28 [23:56:28] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+23:56:32 [23:56:32] camara 1: 8.1 cuadros/s clasificados, 120 ms por cuadro (ventana de votos 0.8 s)
+23:56:38 [23:56:38] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:56:42 [23:56:42] camara 1: 8.1 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:56:48 [23:56:48] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:56:52 [23:56:52] camara 1: 7.0 cuadros/s clasificados, 140 ms por cuadro (ventana de votos 0.9 s)
+23:56:58 [23:56:58] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.01 s
+23:57:02 [23:57:02] camara 1: 6.4 cuadros/s clasificados, 155 ms por cuadro (ventana de votos 1.0 s)
+23:57:08 [23:57:08] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:57:12 [23:57:12] camara 1: 6.0 cuadros/s clasificados, 162 ms por cuadro (ventana de votos 1.1 s)
+23:57:18 [23:57:18] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+23:57:22 [23:57:22] camara 1: 7.7 cuadros/s clasificados, 133 ms por cuadro (ventana de votos 0.8 s)
+23:57:28 [23:57:28] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:57:32 [23:57:32] camara 1: 7.5 cuadros/s clasificados, 131 ms por cuadro (ventana de votos 0.9 s)
+23:57:38 [23:57:38] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:57:42 [23:57:42] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:57:48 [23:57:48] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:57:52 [23:57:52] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:57:58 [23:57:58] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+23:58:02 [23:58:02] camara 1: 8.1 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:58:08 [23:58:08] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:58:12 [23:58:12] camara 1: 7.8 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+23:58:18 [23:58:18] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.13 s
+23:58:22 [23:58:22] camara 1: 7.8 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:58:28 [23:58:28] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:58:32 [23:58:32] camara 1: 7.8 cuadros/s clasificados, 125 ms por cuadro (ventana de votos 0.8 s)
+23:58:38 [23:58:38] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:58:42 [23:58:42] camara 1: 7.9 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+23:58:48 [23:58:48] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+23:58:52 [23:58:52] camara 1: 8.1 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+23:58:58 [23:58:58] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.13 s
+23:59:02 [23:59:02] camara 1: 7.8 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+23:59:08 [23:59:08] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.12 s
+23:59:12 [23:59:12] camara 1: 8.2 cuadros/s clasificados, 119 ms por cuadro (ventana de votos 0.8 s)
+23:59:19 [23:59:19] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:59:22 [23:59:22] camara 1: 7.5 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.9 s)
+23:59:29 [23:59:29] estadística 10 s: tramas del PLC=85 (~8.5/s), huecos>0.3 s=0, hueco máx=0.14 s
+23:59:32 [23:59:32] camara 1: 7.9 cuadros/s clasificados, 125 ms por cuadro (ventana de votos 0.8 s)
+23:59:39 [23:59:39] estadística 10 s: tramas del PLC=87 (~8.7/s), huecos>0.3 s=1, hueco máx=1.11 s
+23:59:42 [23:59:42] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+23:59:49 [23:59:49] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.11 s
+23:59:52 [23:59:52] camara 1: 8.1 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+23:59:59 [23:59:59] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.05 s
+00:00:02 [00:00:02] camara 1: 9.3 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+00:00:09 [00:00:09] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:00:12 [00:00:12] camara 1: 9.6 cuadros/s clasificados, 102 ms por cuadro (ventana de votos 0.8 s)
+00:00:19 [00:00:19] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:00:22 [00:00:22] camara 1: 10.0 cuadros/s clasificados, 99 ms por cuadro (ventana de votos 0.8 s)
+00:00:29 [00:00:29] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:00:32 [00:00:32] camara 1: 9.3 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+00:00:39 [00:00:39] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:00:42 [00:00:42] camara 1: 9.7 cuadros/s clasificados, 102 ms por cuadro (ventana de votos 0.8 s)
+00:00:49 [00:00:49] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:00:52 [00:00:52] camara 1: 9.3 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+00:00:59 [00:00:59] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:01:02 [00:01:02] camara 1: 10.1 cuadros/s clasificados, 99 ms por cuadro (ventana de votos 0.8 s)
+00:01:09 [00:01:09] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:01:12 [00:01:12] camara 1: 9.9 cuadros/s clasificados, 100 ms por cuadro (ventana de votos 0.8 s)
+00:01:19 [00:01:19] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:01:22 [00:01:22] camara 1: 9.4 cuadros/s clasificados, 104 ms por cuadro (ventana de votos 0.8 s)
+00:01:29 [00:01:29] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:01:32 [00:01:32] camara 1: 9.5 cuadros/s clasificados, 102 ms por cuadro (ventana de votos 0.8 s)
+00:01:39 [00:01:39] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:01:42 [00:01:42] camara 1: 10.2 cuadros/s clasificados, 98 ms por cuadro (ventana de votos 0.8 s)
+00:01:49 [00:01:49] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:01:52 [00:01:52] camara 1: 9.3 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+00:01:59 [00:01:59] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:02:02 [00:02:02] camara 1: 8.9 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+00:02:09 [00:02:09] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:02:12 [00:02:12] camara 1: 8.9 cuadros/s clasificados, 108 ms por cuadro (ventana de votos 0.8 s)
+00:02:19 [00:02:19] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:02:22 [00:02:22] camara 1: 8.6 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:02:29 [00:02:29] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:02:32 [00:02:32] camara 1: 8.2 cuadros/s clasificados, 120 ms por cuadro (ventana de votos 0.8 s)
+00:02:39 [00:02:39] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:02:42 [00:02:42] camara 1: 8.5 cuadros/s clasificados, 120 ms por cuadro (ventana de votos 0.8 s)
+00:02:49 [00:02:49] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:02:52 [00:02:52] camara 1: 9.3 cuadros/s clasificados, 105 ms por cuadro (ventana de votos 0.8 s)
+00:02:59 [00:02:59] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:03:02 [00:03:02] camara 1: 8.5 cuadros/s clasificados, 115 ms por cuadro (ventana de votos 0.8 s)
+00:03:09 [00:03:09] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:03:12 [00:03:12] camara 1: 8.8 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:03:19 [00:03:19] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:03:22 [00:03:22] camara 1: 8.7 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:03:29 [00:03:29] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:03:32 [00:03:32] camara 1: 8.8 cuadros/s clasificados, 113 ms por cuadro (ventana de votos 0.8 s)
+00:03:40 [00:03:40] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:03:42 [00:03:42] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:03:50 [00:03:50] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:03:52 [00:03:52] camara 1: 9.1 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+00:04:00 [00:04:00] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:04:02 [00:04:02] camara 1: 8.6 cuadros/s clasificados, 113 ms por cuadro (ventana de votos 0.8 s)
+00:04:10 [00:04:10] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.12 s
+00:04:12 [00:04:12] camara 1: 8.7 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:04:20 [00:04:20] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:04:22 [00:04:22] camara 1: 8.9 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:04:30 [00:04:30] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:04:32 [00:04:32] camara 1: 8.6 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:04:40 [00:04:40] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:04:42 [00:04:42] camara 1: 9.0 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+00:04:50 [00:04:50] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:04:52 [00:04:52] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:05:00 [00:05:00] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:05:02 [00:05:02] camara 1: 8.6 cuadros/s clasificados, 116 ms por cuadro (ventana de votos 0.8 s)
+00:05:10 [00:05:10] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:05:12 [00:05:12] camara 1: 8.3 cuadros/s clasificados, 119 ms por cuadro (ventana de votos 0.8 s)
+00:05:20 [00:05:20] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:05:22 [00:05:22] camara 1: 8.8 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:05:30 [00:05:30] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=3, hueco máx=1.03 s
+00:05:32 [00:05:32] camara 1: 8.6 cuadros/s clasificados, 115 ms por cuadro (ventana de votos 0.8 s)
+00:05:40 [00:05:40] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:05:42 [00:05:42] camara 1: 7.7 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+00:05:50 [00:05:50] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:05:52 [00:05:52] camara 1: 7.8 cuadros/s clasificados, 125 ms por cuadro (ventana de votos 0.8 s)
+00:06:00 [00:06:00] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:06:02 [00:06:02] camara 1: 7.9 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+00:06:10 [00:06:10] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:06:12 [00:06:12] camara 1: 7.8 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+00:06:20 [00:06:20] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:06:22 [00:06:22] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+00:06:30 [00:06:30] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:06:32 [00:06:32] camara 1: 7.9 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+00:06:40 [00:06:40] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:06:42 [00:06:42] camara 1: 7.8 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+00:06:50 [00:06:50] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:06:52 [00:06:52] camara 1: 8.0 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+00:07:00 [00:07:00] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:07:02 [00:07:02] camara 1: 7.4 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.9 s)
+00:07:10 [00:07:10] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:07:12 [00:07:12] camara 1: 9.1 cuadros/s clasificados, 108 ms por cuadro (ventana de votos 0.8 s)
+00:07:20 [00:07:20] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:07:22 [00:07:22] camara 1: 8.7 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:07:31 [00:07:31] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+00:07:32 [00:07:32] camara 1: 8.9 cuadros/s clasificados, 109 ms por cuadro (ventana de votos 0.8 s)
+00:07:41 [00:07:41] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:07:42 [00:07:42] camara 1: 8.9 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:07:51 [00:07:51] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:07:52 [00:07:52] camara 1: 8.7 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:08:01 [00:08:01] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:08:02 [00:08:02] camara 1: 8.7 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:08:11 [00:08:11] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:08:12 [00:08:12] camara 1: 8.3 cuadros/s clasificados, 120 ms por cuadro (ventana de votos 0.8 s)
+00:08:21 [00:08:21] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:08:22 [00:08:22] camara 1: 8.0 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+00:08:31 [00:08:31] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:08:32 [00:08:32] camara 1: 7.9 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+00:08:41 [00:08:41] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:08:42 [00:08:42] camara 1: 8.0 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+00:08:51 [00:08:51] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:08:52 [00:08:52] camara 1: 7.9 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+00:09:01 [00:09:01] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:09:02 [00:09:02] camara 1: 8.0 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+00:09:11 [00:09:11] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:09:12 [00:09:12] camara 1: 8.6 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:09:21 [00:09:21] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:09:22 [00:09:22] camara 1: 9.0 cuadros/s clasificados, 107 ms por cuadro (ventana de votos 0.8 s)
+00:09:31 [00:09:31] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:09:32 [00:09:32] camara 1: 8.9 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:09:41 [00:09:41] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:09:42 [00:09:42] camara 1: 7.7 cuadros/s clasificados, 128 ms por cuadro (ventana de votos 0.8 s)
+00:09:51 [00:09:51] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:09:52 [00:09:52] camara 1: 8.4 cuadros/s clasificados, 116 ms por cuadro (ventana de votos 0.8 s)
+00:10:01 [00:10:01] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:10:02 [00:10:02] camara 1: 8.5 cuadros/s clasificados, 116 ms por cuadro (ventana de votos 0.8 s)
+00:10:11 [00:10:11] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:10:12 [00:10:12] camara 1: 8.0 cuadros/s clasificados, 125 ms por cuadro (ventana de votos 0.8 s)
+00:10:21 [00:10:21] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:10:22 [00:10:22] camara 1: 8.6 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:10:31 [00:10:31] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+00:10:32 [00:10:32] camara 1: 7.6 cuadros/s clasificados, 128 ms por cuadro (ventana de votos 0.8 s)
+00:10:41 [00:10:41] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:10:42 [00:10:42] camara 1: 7.6 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.9 s)
+00:10:51 [00:10:51] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:10:52 [00:10:52] camara 1: 9.1 cuadros/s clasificados, 108 ms por cuadro (ventana de votos 0.8 s)
+00:11:01 [00:11:01] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:11:02 [00:11:02] camara 1: 9.6 cuadros/s clasificados, 103 ms por cuadro (ventana de votos 0.8 s)
+00:11:11 [00:11:11] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:11:12 [00:11:12] camara 1: 9.1 cuadros/s clasificados, 106 ms por cuadro (ventana de votos 0.8 s)
+00:11:21 [00:11:21] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.02 s
+00:11:22 [00:11:22] camara 1: 9.5 cuadros/s clasificados, 102 ms por cuadro (ventana de votos 0.8 s)
+00:11:31 [00:11:31] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:11:32 [00:11:32] camara 1: 7.6 cuadros/s clasificados, 128 ms por cuadro (ventana de votos 0.9 s)
+00:11:41 [00:11:41] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:11:42 [00:11:42] camara 1: 9.4 cuadros/s clasificados, 104 ms por cuadro (ventana de votos 0.8 s)
+00:11:51 [00:11:51] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:11:52 [00:11:52] camara 1: 9.1 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:12:01 [00:12:01] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:12:02 [00:12:02] camara 1: 8.9 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:12:12 [00:12:12] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:12:12 [00:12:12] camara 1: 8.8 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:12:22 [00:12:22] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:12:22 [00:12:22] camara 1: 8.3 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:12:32 [00:12:32] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.02 s
+00:12:32 [00:12:32] camara 1: 9.4 cuadros/s clasificados, 104 ms por cuadro (ventana de votos 0.8 s)
+00:12:42 [00:12:42] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:12:42 [00:12:42] camara 1: 9.1 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:12:52 [00:12:52] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.12 s
+00:12:52 [00:12:52] camara 1: 8.6 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:13:02 [00:13:02] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:13:02 [00:13:02] camara 1: 8.9 cuadros/s clasificados, 113 ms por cuadro (ventana de votos 0.8 s)
+00:13:12 [00:13:12] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:13:12 [00:13:12] camara 1: 8.8 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:13:22 [00:13:22] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:13:22 [00:13:22] camara 1: 8.8 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:13:32 [00:13:32] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:13:32 [00:13:32] camara 1: 8.9 cuadros/s clasificados, 110 ms por cuadro (ventana de votos 0.8 s)
+00:13:42 [00:13:42] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:13:42 [00:13:42] camara 1: 9.2 cuadros/s clasificados, 108 ms por cuadro (ventana de votos 0.8 s)
+00:13:52 [00:13:52] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:13:52 [00:13:52] camara 1: 8.9 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:14:02 [00:14:02] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:14:02 [00:14:02] camara 1: 8.8 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:14:12 [00:14:12] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:14:12 [00:14:12] camara 1: 8.9 cuadros/s clasificados, 111 ms por cuadro (ventana de votos 0.8 s)
+00:14:22 [00:14:22] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:14:22 [00:14:22] camara 1: 8.4 cuadros/s clasificados, 115 ms por cuadro (ventana de votos 0.8 s)
+00:14:32 [00:14:32] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:14:32 [00:14:32] camara 1: 8.4 cuadros/s clasificados, 116 ms por cuadro (ventana de votos 0.8 s)
+00:14:42 [00:14:42] camara 1: 7.7 cuadros/s clasificados, 126 ms por cuadro (ventana de votos 0.8 s)
+00:14:42 [00:14:42] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:14:52 [00:14:52] camara 1: 8.8 cuadros/s clasificados, 112 ms por cuadro (ventana de votos 0.8 s)
+00:14:52 [00:14:52] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:15:02 [00:15:02] camara 1: 8.0 cuadros/s clasificados, 122 ms por cuadro (ventana de votos 0.8 s)
+00:15:02 [00:15:02] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:15:12 [00:15:12] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:15:12 [00:15:12] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:15:22 [00:15:22] camara 1: 8.2 cuadros/s clasificados, 120 ms por cuadro (ventana de votos 0.8 s)
+00:15:22 [00:15:22] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:15:32 [00:15:32] camara 1: 7.9 cuadros/s clasificados, 124 ms por cuadro (ventana de votos 0.8 s)
+00:15:32 [00:15:32] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:15:42 [00:15:42] camara 1: 7.9 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+00:15:42 [00:15:42] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:15:52 [00:15:52] camara 1: 8.2 cuadros/s clasificados, 121 ms por cuadro (ventana de votos 0.8 s)
+00:15:52 [00:15:52] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:16:02 [00:16:02] camara 1: 8.0 cuadros/s clasificados, 123 ms por cuadro (ventana de votos 0.8 s)
+00:16:02 [00:16:02] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:16:12 [00:16:12] camara 1: 8.7 cuadros/s clasificados, 114 ms por cuadro (ventana de votos 0.8 s)
+00:16:12 [00:16:12] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:16:22 [00:16:22] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:16:22 [00:16:22] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:16:32 [00:16:32] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:16:32 [00:16:32] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:16:42 [00:16:42] camara 1: 8.6 cuadros/s clasificados, 115 ms por cuadro (ventana de votos 0.8 s)
+00:16:42 [00:16:42] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:16:52 [00:16:52] camara 1: 8.2 cuadros/s clasificados, 119 ms por cuadro (ventana de votos 0.8 s)
+00:16:52 [00:16:52] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:17:02 [00:17:02] camara 1: 8.3 cuadros/s clasificados, 119 ms por cuadro (ventana de votos 0.8 s)
+00:17:03 [00:17:03] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:17:12 [00:17:12] camara 1: 8.4 cuadros/s clasificados, 117 ms por cuadro (ventana de votos 0.8 s)
+00:17:13 [00:17:13] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:17:22 [00:17:22] camara 1: 8.8 cuadros/s clasificados, 113 ms por cuadro (ventana de votos 0.8 s)
+00:17:23 [00:17:23] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:17:32 [00:17:32] camara 1: 7.3 cuadros/s clasificados, 132 ms por cuadro (ventana de votos 0.9 s)
+00:17:33 [00:17:33] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.02 s
+00:17:42 [00:17:42] camara 1: 6.9 cuadros/s clasificados, 144 ms por cuadro (ventana de votos 0.9 s)
+00:17:43 [00:17:43] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:17:52 [00:17:52] camara 1: 7.2 cuadros/s clasificados, 139 ms por cuadro (ventana de votos 0.9 s)
+00:17:53 [00:17:53] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:18:02 [00:18:02] camara 1: 6.8 cuadros/s clasificados, 146 ms por cuadro (ventana de votos 1.0 s)
+00:18:03 [00:18:03] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:18:12 [00:18:12] camara 1: 7.1 cuadros/s clasificados, 140 ms por cuadro (ventana de votos 0.9 s)
+00:18:13 [00:18:13] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:18:22 [00:18:22] camara 1: 6.6 cuadros/s clasificados, 148 ms por cuadro (ventana de votos 1.0 s)
+00:18:23 [00:18:23] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:18:32 [00:18:32] camara 1: 6.9 cuadros/s clasificados, 143 ms por cuadro (ventana de votos 0.9 s)
+00:18:33 [00:18:33] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:18:42 [00:18:42] camara 1: 7.3 cuadros/s clasificados, 136 ms por cuadro (ventana de votos 0.9 s)
+00:18:43 [00:18:43] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:18:52 [00:18:52] camara 1: 7.3 cuadros/s clasificados, 134 ms por cuadro (ventana de votos 0.9 s)
+00:18:53 [00:18:53] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:19:02 [00:19:02] camara 1: 7.1 cuadros/s clasificados, 138 ms por cuadro (ventana de votos 0.9 s)
+00:19:03 [00:19:03] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:19:12 [00:19:12] camara 1: 7.5 cuadros/s clasificados, 131 ms por cuadro (ventana de votos 0.9 s)
+00:19:13 [00:19:13] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:19:22 [00:19:22] camara 1: 7.3 cuadros/s clasificados, 133 ms por cuadro (ventana de votos 0.9 s)
+00:19:23 [00:19:23] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:19:32 [00:19:32] camara 1: 7.4 cuadros/s clasificados, 133 ms por cuadro (ventana de votos 0.9 s)
+00:19:33 [00:19:33] estadística 10 s: tramas del PLC=86 (~8.6/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:19:42 [00:19:42] camara 1: 7.7 cuadros/s clasificados, 127 ms por cuadro (ventana de votos 0.8 s)
+00:19:43 [00:19:43] estadística 10 s: tramas del PLC=88 (~8.8/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:19:52 [00:19:52] camara 1: 7.6 cuadros/s clasificados, 129 ms por cuadro (ventana de votos 0.9 s)
+00:19:53 [00:19:53] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:20:02 [00:20:02] camara 1: 7.6 cuadros/s clasificados, 129 ms por cuadro (ventana de votos 0.9 s)
+00:20:03 [00:20:03] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:20:12 [00:20:12] camara 1: 7.6 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.9 s)
+00:20:13 [00:20:13] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:20:22 [00:20:22] camara 1: 7.2 cuadros/s clasificados, 136 ms por cuadro (ventana de votos 0.9 s)
+00:20:23 [00:20:23] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:20:32 [00:20:32] camara 1: 7.3 cuadros/s clasificados, 134 ms por cuadro (ventana de votos 0.9 s)
+00:20:33 [00:20:33] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:20:42 [00:20:42] camara 1: 7.3 cuadros/s clasificados, 135 ms por cuadro (ventana de votos 0.9 s)
+00:20:43 [00:20:43] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:20:52 [00:20:52] camara 1: 7.5 cuadros/s clasificados, 130 ms por cuadro (ventana de votos 0.9 s)
+00:20:53 [00:20:53] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=2, hueco máx=1.04 s
+00:21:02 [00:21:02] camara 1: 7.1 cuadros/s clasificados, 137 ms por cuadro (ventana de votos 0.9 s)
+00:21:03 [00:21:03] estadística 10 s: tramas del PLC=86 (~8.6/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:21:12 [00:21:12] camara 1: 7.4 cuadros/s clasificados, 132 ms por cuadro (ventana de votos 0.9 s)
+00:21:14 [00:21:14] estadística 10 s: tramas del PLC=87 (~8.7/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:21:22 [00:21:22] camara 1: 6.8 cuadros/s clasificados, 146 ms por cuadro (ventana de votos 1.0 s)
+00:21:24 [00:21:24] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:21:32 [00:21:32] camara 1: 6.9 cuadros/s clasificados, 144 ms por cuadro (ventana de votos 0.9 s)
+00:21:34 [00:21:34] estadística 10 s: tramas del PLC=76 (~7.6/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:21:42 [00:21:42] camara 1: 7.0 cuadros/s clasificados, 142 ms por cuadro (ventana de votos 0.9 s)
+00:21:44 [00:21:44] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:21:52 [00:21:52] camara 1: 7.2 cuadros/s clasificados, 136 ms por cuadro (ventana de votos 0.9 s)
+00:21:54 [00:21:54] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:22:02 [00:22:02] camara 1: 6.8 cuadros/s clasificados, 144 ms por cuadro (ventana de votos 1.0 s)
+00:22:04 [00:22:04] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:22:12 [00:22:12] camara 1: 2.9 cuadros/s clasificados, 336 ms por cuadro (ventana de votos 2.0 s)
+00:22:14 [00:22:14] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:22:22 [00:22:22] camara 1: 2.5 cuadros/s clasificados, 387 ms por cuadro (ventana de votos 2.0 s)
+00:22:24 [00:22:24] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:22:32 [00:22:32] camara 1: 2.6 cuadros/s clasificados, 372 ms por cuadro (ventana de votos 2.0 s)
+00:22:34 [00:22:34] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:22:42 [00:22:42] camara 1: 2.6 cuadros/s clasificados, 374 ms por cuadro (ventana de votos 2.0 s)
+00:22:44 [00:22:44] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=1, hueco máx=1.12 s
+00:22:52 [00:22:52] camara 1: 2.5 cuadros/s clasificados, 389 ms por cuadro (ventana de votos 2.0 s)
+00:22:54 [00:22:54] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:23:02 [00:23:02] camara 1: 2.6 cuadros/s clasificados, 381 ms por cuadro (ventana de votos 2.0 s)
+00:23:04 [00:23:04] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:23:12 [00:23:12] camara 1: 2.5 cuadros/s clasificados, 389 ms por cuadro (ventana de votos 2.0 s)
+00:23:14 [00:23:14] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:23:22 [00:23:22] camara 1: 2.6 cuadros/s clasificados, 381 ms por cuadro (ventana de votos 2.0 s)
+00:23:24 [00:23:24] estadística 10 s: tramas del PLC=79 (~7.9/s), huecos>0.3 s=1, hueco máx=1.04 s
+00:23:32 [00:23:32] camara 1: 2.7 cuadros/s clasificados, 364 ms por cuadro (ventana de votos 2.0 s)
+00:23:34 [00:23:34] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:23:42 [00:23:42] camara 1: 2.6 cuadros/s clasificados, 374 ms por cuadro (ventana de votos 2.0 s)
+00:23:44 [00:23:44] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:23:52 [00:23:52] camara 1: 3.6 cuadros/s clasificados, 281 ms por cuadro (ventana de votos 1.8 s)
+00:23:54 [00:23:54] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:24:02 [00:24:02] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:24:04 [00:24:04] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:24:12 [00:24:12] camara 1: 3.1 cuadros/s clasificados, 321 ms por cuadro (ventana de votos 2.0 s)
+00:24:14 [00:24:14] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:24:22 [00:24:22] camara 1: 3.2 cuadros/s clasificados, 311 ms por cuadro (ventana de votos 2.0 s)
+00:24:24 [00:24:24] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:24:32 [00:24:32] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:24:34 [00:24:34] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=2, hueco máx=1.01 s
+00:24:42 [00:24:42] camara 1: 2.9 cuadros/s clasificados, 334 ms por cuadro (ventana de votos 2.0 s)
+00:24:45 [00:24:45] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:24:52 [00:24:52] camara 1: 3.2 cuadros/s clasificados, 311 ms por cuadro (ventana de votos 2.0 s)
+00:24:55 [00:24:55] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:25:02 [00:25:02] camara 1: 3.2 cuadros/s clasificados, 305 ms por cuadro (ventana de votos 2.0 s)
+00:25:05 [00:25:05] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:25:12 [00:25:12] camara 1: 2.8 cuadros/s clasificados, 349 ms por cuadro (ventana de votos 2.0 s)
+00:25:15 [00:25:15] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:25:22 [00:25:22] camara 1: 2.7 cuadros/s clasificados, 364 ms por cuadro (ventana de votos 2.0 s)
+00:25:25 [00:25:25] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:25:32 [00:25:32] camara 1: 3.1 cuadros/s clasificados, 333 ms por cuadro (ventana de votos 2.0 s)
+00:25:35 [00:25:35] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:25:42 [00:25:42] camara 1: 2.9 cuadros/s clasificados, 338 ms por cuadro (ventana de votos 2.0 s)
+00:25:45 [00:25:45] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:25:52 [00:25:52] camara 1: 3.2 cuadros/s clasificados, 307 ms por cuadro (ventana de votos 2.0 s)
+00:25:55 [00:25:55] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:26:02 [00:26:02] camara 1: 3.1 cuadros/s clasificados, 319 ms por cuadro (ventana de votos 2.0 s)
+00:26:05 [00:26:05] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.04 s
+00:26:12 [00:26:12] camara 1: 2.9 cuadros/s clasificados, 343 ms por cuadro (ventana de votos 2.0 s)
+00:26:15 [00:26:15] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:26:22 [00:26:22] camara 1: 3.1 cuadros/s clasificados, 315 ms por cuadro (ventana de votos 2.0 s)
+00:26:25 [00:26:25] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:26:32 [00:26:32] camara 1: 3.0 cuadros/s clasificados, 327 ms por cuadro (ventana de votos 2.0 s)
+00:26:35 [00:26:35] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:26:42 [00:26:42] camara 1: 2.9 cuadros/s clasificados, 336 ms por cuadro (ventana de votos 2.0 s)
+00:26:45 [00:26:45] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:26:52 [00:26:52] camara 1: 3.1 cuadros/s clasificados, 314 ms por cuadro (ventana de votos 2.0 s)
+00:26:55 [00:26:55] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:27:02 [00:27:02] camara 1: 3.3 cuadros/s clasificados, 301 ms por cuadro (ventana de votos 2.0 s)
+00:27:05 [00:27:05] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:27:12 [00:27:12] camara 1: 3.3 cuadros/s clasificados, 304 ms por cuadro (ventana de votos 2.0 s)
+00:27:15 [00:27:15] estadística 10 s: tramas del PLC=70 (~7.0/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:27:22 [00:27:22] camara 1: 3.2 cuadros/s clasificados, 313 ms por cuadro (ventana de votos 2.0 s)
+00:27:25 [00:27:25] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:27:32 [00:27:32] camara 1: 3.2 cuadros/s clasificados, 307 ms por cuadro (ventana de votos 2.0 s)
+00:27:35 [00:27:35] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:27:42 [00:27:42] camara 1: 3.0 cuadros/s clasificados, 329 ms por cuadro (ventana de votos 2.0 s)
+00:27:45 [00:27:45] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:27:52 [00:27:52] camara 1: 3.0 cuadros/s clasificados, 335 ms por cuadro (ventana de votos 2.0 s)
+00:27:55 [00:27:55] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:28:02 [00:28:02] camara 1: 3.0 cuadros/s clasificados, 326 ms por cuadro (ventana de votos 2.0 s)
+00:28:06 [00:28:06] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:28:12 [00:28:12] camara 1: 3.4 cuadros/s clasificados, 288 ms por cuadro (ventana de votos 1.9 s)
+00:28:16 [00:28:16] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:28:22 [00:28:22] camara 1: 3.3 cuadros/s clasificados, 300 ms por cuadro (ventana de votos 2.0 s)
+00:28:26 [00:28:26] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:28:32 [00:28:32] camara 1: 3.4 cuadros/s clasificados, 284 ms por cuadro (ventana de votos 1.9 s)
+00:28:36 [00:28:36] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:28:42 [00:28:42] camara 1: 2.8 cuadros/s clasificados, 341 ms por cuadro (ventana de votos 2.0 s)
+00:28:46 [00:28:46] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:28:52 [00:28:52] camara 1: 2.9 cuadros/s clasificados, 342 ms por cuadro (ventana de votos 2.0 s)
+00:28:56 [00:28:56] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:29:02 [00:29:02] camara 1: 2.8 cuadros/s clasificados, 348 ms por cuadro (ventana de votos 2.0 s)
+00:29:06 [00:29:06] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:29:12 [00:29:12] camara 1: 3.1 cuadros/s clasificados, 323 ms por cuadro (ventana de votos 2.0 s)
+00:29:16 [00:29:16] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:29:22 [00:29:22] camara 1: 2.9 cuadros/s clasificados, 338 ms por cuadro (ventana de votos 2.0 s)
+00:29:26 [00:29:26] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:29:32 [00:29:32] camara 1: 3.6 cuadros/s clasificados, 271 ms por cuadro (ventana de votos 1.8 s)
+00:29:36 [00:29:36] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:29:42 [00:29:42] camara 1: 2.9 cuadros/s clasificados, 327 ms por cuadro (ventana de votos 2.0 s)
+00:29:46 [00:29:46] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:29:52 [00:29:52] camara 1: 3.1 cuadros/s clasificados, 313 ms por cuadro (ventana de votos 2.0 s)
+00:29:56 [00:29:56] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:30:02 [00:30:02] camara 1: 2.9 cuadros/s clasificados, 330 ms por cuadro (ventana de votos 2.0 s)
+00:30:06 [00:30:06] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:30:12 [00:30:12] camara 1: 3.5 cuadros/s clasificados, 286 ms por cuadro (ventana de votos 1.9 s)
+00:30:16 [00:30:16] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:30:22 [00:30:22] camara 1: 3.5 cuadros/s clasificados, 279 ms por cuadro (ventana de votos 1.9 s)
+00:30:26 [00:30:26] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:30:32 [00:30:32] camara 1: 3.2 cuadros/s clasificados, 304 ms por cuadro (ventana de votos 2.0 s)
+00:30:36 [00:30:36] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:30:42 [00:30:42] camara 1: 3.5 cuadros/s clasificados, 280 ms por cuadro (ventana de votos 1.8 s)
+00:30:46 [00:30:46] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:30:52 [00:30:52] camara 1: 3.7 cuadros/s clasificados, 262 ms por cuadro (ventana de votos 1.8 s)
+00:30:57 [00:30:57] estadística 10 s: tramas del PLC=71 (~7.1/s), huecos>0.3 s=2, hueco máx=1.04 s
+00:31:02 [00:31:02] camara 1: 3.5 cuadros/s clasificados, 277 ms por cuadro (ventana de votos 1.8 s)
+00:31:07 [00:31:07] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:31:12 [00:31:12] camara 1: 3.6 cuadros/s clasificados, 277 ms por cuadro (ventana de votos 1.8 s)
+00:31:17 [00:31:17] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:31:22 [00:31:22] camara 1: 3.3 cuadros/s clasificados, 297 ms por cuadro (ventana de votos 2.0 s)
+00:31:27 [00:31:27] estadística 10 s: tramas del PLC=84 (~8.4/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:31:32 [00:31:32] camara 1: 3.7 cuadros/s clasificados, 268 ms por cuadro (ventana de votos 1.8 s)
+00:31:37 [00:31:37] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:31:42 [00:31:42] camara 1: 3.3 cuadros/s clasificados, 289 ms por cuadro (ventana de votos 2.0 s)
+00:31:47 [00:31:47] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:31:52 [00:31:52] camara 1: 3.6 cuadros/s clasificados, 272 ms por cuadro (ventana de votos 1.8 s)
+00:31:57 [00:31:57] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.02 s
+00:32:02 [00:32:02] camara 1: 3.6 cuadros/s clasificados, 275 ms por cuadro (ventana de votos 1.8 s)
+00:32:07 [00:32:07] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:32:12 [00:32:12] camara 1: 3.2 cuadros/s clasificados, 306 ms por cuadro (ventana de votos 2.0 s)
+00:32:17 [00:32:17] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.02 s
+00:32:22 [00:32:22] camara 1: 2.9 cuadros/s clasificados, 332 ms por cuadro (ventana de votos 2.0 s)
+00:32:27 [00:32:27] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:32:32 [00:32:32] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:32:37 [00:32:37] estadística 10 s: tramas del PLC=87 (~8.7/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:32:42 [00:32:42] camara 1: 2.9 cuadros/s clasificados, 334 ms por cuadro (ventana de votos 2.0 s)
+00:32:47 [00:32:47] estadística 10 s: tramas del PLC=68 (~6.8/s), huecos>0.3 s=3, hueco máx=1.03 s
+00:32:52 [00:32:52] camara 1: 3.1 cuadros/s clasificados, 318 ms por cuadro (ventana de votos 2.0 s)
+00:32:57 [00:32:57] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:33:02 [00:33:02] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:33:07 [00:33:07] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:33:12 [00:33:12] camara 1: 3.3 cuadros/s clasificados, 309 ms por cuadro (ventana de votos 2.0 s)
+00:33:17 [00:33:17] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:33:22 [00:33:22] camara 1: 3.2 cuadros/s clasificados, 315 ms por cuadro (ventana de votos 2.0 s)
+00:33:27 [00:33:27] estadística 10 s: tramas del PLC=87 (~8.7/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:33:32 [00:33:32] camara 1: 3.2 cuadros/s clasificados, 310 ms por cuadro (ventana de votos 2.0 s)
+00:33:37 [00:33:37] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:33:42 [00:33:42] camara 1: 3.0 cuadros/s clasificados, 320 ms por cuadro (ventana de votos 2.0 s)
+00:33:47 [00:33:47] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:33:52 [00:33:52] camara 1: 3.1 cuadros/s clasificados, 317 ms por cuadro (ventana de votos 2.0 s)
+00:33:57 [00:33:57] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:34:02 [00:34:02] camara 1: 3.1 cuadros/s clasificados, 320 ms por cuadro (ventana de votos 2.0 s)
+00:34:07 [00:34:07] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:34:12 [00:34:12] camara 1: 3.1 cuadros/s clasificados, 315 ms por cuadro (ventana de votos 2.0 s)
+00:34:17 [00:34:17] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:34:22 [00:34:22] camara 1: 3.2 cuadros/s clasificados, 309 ms por cuadro (ventana de votos 2.0 s)
+00:34:27 [00:34:27] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:34:32 [00:34:32] camara 1: 3.2 cuadros/s clasificados, 317 ms por cuadro (ventana de votos 2.0 s)
+00:34:38 [00:34:38] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+00:34:42 [00:34:42] camara 1: 3.3 cuadros/s clasificados, 303 ms por cuadro (ventana de votos 2.0 s)
+00:34:48 [00:34:48] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:34:52 [00:34:52] camara 1: 2.7 cuadros/s clasificados, 353 ms por cuadro (ventana de votos 2.0 s)
+00:34:58 [00:34:58] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:35:02 [00:35:02] camara 1: 3.0 cuadros/s clasificados, 332 ms por cuadro (ventana de votos 2.0 s)
+00:35:08 [00:35:08] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:35:12 [00:35:12] camara 1: 3.3 cuadros/s clasificados, 305 ms por cuadro (ventana de votos 2.0 s)
+00:35:18 [00:35:18] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:35:22 [00:35:22] camara 1: 3.5 cuadros/s clasificados, 294 ms por cuadro (ventana de votos 1.9 s)
+00:35:28 [00:35:28] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.12 s
+00:35:32 [00:35:32] camara 1: 3.6 cuadros/s clasificados, 279 ms por cuadro (ventana de votos 1.8 s)
+00:35:38 [00:35:38] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:35:42 [00:35:42] camara 1: 3.4 cuadros/s clasificados, 287 ms por cuadro (ventana de votos 1.9 s)
+00:35:48 [00:35:48] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:35:52 [00:35:52] camara 1: 3.3 cuadros/s clasificados, 298 ms por cuadro (ventana de votos 1.9 s)
+00:35:58 [00:35:58] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:36:02 [00:36:02] camara 1: 3.2 cuadros/s clasificados, 310 ms por cuadro (ventana de votos 2.0 s)
+00:36:08 [00:36:08] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:36:12 [00:36:12] camara 1: 3.4 cuadros/s clasificados, 290 ms por cuadro (ventana de votos 1.9 s)
+00:36:18 [00:36:18] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:36:22 [00:36:22] camara 1: 3.0 cuadros/s clasificados, 321 ms por cuadro (ventana de votos 2.0 s)
+00:36:28 [00:36:28] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:36:32 [00:36:32] camara 1: 3.1 cuadros/s clasificados, 316 ms por cuadro (ventana de votos 2.0 s)
+00:36:38 [00:36:38] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=3, hueco máx=1.04 s
+00:36:42 [00:36:42] camara 1: 3.0 cuadros/s clasificados, 320 ms por cuadro (ventana de votos 2.0 s)
+00:36:48 [00:36:48] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:36:52 [00:36:52] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:36:58 [00:36:58] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:37:02 [00:37:02] camara 1: 3.0 cuadros/s clasificados, 325 ms por cuadro (ventana de votos 2.0 s)
+00:37:08 [00:37:08] estadística 10 s: tramas del PLC=64 (~6.4/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:37:12 [00:37:12] camara 1: 2.9 cuadros/s clasificados, 344 ms por cuadro (ventana de votos 2.0 s)
+00:37:18 [00:37:18] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=1, hueco máx=1.05 s
+00:37:22 [00:37:22] camara 1: 2.9 cuadros/s clasificados, 339 ms por cuadro (ventana de votos 2.0 s)
+00:37:28 [00:37:28] estadística 10 s: tramas del PLC=92 (~9.2/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:37:32 [00:37:32] camara 1: 2.5 cuadros/s clasificados, 389 ms por cuadro (ventana de votos 2.0 s)
+00:37:38 [00:37:38] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:37:42 [00:37:42] camara 1: 2.5 cuadros/s clasificados, 392 ms por cuadro (ventana de votos 2.0 s)
+00:37:48 [00:37:48] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:37:52 [00:37:52] camara 1: 2.4 cuadros/s clasificados, 403 ms por cuadro (ventana de votos 2.0 s)
+00:37:58 [00:37:58] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:38:02 [00:38:02] camara 1: 2.5 cuadros/s clasificados, 392 ms por cuadro (ventana de votos 2.0 s)
+00:38:08 [00:38:08] estadística 10 s: tramas del PLC=66 (~6.6/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:38:12 [00:38:12] camara 1: 2.5 cuadros/s clasificados, 398 ms por cuadro (ventana de votos 2.0 s)
+00:38:19 [00:38:19] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=2, hueco máx=1.05 s
+00:38:22 [00:38:22] camara 1: 2.4 cuadros/s clasificados, 400 ms por cuadro (ventana de votos 2.0 s)
+00:38:29 [00:38:29] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:38:32 [00:38:32] camara 1: 2.4 cuadros/s clasificados, 403 ms por cuadro (ventana de votos 2.0 s)
+00:38:39 [00:38:39] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.04 s
+00:38:42 [00:38:42] camara 1: 2.5 cuadros/s clasificados, 400 ms por cuadro (ventana de votos 2.0 s)
+00:38:49 [00:38:49] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:38:52 [00:38:52] camara 1: 2.6 cuadros/s clasificados, 382 ms por cuadro (ventana de votos 2.0 s)
+00:38:59 [00:38:59] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:39:02 [00:39:02] camara 1: 2.8 cuadros/s clasificados, 368 ms por cuadro (ventana de votos 2.0 s)
+00:39:09 [00:39:09] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:39:12 [00:39:12] camara 1: 2.6 cuadros/s clasificados, 377 ms por cuadro (ventana de votos 2.0 s)
+00:39:19 [00:39:19] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:39:22 [00:39:22] camara 1: 2.3 cuadros/s clasificados, 422 ms por cuadro (ventana de votos 2.0 s)
+00:39:29 [00:39:29] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:39:32 [00:39:32] camara 1: 2.3 cuadros/s clasificados, 431 ms por cuadro (ventana de votos 2.0 s)
+00:39:39 [00:39:39] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:39:42 [00:39:42] camara 1: 2.2 cuadros/s clasificados, 433 ms por cuadro (ventana de votos 2.0 s)
+00:39:49 [00:39:49] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:39:52 [00:39:52] camara 1: 2.3 cuadros/s clasificados, 425 ms por cuadro (ventana de votos 2.0 s)
+00:39:59 [00:39:59] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:40:02 [00:40:02] camara 1: 2.2 cuadros/s clasificados, 442 ms por cuadro (ventana de votos 2.0 s)
+00:40:09 [00:40:09] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:40:12 [00:40:12] camara 1: 2.3 cuadros/s clasificados, 427 ms por cuadro (ventana de votos 2.0 s)
+00:40:19 [00:40:19] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:40:22 [00:40:22] camara 1: 2.2 cuadros/s clasificados, 441 ms por cuadro (ventana de votos 2.0 s)
+00:40:29 [00:40:29] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:40:32 [00:40:32] camara 1: 2.3 cuadros/s clasificados, 427 ms por cuadro (ventana de votos 2.0 s)
+00:40:39 [00:40:39] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:40:42 [00:40:42] camara 1: 2.3 cuadros/s clasificados, 428 ms por cuadro (ventana de votos 2.0 s)
+00:40:49 [00:40:49] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:40:52 [00:40:52] camara 1: 2.3 cuadros/s clasificados, 424 ms por cuadro (ventana de votos 2.0 s)
+00:40:59 [00:40:59] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:41:02 [00:41:02] camara 1: 2.3 cuadros/s clasificados, 427 ms por cuadro (ventana de votos 2.0 s)
+00:41:09 [00:41:09] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:41:12 [00:41:12] camara 1: 2.3 cuadros/s clasificados, 433 ms por cuadro (ventana de votos 2.0 s)
+00:41:19 [00:41:19] estadística 10 s: tramas del PLC=67 (~6.7/s), huecos>0.3 s=3, hueco máx=1.02 s
+00:41:22 [00:41:22] camara 1: 2.3 cuadros/s clasificados, 426 ms por cuadro (ventana de votos 2.0 s)
+00:41:29 [00:41:29] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:41:32 [00:41:32] camara 1: 2.2 cuadros/s clasificados, 442 ms por cuadro (ventana de votos 2.0 s)
+00:41:39 [00:41:39] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:41:42 [00:41:42] camara 1: 2.2 cuadros/s clasificados, 446 ms por cuadro (ventana de votos 2.0 s)
+00:41:49 [00:41:49] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:41:52 [00:41:52] camara 1: 2.2 cuadros/s clasificados, 452 ms por cuadro (ventana de votos 2.0 s)
+00:41:59 [00:41:59] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.04 s
+00:42:02 [00:42:02] camara 1: 2.4 cuadros/s clasificados, 419 ms por cuadro (ventana de votos 2.0 s)
+00:42:09 [00:42:09] estadística 10 s: tramas del PLC=61 (~6.1/s), huecos>0.3 s=3, hueco máx=1.04 s
+00:42:12 [00:42:12] camara 1: 2.5 cuadros/s clasificados, 400 ms por cuadro (ventana de votos 2.0 s)
+00:42:19 [00:42:19] estadística 10 s: tramas del PLC=62 (~6.2/s), huecos>0.3 s=4, hueco máx=1.04 s
+00:42:22 [00:42:22] camara 1: 2.2 cuadros/s clasificados, 438 ms por cuadro (ventana de votos 2.0 s)
+00:42:29 [00:42:29] estadística 10 s: tramas del PLC=77 (~7.7/s), huecos>0.3 s=2, hueco máx=1.04 s
+00:42:32 [00:42:32] camara 1: 2.2 cuadros/s clasificados, 437 ms por cuadro (ventana de votos 2.0 s)
+00:42:39 [00:42:39] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:42:42 [00:42:42] camara 1: 2.5 cuadros/s clasificados, 396 ms por cuadro (ventana de votos 2.0 s)
+00:42:49 [00:42:49] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:42:52 [00:42:52] camara 1: 2.7 cuadros/s clasificados, 371 ms por cuadro (ventana de votos 2.0 s)
+00:43:00 [00:43:00] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.12 s
+00:43:02 [00:43:02] camara 1: 2.6 cuadros/s clasificados, 372 ms por cuadro (ventana de votos 2.0 s)
+00:43:10 [00:43:10] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.15 s
+00:43:12 [00:43:12] camara 1: 2.6 cuadros/s clasificados, 382 ms por cuadro (ventana de votos 2.0 s)
+00:43:20 [00:43:20] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:43:22 [00:43:22] camara 1: 2.5 cuadros/s clasificados, 383 ms por cuadro (ventana de votos 2.0 s)
+00:43:30 [00:43:30] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:43:32 [00:43:32] camara 1: 2.6 cuadros/s clasificados, 385 ms por cuadro (ventana de votos 2.0 s)
+00:43:40 [00:43:40] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:43:42 [00:43:42] camara 1: 2.5 cuadros/s clasificados, 393 ms por cuadro (ventana de votos 2.0 s)
+00:43:50 [00:43:50] estadística 10 s: tramas del PLC=63 (~6.3/s), huecos>0.3 s=4, hueco máx=1.11 s
+00:43:52 [00:43:52] camara 1: 2.5 cuadros/s clasificados, 390 ms por cuadro (ventana de votos 2.0 s)
+00:44:00 [00:44:00] estadística 10 s: tramas del PLC=85 (~8.5/s), huecos>0.3 s=1, hueco máx=1.12 s
+00:44:02 [00:44:02] camara 1: 2.5 cuadros/s clasificados, 395 ms por cuadro (ventana de votos 2.0 s)
+00:44:10 [00:44:10] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:44:12 [00:44:12] camara 1: 2.5 cuadros/s clasificados, 389 ms por cuadro (ventana de votos 2.0 s)
+00:44:20 [00:44:20] estadística 10 s: tramas del PLC=80 (~8.0/s), huecos>0.3 s=1, hueco máx=1.13 s
+00:44:22 [00:44:22] camara 1: 2.5 cuadros/s clasificados, 393 ms por cuadro (ventana de votos 2.0 s)
+00:44:30 [00:44:30] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.05 s
+00:44:32 [00:44:32] camara 1: 2.5 cuadros/s clasificados, 390 ms por cuadro (ventana de votos 2.0 s)
+00:44:40 [00:44:40] estadística 10 s: tramas del PLC=78 (~7.8/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:44:42 [00:44:42] camara 1: 2.6 cuadros/s clasificados, 381 ms por cuadro (ventana de votos 2.0 s)
+00:44:50 [00:44:50] estadística 10 s: tramas del PLC=87 (~8.7/s), huecos>0.3 s=1, hueco máx=1.05 s
+00:44:52 [00:44:52] camara 1: 2.6 cuadros/s clasificados, 380 ms por cuadro (ventana de votos 2.0 s)
+00:45:00 [00:45:00] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:45:02 [00:45:02] camara 1: 2.5 cuadros/s clasificados, 384 ms por cuadro (ventana de votos 2.0 s)
+00:45:10 [00:45:10] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:45:12 [00:45:12] camara 1: 2.6 cuadros/s clasificados, 380 ms por cuadro (ventana de votos 2.0 s)
+00:45:20 [00:45:20] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.03 s
+00:45:22 [00:45:22] camara 1: 2.5 cuadros/s clasificados, 379 ms por cuadro (ventana de votos 2.0 s)
+00:45:30 [00:45:30] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:45:32 [00:45:32] camara 1: 2.6 cuadros/s clasificados, 379 ms por cuadro (ventana de votos 2.0 s)
+00:45:40 [00:45:40] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:45:42 [00:45:42] camara 1: 2.7 cuadros/s clasificados, 356 ms por cuadro (ventana de votos 2.0 s)
+00:45:50 [00:45:50] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=3, hueco máx=1.03 s
+00:45:52 [00:45:52] camara 1: 2.4 cuadros/s clasificados, 395 ms por cuadro (ventana de votos 2.0 s)
+00:46:00 [00:46:00] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:46:02 [00:46:02] camara 1: 10.8 cuadros/s clasificados, 125 ms por cuadro (ventana de votos 0.8 s)
+00:46:10 [00:46:10] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.01 s
+00:46:12 [00:46:12] camara 1: 11.6 cuadros/s clasificados, 84 ms por cuadro (ventana de votos 0.8 s)
+00:46:20 [00:46:20] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:46:22 [00:46:22] camara 1: 11.0 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:46:30 [00:46:30] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:46:32 [00:46:32] camara 1: 11.2 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:46:40 [00:46:40] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:46:42 [00:46:42] camara 1: 11.5 cuadros/s clasificados, 85 ms por cuadro (ventana de votos 0.8 s)
+00:46:51 [00:46:51] estadística 10 s: tramas del PLC=75 (~7.5/s), huecos>0.3 s=2, hueco máx=1.05 s
+00:46:52 [00:46:52] camara 1: 11.2 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:47:01 [00:47:01] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:47:02 [00:47:02] camara 1: 11.1 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:47:11 [00:47:11] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:47:12 [00:47:12] camara 1: 11.5 cuadros/s clasificados, 85 ms por cuadro (ventana de votos 0.8 s)
+00:47:21 [00:47:21] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:47:22 [00:47:22] camara 1: 11.6 cuadros/s clasificados, 85 ms por cuadro (ventana de votos 0.8 s)
+00:47:31 [00:47:31] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:47:32 [00:47:32] camara 1: 11.1 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:47:41 [00:47:41] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:47:42 [00:47:42] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:47:51 [00:47:51] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:47:52 [00:47:52] camara 1: 10.7 cuadros/s clasificados, 91 ms por cuadro (ventana de votos 0.8 s)
+00:48:01 [00:48:01] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:48:02 [00:48:02] camara 1: 11.0 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:48:11 [00:48:11] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:48:12 [00:48:12] camara 1: 10.9 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:48:21 [00:48:21] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:48:22 [00:48:22] camara 1: 11.0 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:48:31 [00:48:31] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:48:32 [00:48:32] camara 1: 11.3 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:48:41 [00:48:41] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:48:42 [00:48:42] camara 1: 11.5 cuadros/s clasificados, 85 ms por cuadro (ventana de votos 0.8 s)
+00:48:51 [00:48:51] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:48:52 [00:48:52] camara 1: 11.1 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:49:01 [00:49:01] estadística 10 s: tramas del PLC=57 (~5.7/s), huecos>0.3 s=4, hueco máx=1.13 s
+00:49:02 [00:49:02] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:49:11 [00:49:11] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:49:12 [00:49:12] camara 1: 10.9 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:49:21 [00:49:21] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:49:22 [00:49:22] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:49:31 [00:49:31] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:49:32 [00:49:32] camara 1: 11.4 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:49:41 [00:49:41] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:49:42 [00:49:42] camara 1: 11.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:49:51 [00:49:51] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:49:52 [00:49:52] camara 1: 11.1 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:50:01 [00:50:01] estadística 10 s: tramas del PLC=55 (~5.5/s), huecos>0.3 s=4, hueco máx=1.11 s
+00:50:02 [00:50:02] camara 1: 11.2 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:50:11 [00:50:11] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:50:12 [00:50:12] camara 1: 11.0 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:50:21 [00:50:21] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.14 s
+00:50:22 [00:50:22] camara 1: 11.2 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:50:31 [00:50:31] estadística 10 s: tramas del PLC=81 (~8.1/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:50:32 [00:50:32] camara 1: 11.2 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:50:41 [00:50:41] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:50:42 [00:50:42] camara 1: 11.0 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:50:52 [00:50:52] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:50:52 [00:50:52] camara 1: 11.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:51:02 [00:51:02] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.03 s
+00:51:02 [00:51:02] camara 1: 11.2 cuadros/s clasificados, 87 ms por cuadro (ventana de votos 0.8 s)
+00:51:12 [00:51:12] estadística 10 s: tramas del PLC=91 (~9.1/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:51:12 [00:51:12] camara 1: 11.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:51:22 [00:51:22] estadística 10 s: tramas del PLC=72 (~7.2/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:51:22 [00:51:22] camara 1: 10.6 cuadros/s clasificados, 92 ms por cuadro (ventana de votos 0.8 s)
+00:51:32 [00:51:32] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.13 s
+00:51:32 [00:51:32] camara 1: 10.6 cuadros/s clasificados, 92 ms por cuadro (ventana de votos 0.8 s)
+00:51:42 [00:51:42] estadística 10 s: tramas del PLC=83 (~8.3/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:51:42 [00:51:42] camara 1: 11.0 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:51:52 [00:51:52] estadística 10 s: tramas del PLC=73 (~7.3/s), huecos>0.3 s=2, hueco máx=1.11 s
+00:51:52 [00:51:52] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:52:02 [00:52:02] estadística 10 s: tramas del PLC=89 (~8.9/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:52:02 [00:52:02] camara 1: 11.0 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:52:12 [00:52:12] estadística 10 s: tramas del PLC=74 (~7.4/s), huecos>0.3 s=2, hueco máx=1.12 s
+00:52:12 [00:52:12] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)
+00:52:22 [00:52:22] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.11 s
+00:52:22 [00:52:22] camara 1: 11.1 cuadros/s clasificados, 88 ms por cuadro (ventana de votos 0.8 s)
+00:52:32 [00:52:32] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.04 s
+00:52:32 [00:52:32] camara 1: 10.9 cuadros/s clasificados, 89 ms por cuadro (ventana de votos 0.8 s)
+00:52:42 [00:52:42] estadística 10 s: tramas del PLC=82 (~8.2/s), huecos>0.3 s=1, hueco máx=1.02 s
+00:52:42 [00:52:42] camara 1: 11.6 cuadros/s clasificados, 84 ms por cuadro (ventana de votos 0.8 s)
+00:52:52 [00:52:52] estadística 10 s: tramas del PLC=65 (~6.5/s), huecos>0.3 s=3, hueco máx=1.11 s
+00:52:52 [00:52:52] camara 1: 11.4 cuadros/s clasificados, 86 ms por cuadro (ventana de votos 0.8 s)
+00:53:02 [00:53:02] estadística 10 s: tramas del PLC=90 (~9.0/s), huecos>0.3 s=0, hueco máx=0.13 s
+00:53:02 [00:53:02] camara 1: 10.8 cuadros/s clasificados, 90 ms por cuadro (ventana de votos 0.8 s)

@@ -1,0 +1,10 @@
+13:18:31 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/servidor_falso.py
+13:18:31 SERVIDOR FALSO listo, args: 
+13:18:31 linea 1
+13:18:31 linea 2
+13:18:31 linea 3
+13:18:31 linea 4
+13:18:32 linea 5
+13:18:32 [lanzador] enviando SIGINT (Ctrl+C) al grupo 144087
+13:18:32 Ctrl+C recibido, cerrando...
+13:18:32 [lanzador] termino con codigo 0 (detenido desde el lanzador)

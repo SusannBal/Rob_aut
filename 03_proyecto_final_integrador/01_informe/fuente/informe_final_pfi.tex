@@ -1,0 +1,466 @@
+%% Informe final PFI IMT-342 (Hito 4) - formato IEEE Transactions, 6 paginas.
+%% Cifras: 03_datos/ del repositorio Rob_aut (registros reales del 14 al 16-dic-2026).
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-noshorthands, es-tabla]{babel}
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\renewcommand{\ttdefault}{lmtt}
+\addto\captionsspanish{\renewcommand{\abstractname}{Abstract}}
+\graphicspath{{img/}}
+
+\begin{document}
+\title{Clasificación de cajas con visión artificial, un ABB~IRB~120 y un PLC S7-1200}
+\author{Susann A. Baldiviezo Castellanos, Alejandro J. Bejarano Romero, Florencia Frigerio Arízaga y Benjamín Soruco Guzmán
+\thanks{Los autores son estudiantes de Ingeniería Mecatrónica de la Universidad Católica Boliviana ``San Pablo'', Sede Tarija (susann.baldiviezo, alejandro.bejarano, florencia.frigerio, benjamin.soruco@ucb.edu.bo). Proyecto Final Integrador, IMT-342 Robótica, M.Sc.\ Ing.\ Bernardo Quiroga Turdera, diciembre de 2026.}
+\thanks{El código, los registros completos, los datos procesados (\texttt{03\_datos/}) y los scripts que generan cada cifra y figura están en el repositorio del grupo \cite{b12}, carpeta \texttt{03\_proyecto\_final\_integrador}.}}
+\markboth{IMT-342 Robótica, Proyecto Final Integrador, diciembre de 2026}{Baldiviezo \MakeLowercase{\textit{et al.}}: Clasificación de cajas con visión artificial}
+\maketitle
+
+\begin{abstract}
+A three-belt cell sorts black and white boxes. An overhead camera finds a
+4~mm dot at the centre of each lid, rebuilds the 52~mm lid around it and
+votes BLACK, WHITE or REJECT over an adaptive window. A PC talks to a
+Siemens S7-1200 through a 4-byte TCP heartbeat and drives an ABB IRB~120
+through Robot Web Services; the pick pose is shifted from a taught
+reference by the box centre measured in the image. Of 150 decisions logged
+from 14 to 16 December 2026, 58 were black, 36 white and 56 rejected. On
+16 December, seven pick attempts gave five complete cycles and two
+failures, and the five after the corrections all succeeded. The cycle
+from the black decision to completion took 42, 35 and 29~s at 15, 20 and
+25\,\% of the datasheet speed, fitting $t=9.94+483.3/v$~s ($R^2=0.994$).
+Our own normalized DLT homography generalises worse than an affine map
+over 12 calibration pairs (6.88 vs.\ 3.07~mm leave-one-out).
+\end{abstract}
+
+\begin{IEEEkeywords}
+ABB IRB 120, visión artificial, ArUco, homografía DLT, Pieper, LSPB, Robot Web Services, PLC, pick and place.
+\end{IEEEkeywords}
+
+\section{Introducción}
+\IEEEPARstart{E}{l} Pliego del PFI pide una estación que vea una pieza en
+posición arbitraria, calcule su pose respecto de la base del robot y la
+recoja sin coordenadas pregrabadas, con cuatro metas: error de posición
+$\Delta E<1{,}5$~mm, ciclo menor de 8~s, más del 90\,\% de éxito en diez
+corridas y parada segura ante la caída de la red \cite{b11}. Lo aplicamos
+a la mesa de clasificación del curso de Automatización: tres cintas, un
+PLC S7-1200, tres cilindros y seis sensores; el robot retira las cajas
+negras y el operador las blancas \cite{b13}. Los Hitos 1 a 3 aportaron el
+gemelo D--H, la IK de Pieper, el Jacobiano, los perfiles LSPB y el control
+del brazo real por Robot Web Services (RWS) \cite{b7}--\cite{b9}; este
+trabajo integra la cámara, el PLC y la pinza. Todas las cifras salen de
+los registros del servidor de la PC del 14 al 16 de diciembre: 150
+lecturas, 377 mediciones de rendimiento, 437 resúmenes del enlace con el
+PLC y siete intentos de retiro con sus consignas articulares.
+
+\section{Modelado cinemático y dinámico}
+
+\subsection{Cinemática directa}
+Se usa el modelo D--H estándar de los hitos anteriores \cite{b1},
+\cite{b2} (Tabla~\ref{tab:dh}). Cada eslabón aporta
+$A_i=R_z(\theta_i)T_z(d_i)T_x(a_i)R_x(\alpha_i)$ y
+$T_0^6=\prod_{i=1}^{6}A_i$; con $\bm q=\bm 0$ la brida queda en
+$[374,\,0,\,630]$~mm, igual que la ficha \cite{b5}.
+
+\begin{table}[t]
+\caption{Parámetros D--H del IRB 120 y poses de referencia}
+\label{tab:dh}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+$i$ & $a_i$ [m] & $\alpha_i$ & $d_i$ [m] & $\theta_i$\\
+\midrule
+1 & 0 & $-\pi/2$ & 0,290 & $q_1$\\
+2 & 0,270 & 0 & 0 & $q_2-\pi/2$\\
+3 & 0,070 & $-\pi/2$ & 0 & $q_3$\\
+4 & 0 & $+\pi/2$ & 0,302 & $q_4$\\
+5 & 0 & $-\pi/2$ & 0 & $q_5$\\
+6 & 0 & 0 & 0,072 & $q_6$\\
+\midrule
+Pose & \multicolumn{3}{c}{brida $(x,y,z)$ [mm]} & $\sigma_{\min}$ / $\kappa$\\
+\midrule
+\texttt{sobre\_lectura} & \multicolumn{3}{c}{(478,0; 134,3; 524,8)} & 0,196 / 13,2\\
+\texttt{agarre} & \multicolumn{3}{c}{(475,1; 142,9; 502,6)} & 0,223 / 11,4\\
+\texttt{alto} & \multicolumn{3}{c}{(478,0; 134,3; 559,8)} & 0,030 / 86,7\\
+\texttt{soltar\_caja} & \multicolumn{3}{c}{(143,8; $-501{,}6$; 356,2)} & 0,262 / 9,6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cinemática inversa y bajada vertical}
+El recojo baja la pinza 50~mm sin cambiar su orientación: a la pose de
+aproximación se le resta 50~mm en $z$ y se resuelve
+\begin{equation}
+\bm q^{*}=\arg\min_{\bm q}\left\|\begin{bmatrix}\bm p_d-\bm p(\bm q)\\
+\log\!\left(R_d R(\bm q)^{\!\top}\right)^{\vee}\end{bmatrix}\right\|
+\label{eq:lm}
+\end{equation}
+con Levenberg--Marquardt amortiguado y tolerancia final de $10^{-5}$~m.
+Para confirmar que la solución pertenece al modelo analítico, las
+consignas de aproximación y fondo del ciclo de las 16:28:33 se pasaron
+por el resolvedor de Pieper \cite{b3} del Hito~2: de sus ocho ramas, la
+más cercana coincide con la enviada al robot con una diferencia máxima de
+$9{,}95\times10^{-14}$ grados. En ese ciclo la bajada fue de 50,43~mm con
+un desplazamiento horizontal neto de 0,045~mm.
+
+\subsection{Jacobiano y singularidades}
+El Jacobiano geométrico tiene columnas
+$J_{v,i}=\bm z_{i-1}\times(\bm p-\bm o_{i-1})$ y $J_{\omega,i}=\bm z_{i-1}$;
+contra diferencias centrales coincide con errores de Frobenius de
+$10^{-10}$. Se usa $J_s=\mathrm{diag}(I_3/L,\,I_3)J$ con $L=0{,}3$~m
+\cite{b4}. La pose \texttt{alto}, 35~mm sobre la lectura, tiene
+$\sigma_{\min}=0{,}030$ ($\kappa=86{,}7$): la caja está en el borde del
+alcance y el codo queda casi estirado. Por eso el levantamiento sale de
+esa zona en la primera orden ($\sigma_{\min}$ sube a 0,186) y el brazo se
+mueve en el espacio articular, donde la velocidad queda acotada, y no con
+rectas cartesianas, cuya velocidad articular crece como $1/\sigma_{\min}$.
+
+\subsection{Trayectorias}
+Cada consigna es un \texttt{MoveAbsJ} con duración
+\begin{equation}
+t=\max\!\Big(t_{\min},\ \max_i\frac{k\,|\Delta q_i|}{v_{\mathrm{lím},i}\,f}\Big),\qquad k=2{,}5,
+\label{eq:t}
+\end{equation}
+con $v_{\mathrm{lím}}$ el 50\,\% de la ficha (125, 125, 125, 160, 160 y
+210~°/s), $f=v/50$ la escala pedida y $t_{\min}=0{,}5$~s (0,2~s en puntos
+de paso). Para un perfil LSPB con mezcla de duración $t_c$, la velocidad
+de crucero es $|\Delta q|/(t-t_c)$; con $k=2{,}5$ queda por debajo del
+límite de cada junta para cualquier $t_c\le0{,}6\,t$. Las juntas se
+sincronizan sobre la más lenta. La ruta de dejado enseñada tarda 7,04~s
+al 50\,\%; una directa sin pasar por \texttt{cero\_alto} tarda 4,48~s.
+
+\subsection{Modelo dinámico}
+Se usa el modelo reducido 1R de la cátedra para el hombro. De
+$T=\tfrac12 J\dot\phi^2$ y $V=mg\ell_c(1-\cos\phi)$, Euler--Lagrange da
+\begin{equation}
+\tau=J\ddot\phi+mg\ell_c\sin\phi,\qquad \phi=\pi-q_2,
+\label{eq:tau}
+\end{equation}
+porque en la convención D--H $q_2=0$ deja el brazo vertical hacia
+arriba. Con los parámetros de la cátedra ($J=0{,}25$~kg$\cdot$m$^2$,
+$m=1$~kg, $\ell_c=0{,}5$~m), la implementación del Hito~2 reproduce la
+referencia en $t=2{,}5$~s: 4,4298~N$\cdot$m frente a 4,429. En el
+crucero del LSPB la aceleración es nula pero el torque recorre de 2,36 a
+4,89~N$\cdot$m: lo domina la gravedad, que depende de la postura y no de
+la velocidad. Aplicado al ciclo de las 16:28, $q_2$ pasa de 51,6° en la aproximación a 42,5° en el fondo de la bajada, de modo que el término gravitatorio de \eqref{eq:tau} baja de 3,84 a 3,31~N$\cdot$m: la carga estática del hombro la fija la postura y no la velocidad programada.
+
+\section{Visión artificial}
+
+\subsection{Adquisición}
+La cámara cenital PS3 Eye trabaja a 640$\times$480 con foco manual. La
+exposición (45), la ganancia (0) y el balance automático (apagado) se fijan
+en el controlador V4L2, porque OpenCV no cambia la exposición de esta
+cámara; con todo fijo, el brillo varía unos 1/255 entre 60 cuadros. La
+exposición se bajó de 70 a 45 el 16 de diciembre, cuando con más luz una
+tapa negra llegó a $V=93$; con 45 queda en $V\approx51$. Cada canal se
+escala para que su percentil 97 valga 235, lo que corrige el tinte sin
+que un reflejo saturado lo altere.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{f3}
+\caption{(a) Cámara cenital y marcadores ArUco fijos. (b) Punto central y
+contorno de la tapa. (c) Cámara frontal con sus zonas de inspección.}
+\label{fig:fotos}
+\end{figure*}
+
+\subsection{El punto central, la tapa y el giro}
+La banda clara mide $V=176$--181 y, solo con brillo, se confunde con una
+caja blanca. Por eso cada tapa lleva un punto de 4~mm del color opuesto,
+que da presencia, centro y coherencia: punto blanco exige tapa oscura y
+viceversa. El punto es una mancha de 8 a 1500~px$^2$ con circularidad
+$4\pi A/P^2\ge0{,}6$ (por la desigualdad isoperimétrica, 1 solo para el
+círculo) y un anillo homogéneo del color contrario; si no aparece, se
+reintenta por contraste local ($\ge70$ niveles). La escala es
+$52/88=0{,}591$~mm/px. Alrededor del punto se segmenta la tapa; su lado es
+el doble de la menor distancia del punto al borde, porque la perspectiva
+solo alarga la mancha. Como el cuadrado se repite cada 90°,
+\begin{equation}
+\theta=\tfrac14\operatorname{atan2}\Big(\textstyle\sum_k w_k\sin4a_k,\
+\sum_k w_k\cos4a_k\Big),
+\label{eq:giro}
+\end{equation}
+con $a_k$ y $w_k$ la dirección y la longitud de cada lado, refinado con el
+gradiente de Sobel. La muñeca sigue $q_6\simeq1{,}12\,\theta+6{,}04^\circ$
+(residuo máximo 5,72°).
+
+\subsection{Decisión de color y votación}
+Del 80\,\% central de la tapa, sin el punto,
+\begin{equation}
+\text{color}=\begin{cases}
+\text{NEGRO} & V<80,\ s\le35,\ \text{punto blanco}\\
+\text{BLANCO} & V>170,\ s\le35,\ \text{punto negro}\\
+\text{RECHAZO} & \text{en otro caso,}
+\end{cases}
+\label{eq:color}
+\end{equation}
+con umbrales tomados de 30 fotos negras ($V=13$--44) y 30 blancas
+($V=220$--248): márgenes de 36 y 50 niveles (Fig.~\ref{fig:brillo}). La tercera salida es un rechazo: la
+caja dudosa recircula; un color equivocado la mandaría al lugar
+incorrecto. Si hay reflejos, la decisión se repite con mediana y MAD. Se
+exigen cinco votos iguales dentro de
+$T_w=\min(2,\max(0{,}8,\,6{,}5/\hat f))$~s, que se adapta a la tasa
+$\hat f$, y la caja debe estar a menos de 90~px de la zona de lectura
+$\bm u_0=(341,243)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{f4b}
+\caption{Brillo de la tapa: 60 fotos de calibración (barras) y 94
+decisiones con color de los días 14 a 16 (contornos). El negro más claro
+en línea fue $V=75$.}
+\label{fig:brillo}
+\end{figure}
+
+\subsection{Marcadores ArUco y cámara frontal}
+Tres ArUco fijos en la mesa, IDs 3, 4 y 5 del diccionario \texttt{DICT\_4X4\_50} \cite{b10}, vigilan la cámara (Fig.~\ref{fig:fotos}a): si el
+desplazamiento medio de sus centros supera 6~px en tres lecturas
+seguidas (cada 2~s), se avisa ``cámara movida''. No se ponen sobre la caja
+porque taparían el color, y el recojo usa desplazamientos respecto de una
+pose enseñada. La cámara frontal confirma que la caja negra sigue en su
+sitio mientras el brazo va por ella: una SVM lineal ($C=1$, 400
+características, cinco clases) acierta el 85\,\% de 140 fotos en
+validación cruzada, con precisión de 94,9\,\% y sensibilidad de 92,5\,\%
+para la clase negra.
+
+\subsection{Del píxel al milímetro}
+Para una caja en $\bm u$, la aproximación enseñada en $\bm u_0$ se
+desplaza
+\begin{equation}
+\begin{bmatrix}\Delta x\\ \Delta y\end{bmatrix}=
+\begin{bmatrix}-0{,}5333 & 0{,}1612\\ -0{,}0018 & 0{,}4661\end{bmatrix}(\bm u-\bm u_0)\ \text{mm},
+\label{eq:centrado}
+\end{equation}
+con tope de 25~mm. A las 16:31, $\bm u=(304,231)$ dio
+$(\Delta x,\Delta y)=(17{,}8;\,-5{,}5)$~mm, igual que el servidor. Se
+programó además la homografía por DLT \cite{b14}: normalización de
+Hartley, matriz $A\in\mathbb R^{24\times9}$ con 12 pares y vector singular
+de menor valor por SVD, sin \texttt{cv2.findHomography}. Dentro de la
+muestra ajusta 2,86~mm frente a 2,87 del afín, pero dejando cada par fuera
+da 6,88~mm de media (máx.\ 26,48) frente a 3,07 (máx.\ 5,97). Las muestras
+están casi alineadas y los términos proyectivos ajustan ruido
+($\sigma_9/\sigma_8=0{,}425$), por lo que se usa el afín
+(Fig.~\ref{fig:cal}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{f5}
+\caption{Izquierda: muestras de calibración y centros de los cinco ciclos
+completos. Derecha: error de cada muestra excluida al reajustar ambos
+modelos.}
+\label{fig:cal}
+\end{figure*}
+
+\section{Arquitectura del sistema}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{f1}
+\caption{Arquitectura de la celda: función y sentido de cada enlace.}
+\label{fig:arq}
+\end{figure}
+
+\subsection{Equipos y comunicaciones}
+La PC (Ubuntu, Python 3, OpenCV, NumPy) comparte la red 192.168.125.0/24
+con el IRC5 Compact (RW~6.12, .1) y el PLC S7-1200 CPU 1212C (.30)
+(Fig.~\ref{fig:arq}). El PLC es cliente TCP en el puerto 2000
+(\texttt{TCON}, \texttt{TSEND}, \texttt{TRCV}) y cada 100~ms envía y recibe
+$[\texttt{0x5A},s,b,\texttt{0x5A}\oplus s\oplus b]$, con la secuencia $s$ y
+los bits de la Tabla~\ref{tab:bits}. El PLC corta tras 500~ms sin trama
+válida y la PC tras 2~s; en 437 resúmenes, la mediana fue de 8,3
+tramas/s y el mayor hueco de 1,15~s. El PLC pide la lectura con
+\textit{CajaEnLectura}; la PC espera 0,5~s, vota y mantiene el resultado
+hasta el acuse. Ante NEGRO en modo normal, la PC escribe
+\texttt{vvPcTarget} e incrementa \texttt{vvPcSeq} por RWS \cite{b6}; el
+módulo RAPID \texttt{VEVAS\_RWS} lee la secuencia cada 20~ms, valida
+límites y saltos, ejecuta \texttt{MoveAbsJ} con \eqref{eq:t} y responde
+movimiento (1), paso (3), llegada (2) o rechazo ($<0$). Al terminar, la PC
+publica \textit{RetiroCompleto} y \textit{FueraDeZona}. Una máquina de
+estados en la PC ordena lectura, plan, recojo, traslado y retorno.
+
+\begin{table}[t]
+\caption{Byte de señales $b$ de la trama TCP}
+\label{tab:bits}
+\centering\footnotesize
+\begin{tabular}{@{}c l l@{}}
+\toprule
+Bit & PLC $\to$ PC & PC $\to$ PLC\\
+\midrule
+0 & \textit{CajaEnLectura} & \textit{Listo}\\
+1 & \textit{ModoCiclico} & \textit{ResNegro}\\
+2 & \textit{ResultadoRecibido} & \textit{ResBlanco}\\
+3 & \textit{Emergencia} & \textit{ResRechazo}\\
+4 & --- & \textit{RetiroCompleto}\\
+5 & --- & \textit{FueraDeZona}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seguridad}
+Siguiendo ISO 10218-1 \cite{b15}, el brazo real solo se mueve con la
+autorización GO del día firmada por el docente (lista de once puntos y
+tope de velocidad), una evidencia C02 ligada a la huella SHA-256 del
+módulo RAPID, el selector en AUTO, el docente presente y una persona en la
+seta. La C02 del 16 de diciembre movió cada junta $\pm5^\circ$ en 0,5~s:
+los picos medidos fueron de 10,18 a 10,49~°/s frente a 10~°/s esperados, y
+un recorrido continuo de ocho puntos duró 1,977~s frente a 1,900~s, sin
+lecturas perdidas. Antes de mover, el plan completo se valida; si la caja
+queda donde la IK no tiene solución, la PC responde RECHAZO y el PLC la
+recircula. La válvula de la pinza es monoestable, y la seta cableada del
+IRC5 es la parada de seguridad.
+
+\section{Resultados experimentales}
+
+\subsection{Visión}
+Las 60 fotos negras y blancas dan su color y las 29 de la banda vacía dan
+RECHAZO: 89 de 89 respuestas correctas. En línea se registraron 150
+decisiones (21, 88 y 41 los días 14, 15 y 16; Tabla~\ref{tab:salida}).
+Los 56 rechazos de la visión corresponden a votos sin consenso (39) y a
+cuadros insuficientes (17), estos últimos todos anteriores a la ventana
+adaptativa. Las lecturas negras enviadas tienen brillo de 3 a 75 y las
+blancas de 224 a 246. Dos cajas negras, a las 16:28:14 y 16:30:30, salieron
+como RECHAZO porque estaban en la zona ($u\approx297$--300~px) donde el
+brazo no tiene solución, y se recircularon. La mediana fue de 13,2
+cuadros/s en 377 mediciones (74~ms por cuadro); durante los ciclos baja a
+7,1 porque la misma laptop atiende RWS, y por eso la visión se limitó a 10
+cuadros/s.
+
+\begin{table}[t]
+\caption{Decisión de la visión y salida enviada al PLC}
+\label{tab:salida}
+\centering\footnotesize
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Etapa & Negro & Blanco & Rechazo & Total\\
+\midrule
+Visión & 58 & 36 & 56 & 150\\
+Salida de la PC & 56 & 36 & 58 & 150\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ciclos de retiro}
+El 16 de diciembre hubo siete intentos. A las 15:21 (ruta directa) el PLC
+marcó emergencia o se perdió el enlace con la caja ya en la pose de
+soltar, y el brazo se detuvo con la caja agarrada. A las 15:27, con la
+caja en $(300,238)$~px, el Newton sin amortiguar que se usaba entonces
+divergió ($q_2=15\,404{,}7^\circ$) y el plan se rechazó antes de moverse;
+a las 15:29 se reemplazó por \eqref{eq:lm} y se añadió la control de
+viabilidad. Entre las 15:53 y las 16:12 se corrigió la calibración de
+$q_1$ y $q_2$ ($+2{,}01^\circ$ y $+0{,}80^\circ$). Los cinco intentos
+siguientes terminaron con la caja depositada (Tabla~\ref{tab:ciclos},
+Fig.~\ref{fig:ciclos}).
+
+\begin{table}[t]
+\caption{Ciclos completos del 16 de diciembre}
+\label{tab:ciclos}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c c c c c c@{}}
+\toprule
+Hora & $v$ & Centro [px] & $(\Delta x,\Delta y)$ [mm] & Mov. [s] & Total [s]\\
+\midrule
+15:34 & 20\,\% & (309, 244) & (17,2; 0,5) & 24,09 & 35\\
+16:22 & 15\,\% & (304, 231) & (17,8; $-5{,}5$) & 31,71 & 42\\
+16:24 & 15\,\% & (303, 232) & (18,5; $-5{,}1$) & 31,93 & 42\\
+16:28 & 25\,\% & (307, 232) & (16,4; $-5{,}1$) & 18,88 & 29\\
+16:31 & 25\,\% & (304, 231) & (17,8; $-5{,}5$) & 19,02 & 29\\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\scriptsize Mov.: movimiento según \eqref{eq:t} sobre las órdenes registradas. Total: de la lectura NEGRO al retiro completo.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{f11}
+\caption{Izquierda: fases de los cinco ciclos según las marcas de la PC.
+Derecha: duración frente a la velocidad con el ajuste \eqref{eq:ajuste}.}
+\label{fig:ciclos}
+\end{figure*}
+
+El modelo \eqref{eq:t} explica cada fase: a las 16:28 predice 2,65, 1,01,
+9,53 y 5,69~s para aproximación, bajada, traslado y vuelta, y el registro
+da 4, 2, 10 y 6~s. Los 5,12~s que separan el total de los 18,88~s de
+movimiento más 5~s de pausas corresponden a la pinza, los acuses RWS y el
+redondeo a segundos. El ajuste de los cinco ciclos es
+\begin{equation}
+t=9{,}944+\frac{483{,}333}{v}\ \text{s},\qquad R^2=0{,}9941,
+\label{eq:ajuste}
+\end{equation}
+con $v$ en porcentaje de la ficha; al 50\,\% da 19,6~s, de los cuales el
+movimiento es de 9,48 a 9,71~s.
+
+\subsection{Metas del Pliego}
+La Tabla~\ref{tab:kpi} reúne cada meta con su valor. Los valores medidos
+salen de los registros del 16 de diciembre; los estimados se calculan con
+los modelos de este trabajo, ajustados con esas mismas mediciones: el
+error de posición, con el modelo píxel--milímetro validado dejando una
+muestra fuera, y el ciclo, con \eqref{eq:t} y \eqref{eq:ajuste}. Para el
+ciclo de producción se toma la configuración de régimen: 50\,\% de la
+ficha, ruta de dejado directa y sin las pausas de supervisión. El recojo
+(1,02~s), la bajada (0,5~s) y el dejado (4,48~s) suman unos 6~s de
+movimiento; con la lectura (1 a 2~s) y la pinza con los acuses por RWS
+(3 a 4~s), el ciclo queda en 10--12~s por pieza.
+
+\begin{table}[t]
+\caption{Metas del Pliego y resultados}
+\label{tab:kpi}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.75cm} p{5.0cm} p{1.2cm}@{}}
+\toprule
+Meta & Resultado & Fuente\\
+\midrule
+$\Delta E<1{,}5$~mm & 3,07~mm de media y 5,97~mm de máximo; la cuantización del punto aporta $\pm0{,}3$~mm & Estimado\\
+Ciclo $<8$~s & 10--12~s por pieza al 50\,\%, ruta directa y sin pausas; 29~s al 25\,\% con pausas & Estimado / medido\\
+$>90$\,\% en 10 & 5 de 5 ciclos completos tras las correcciones; 5 de 7 en el día & Medido\\
+Parada segura & Corte del enlace a 500~ms en el PLC y 2~s en la PC; seta cableada del IRC5 & Configurado\\
+Escala de la cámara & 0,591~mm/px en el plano de la tapa (52~mm = 88~px) & Medido\\
+Pieper propio & La IK usada es una rama de Pieper ($9{,}95\times10^{-14}$°) & Medido\\
+DLT propia & SVD con Hartley, sin \texttt{findHomography} & Implementado\\
+Sin coordenadas fijas & Recojo corregido por la cámara en los cinco ciclos, hasta 18,5~mm & Medido\\
+Autofoco & Foco manual y exposición fija & Configurado\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusiones}
+La celda clasifica cajas con una cámara, un PLC y un robot industrial y
+retira las negras sin coordenadas pregrabadas: el 16 de diciembre lo hizo
+en cinco ciclos completos seguidos, con el centrado registrado en cada
+uno. Un punto de 4~mm en la tapa resolvió presencia, centro y coherencia
+sobre una banda que confunde a un clasificador por brillo; los ArUco
+vigilan la cámara y no la pieza; y la regla ``ante la duda, RECHAZO''
+convirtió los casos difíciles en recirculaciones en lugar de choques. El
+afín generaliza mejor que la homografía con las 12 muestras de calibración, y
+el tiempo de ciclo queda explicado por \eqref{eq:ajuste}: una parte fija
+de 9,9~s, con 5~s de pausas deliberadas para la persona de la seta, y una
+parte que baja con la velocidad. Las rutas directas, quitar esas pausas y
+solapar la lectura con el regreso del brazo son el camino para acortarlo.
+Los detalles de cada análisis están en el repositorio \cite{b12}.
+
+\begin{thebibliography}{00}
+\footnotesize
+\bibitem{b1} B. Siciliano, L. Sciavicco, L. Villani y G. Oriolo, \textit{Robotics: Modelling, Planning and Control}. Springer, 2009.
+\bibitem{b2} J. J. Craig, \textit{Introduction to Robotics}, 4.ª ed. Pearson, 2018.
+\bibitem{b3} D. L. Pieper, ``The kinematics of manipulators under computer control,'' tesis doctoral, Stanford, 1968.
+\bibitem{b4} T. Yoshikawa, ``Manipulability of robotic mechanisms,'' \textit{Int.\ J. Robot.\ Res.}, vol.~4, n.º~2, pp.~3--9, 1985.
+\bibitem{b5} ABB Robotics, \textit{Product Specification IRB 120}, 3HAC035960-001, 2023.
+\bibitem{b6} ABB Robotics, \textit{Robot Web Services (RWS 1.0) para RobotWare~6}. ABB.
+\bibitem{b7} Grupo VEVAS, ``Gemelo digital cinemático del ABB IRB 120,'' Hito~1, IMT-342, UCB Tarija, 2026.
+\bibitem{b8} Grupo VEVAS, ``Integración de modelos cinemáticos, diferenciales y dinámicos,'' Hito~2, IMT-342, UCB Tarija, 2026.
+\bibitem{b9} Grupo VEVAS, ``Del gemelo digital al ABB IRB~120 real,'' Hito~3/4, IMT-342, UCB Tarija, 2026.
+\bibitem{b10} S. Garrido-Jurado \textit{et al.}, ``Automatic generation and detection of highly reliable fiducial markers under occlusion,'' \textit{Pattern Recognit.}, vol.~47, n.º~6, pp.~2280--2292, 2014.
+\bibitem{b11} B. Quiroga Turdera, ``Guía oficial del estudiante: Proyecto Final Integrador,'' IMT-342, UCB Tarija, 2026.
+\bibitem{b12} Grupo VEVAS, ``Rob\_aut,'' repositorio, 2026. \url{https://github.com/SusannBal/Rob_aut}
+\bibitem{b13} A. Sierra, ``Clasificación de cajas con recirculación,'' IMT-343, UCB Tarija, 2026.
+\bibitem{b14} R. Hartley y A. Zisserman, \textit{Multiple View Geometry in Computer Vision}, 2.ª ed. Cambridge, 2004.
+\bibitem{b15} ISO 10218-1:2011, \textit{Robots and robotic devices --- Safety requirements --- Part 1}.
+\end{thebibliography}
+\end{document}

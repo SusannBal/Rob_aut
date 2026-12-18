@@ -1,0 +1,1 @@
+Escuchando en 192.168.125.50:2000 (PLC = cliente). Ctrl+C para salir.

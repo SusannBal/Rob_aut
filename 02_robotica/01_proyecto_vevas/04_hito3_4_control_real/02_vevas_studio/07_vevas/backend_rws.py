@@ -87,6 +87,8 @@ class BackendRWS:
             with open(self.ruta_modulo, encoding="utf-8") as f:
                 self._texto_modulo_local = f.read()
             self.vlim_c02, self.k_c02 = limites_c02(self._texto_modulo_local)
+            if "vvPcVel" in self._texto_modulo_local:      # velocidad programable: las estimaciones usan la velocidad EFECTIVA por defecto (tope x 0.1 = 5 %), nunca mas rapida que la real
+                self.vlim_c02 = tuple(v * 0.1 for v in self.vlim_c02)
             self.t_zona_s = tiempo_zona(self._texto_modulo_local)   # None: el módulo no soporta streaming
         except (OSError, Falla) as e:
             self._texto_modulo_local, self.vlim_c02, self.k_c02, self.t_zona_s = None, None, None, None

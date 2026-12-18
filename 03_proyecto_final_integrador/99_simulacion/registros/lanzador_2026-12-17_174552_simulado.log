@@ -1,0 +1,16 @@
+17:45:52 $ /usr/bin/python3 -u /home/huesero/Descargas/brazo-ubu/proyecto_cajas/15_interfaz/interfaz.py --sim 9200 --x 4 --config-interfaz /home/huesero/Descargas/brazo-ubu/proyecto_cajas/13_lanzador/config_interfaz.json
+17:45:53 INTERFAZ v2 en http://127.0.0.1:9200  (solo observa; botones: PARAR y VOLVER A CERO)
+17:45:57 [SOBRE-CAJA SECO] caja con giro +12 grados -> J6 = 18.8; ~91 s de movimiento (sin contar permisos); ruta: ensenada; recojo: actual
+17:45:57 [SOBRE-CAJA SECO] centrado por camara: caja en pixel (341, 243) -> hover desplazado dx=+0.0 mm, dy=+0.0 mm
+17:45:57 [PINZA SECO] DO7 = 0
+17:45:57 [SOBRE-CAJA SECO] al hover: J=[7.9, 21.3, -25.5, -0.0, 76.5, 9.4]
+17:45:59 [SOBRE-CAJA SECO] al hover: J=[15.7, 42.6, -51.1, -0.1, 78.0, 18.8]
+17:46:00 [SOBRE-CAJA SECO] sobre la caja: espero 3 s antes de bajar 50 mm
+17:46:01 [SOBRE-CAJA SECO] (en seco: permiso concedido automaticamente) BAJAR la herramienta 50 mm sobre la caja
+17:46:01 [SOBRE-CAJA SECO] bajada vertical 50 mm: J=[15.7, 37.7, -33.7, -0.1, 65.5, 18.8]
+17:46:02 [SOBRE-CAJA SECO] abajo: CERRAR la pinza
+17:46:02 [PINZA SECO] DO7 = 1
+17:46:02 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[15.7, 52.0, -72.5, -0.1, 89.9, 18.8]
+17:46:04 [SOBRE-CAJA SECO] levantar y llevar a un costado: J=[10.5, 32.0, -48.3, -0.1, 85.0, 12.5]
+17:46:05 [lanzador] enviando SIGINT (Ctrl+C) al grupo 26739
+17:46:05 [lanzador] termino con codigo 0 (detenido desde el lanzador)

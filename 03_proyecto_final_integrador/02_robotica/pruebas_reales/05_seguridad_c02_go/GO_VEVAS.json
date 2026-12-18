@@ -1,0 +1,218 @@
+{
+  "fecha": "2026-12-17",
+  "decision": "GO",
+  "autoriza": "Docente IMT-342 (ensayos del PFI)",
+  "operador_pendant": "Grupo VEVAS",
+  "responsable_consola": "Grupo VEVAS",
+  "supervisor": "Grupo VEVAS",
+  "alcance": "Ensayos VEVAS del Hito 3/4 con revisión previa",
+  "velocidad_max_pct": 26.0,
+  "checklist": {
+    "1_identidad_controlador_manual": true,
+    "2_autorizacion_acceso_robot": true,
+    "3_operador_y_supervisor_presentes": true,
+    "4_modo_operativo_permitido": true,
+    "5_zona_despejada": true,
+    "6_paro_emergencia_y_parada_normal_probados": true,
+    "7_trayectoria_revisada_en_simulacion": true,
+    "8_limites_velocidad_tool_base_revisados": true,
+    "9_sin_pieza_ni_herramienta_peligrosa": true,
+    "10_registro_y_aborto_funcionando": true,
+    "11_condiciones_de_aborto_y_recuperacion_acordadas": true
+  },
+  "entorno": {
+    "mesa_z_m": 0.0,
+    "cajas": [
+      {
+        "nombre": "Mesa · aro delantero",
+        "min_mm": [
+          502.5,
+          -400.0,
+          140
+        ],
+        "max_mm": [
+          552.5,
+          400.0,
+          190
+        ],
+        "origen": "mesa"
+      },
+      {
+        "nombre": "Mesa · aro trasero",
+        "min_mm": [
+          -247.5,
+          -400.0,
+          140
+        ],
+        "max_mm": [
+          -197.5,
+          400.0,
+          190
+        ],
+        "origen": "mesa"
+      },
+      {
+        "nombre": "Mesa · aro izquierdo",
+        "min_mm": [
+          -197.5,
+          350.0,
+          140
+        ],
+        "max_mm": [
+          502.5,
+          400.0,
+          190
+        ],
+        "origen": "mesa"
+      },
+      {
+        "nombre": "Mesa · aro derecho",
+        "min_mm": [
+          -197.5,
+          -400.0,
+          140
+        ],
+        "max_mm": [
+          502.5,
+          -350.0,
+          190
+        ],
+        "origen": "mesa"
+      }
+    ],
+    "sin_objetos_externos_confirmado": true,
+    "sin_herramienta_confirmada": true,
+    "herramienta": {
+      "radio_mm": 30.0,
+      "confirmada": false
+    },
+    "perfil_mesa": "03_modelo/mesa_medidas.json",
+    "mesa": {
+      "cajas": [
+        {
+          "nombre": "Mesa · aro delantero",
+          "min_mm": [
+            502.5,
+            -400.0,
+            140
+          ],
+          "max_mm": [
+            552.5,
+            400.0,
+            190
+          ]
+        },
+        {
+          "nombre": "Mesa · aro trasero",
+          "min_mm": [
+            -247.5,
+            -400.0,
+            140
+          ],
+          "max_mm": [
+            -197.5,
+            400.0,
+            190
+          ]
+        },
+        {
+          "nombre": "Mesa · aro izquierdo",
+          "min_mm": [
+            -197.5,
+            350.0,
+            140
+          ],
+          "max_mm": [
+            502.5,
+            400.0,
+            190
+          ]
+        },
+        {
+          "nombre": "Mesa · aro derecho",
+          "min_mm": [
+            -197.5,
+            -400.0,
+            140
+          ],
+          "max_mm": [
+            502.5,
+            -350.0,
+            190
+          ]
+        }
+      ],
+      "geometria_visual": [
+        {
+          "nombre": "Mesa · montaje delantero (no medido)",
+          "min_mm": [
+            57.5,
+            -400.0,
+            -50
+          ],
+          "max_mm": [
+            107.5,
+            400.0,
+            0
+          ],
+          "confirmado": false
+        },
+        {
+          "nombre": "Mesa · montaje trasero (no medido)",
+          "min_mm": [
+            -107.5,
+            -400.0,
+            -50
+          ],
+          "max_mm": [
+            -57.5,
+            400.0,
+            0
+          ],
+          "confirmado": false
+        }
+      ],
+      "arista_superior_z_mm": 190,
+      "cilindro_base_z_mm": 180,
+      "confirmado": true,
+      "hipotesis": [],
+      "hipotesis_visual": [
+        "La sección y ubicación de los dos apoyos inferiores son ilustrativas y están pendientes de medición."
+      ],
+      "referencia": {
+        "frente_eje_base": "+X",
+        "centro_huella_xy_mm": [
+          0,
+          0
+        ],
+        "plano_montaje_z_mm": 0
+      },
+      "huella_brazo_mm": {
+        "profundidad": 215.0,
+        "ancho": 210.0
+      },
+      "unidad_confirmada": "cm",
+      "unidad_para_modelo": "cm",
+      "medidas_declaradas": {
+        "largo": 80,
+        "ancho": 80,
+        "base_brazo_a_superficie": 19,
+        "base_brazo_a_superior_cilindro": 18,
+        "frente_mesa_a_frente_brazo": 44.5,
+        "lado_izquierdo": 29.5,
+        "lado_derecho": 29.5,
+        "atras_mesa_a_espalda_brazo": 14
+      },
+      "geometria": {
+        "seccion_aro_mm": {
+          "ancho": 50,
+          "alto": 50
+        },
+        "seccion_montaje_mm": {
+          "ancho": 50,
+          "alto": 50
+        }
+      }
+    }
+  }
+}
