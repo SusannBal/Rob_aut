@@ -6,7 +6,7 @@ Integración del ABB IRB 120 con la mesa de clasificación: la PC recibe del PLC
 
 | Carpeta | Contenido |
 |---|---|
-| `01_documentacion/` | Estado del sistema, conexiones y notas de integración |
+| `01_documentacion/` | Fotos del circuito de aire, la pinza y las válvulas |
 | `03_plc_tia/` | Bloques del PLC para el enlace con la PC |
 | `04_robot_abb/` | Notas del programa del robot |
 | `07_bitacora/` | Bitácora de las sesiones |
@@ -28,4 +28,4 @@ python3 03_final_robotica/13_lanzador/lanzador.py
 
 Antes, con el docente: GO del día (`crear_go.py`), evidencia C02 vigente, controlador en AUTO, `03_final_robotica/11_robot_integracion/levantar_vevas.py` y «Iniciar» en el FlexPendant. El módulo VEVAS y las herramientas de seguridad están en [`../02_robotica/01_proyecto_vevas/04_hito3_4_control_real/`](../02_robotica/01_proyecto_vevas/04_hito3_4_control_real/).
 
-Las guías de `18_laboratorio` y `01_documentacion` se escribieron con la carpeta de trabajo original (`proyecto_cajas`): donde dicen `11_robot_integracion/...`, aquí es `03_final_robotica/11_robot_integracion/...`, y `05_vision/...` es `04_final_vision/05_vision/...`.
+Las guías de `18_laboratorio` se escribieron con la carpeta de trabajo original (`proyecto_cajas`): donde dicen `11_robot_integracion/...`, aquí es `03_final_robotica/11_robot_integracion/...`, y `05_vision/...` es `04_final_vision/05_vision/...`.
