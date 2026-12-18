@@ -153,7 +153,7 @@ def armar_comando(c, python=None, ruta_cfg_interfaz=CONFIG_INTERFAZ):
         cmd += ["--velocidad", f"{float(c['velocidad']):g}"]
     cmd += ["--interfaz", pi, "--no-abrir", "--config-interfaz", ruta_cfg_interfaz]
     if plc_sim:
-        cmd = [py, "-u", os.path.join(AQUI, "..", "..", "99_simulacion", "herramientas", "lanzar_par.py"), "--puerto", str(PUERTO_PLC), "--"] + cmd
+        cmd = [py, "-u", next((p for p in (os.path.join(AQUI, "..", "99_simulacion", "herramientas", "lanzar_par.py"), os.path.join(AQUI, "..", "..", "99_simulacion", "herramientas", "lanzar_par.py")) if os.path.exists(p)), os.path.join(AQUI, "..", "99_simulacion", "herramientas", "lanzar_par.py")), "--puerto", str(PUERTO_PLC), "--"] + cmd
     return cmd
 
 
