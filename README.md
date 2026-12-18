@@ -122,7 +122,7 @@ Abre [el visor local](http://127.0.0.1:8000/), selecciona un eje y mueve **Separ
 
 El 16 de diciembre el brazo completó **cinco ciclos seguidos** de agarre y traslado. El ciclo más corto, desde la lectura hasta el retiro completo, fue de **29 s al 25 %** de la velocidad de ficha.
 
-[03 · Robótica final](03_final_robotica/README.md) · [Pruebas reales del brazo](03_final_robotica/pruebas_reales/) · [04 · Visión final](04_final_vision/README.md) · [Pruebas reales de visión](04_final_vision/pruebas_reales/) · [↑ Inicio](#inicio)
+[03 · Robótica final](03_final_robotica/README.md) · [Pruebas reales del brazo](03_final_robotica/pruebas_reales/) · [04 · Visión final](04_final_vision/README.md) · [Pruebas reales de visión](04_final_vision/pruebas_reales/) · [Limitaciones](LIMITACIONES.md) · [↑ Inicio](#inicio)
 
 <a name="indice"></a>
 
