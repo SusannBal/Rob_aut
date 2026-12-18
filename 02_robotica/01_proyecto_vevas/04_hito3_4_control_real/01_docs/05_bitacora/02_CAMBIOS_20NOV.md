@@ -90,5 +90,4 @@ Los resultados antes y después y la captura de la interfaz están en
 La revisión está destinada a prueba en **SIM y solo lectura**. Seguir
 [03_PRUEBA_INTERFAZ_20NOV.md](../06_operacion/03_PRUEBA_INTERFAZ_20NOV.md). Antes de movimiento
 físico, resolver C02, medir herramienta y entorno y completar la verificación
-presencial. Las ideas adicionales están en [04_MEJORAS_EXTRAS.md](../08_desarrollo/04_MEJORAS_EXTRAS.md)
-y las tareas para retomar en [08_PROXIMOS_PROMPTS.md](../08_desarrollo/08_PROXIMOS_PROMPTS.md).
+presencial. Las ideas adicionales están en [04_MEJORAS_EXTRAS.md](../08_desarrollo/04_MEJORAS_EXTRAS.md).
