@@ -7,7 +7,7 @@ Elige el **modo** y lanza todo con la configuración elegida; detecta lo conecta
 | Modo | Qué lanza | Requerido |
 |---|---|---|
 | **Brazo real** | `servidor_pc.py --robot transporte-real --pinza real … --interfaz` | PLC e IRC5 |
-| **Prueba en seco** | `servidor_pc.py --robot transporte-seco …` (PLC real o simulado) | PLC (real o simulado) |
+| **Prueba en seco** | `servidor_pc.py --robot transporte-seco …` (PLC real o simulado) | PLC (real o simulado; el simulador viene en `Simulaciones PFI.zip`: descomprimirlo en `03_final_robotica/`) |
 | **Solo simulado** | `interfaz.py --sim` (nada conectado) | nada |
 
 - **Requeridos** (si fallan, Iniciar queda deshabilitado): PLC y brazo (según modo) y los puertos 2000 / interfaz libres (con botón «Liberar» si es un servidor anterior del proyecto).
