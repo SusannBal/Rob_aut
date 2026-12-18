@@ -89,7 +89,7 @@ resultado observable: 1 de 8 ramas válida; error de seguimiento máx 0.56°; er
 evidencia: 06_tests/test_cinematica.py, sesiones de simulación (analizar_sesion.py)
 estado funcional: functional
 limitaciones / hipotesis descartadas: S0
-proxima accion y responsable: repetir con ROS y use_fake_hardware (05_MENSAJE_PARA_CLAUDE_CODE.md)
+proxima accion y responsable: repetir con ROS y use_fake_hardware
 revision docente/laboratorio requerida: no
 ```
 
